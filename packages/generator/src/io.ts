@@ -1,0 +1,72 @@
+import { createHash } from "node:crypto";
+import { mkdir, writeFile } from "node:fs/promises";
+import { join } from "node:path";
+import type { Dataset } from "./generate.js";
+import type { GeneratedCase } from "./case.js";
+import { renderPdf, renderScanPages, renderScanPdf } from "./render.js";
+
+export const GENERATOR_VERSION = "1.0.0";
+
+const sha = (s: string) => createHash("sha256").update(s).digest("hex");
+
+/** Hash of everything that defines a case: its truth and the canonical text of each document. */
+export function caseHash(c: GeneratedCase): string {
+  const parts = [JSON.stringify(c.truth), ...Object.keys(c.texts).sort().map((k) => `${k}\n${c.texts[k]}`)];
+  return sha(parts.join("\n\u0000\n"));
+}
+
+export interface Manifest {
+  generatorVersion: string;
+  seed: number;
+  splits: { dev: string[]; holdout: string[] };
+  cases: Record<string, string>;
+}
+
+export function buildManifest(ds: Dataset): Manifest {
+  return {
+    generatorVersion: GENERATOR_VERSION,
+    seed: ds.seed,
+    splits: { dev: ds.splits.dev, holdout: ds.splits.holdout },
+    cases: Object.fromEntries(ds.cases.map((c) => [c.truth.caseId, caseHash(c)])),
+  };
+}
+
+/**
+ * Layout under outDir:
+ *   cases/<id>/case.json          what the pipeline may see: case id and document file list only
+ *   cases/<id>/docs/...           the documents in their delivered format
+ *   truth/<id>.json               ground truth (never read by the pipeline)
+ *   truth/<id>/canonical/<doc>.txt canonical text, the reference for citation checks
+ *   splits.json
+ */
+export async function writeCase(outDir: string, c: GeneratedCase, render: boolean): Promise<void> {
+  const id = c.truth.caseId;
+  const caseDir = join(outDir, "cases", id);
+  const canon = join(outDir, "truth", id, "canonical");
+  await mkdir(join(caseDir, "docs"), { recursive: true });
+  await mkdir(canon, { recursive: true });
+  await writeFile(join(outDir, "truth", `${id}.json`), JSON.stringify(c.truth, null, 2) + "\n");
+  await writeFile(
+    join(caseDir, "case.json"),
+    JSON.stringify({ caseId: id, documents: c.truth.documents.map((d) => ({ docId: d.docId, files: d.files })) }, null, 2) + "\n",
+  );
+  for (const d of c.truth.documents) {
+    const text = c.texts[d.docId]!;
+    await writeFile(join(canon, `${d.docId}.txt`), text);
+    if (d.format === "text") await writeFile(join(caseDir, "docs", `${d.docId}.txt`), text);
+    else if (!render) continue;
+    else if (d.format === "pdf") await writeFile(join(caseDir, "docs", `${d.docId}.pdf`), await renderPdf(text));
+    else {
+      const seed = parseInt(sha(`${id}/${d.docId}`).slice(0, 8), 16);
+      const imgs = renderScanPages(text, seed);
+      for (const [i, img] of imgs.entries()) await writeFile(join(caseDir, "docs", `${d.docId}-p${i + 1}.png`), img);
+      await writeFile(join(caseDir, "docs", `${d.docId}.pdf`), await renderScanPdf(imgs));
+    }
+  }
+}
+
+export async function writeDataset(outDir: string, ds: Dataset, render: boolean): Promise<void> {
+  await mkdir(outDir, { recursive: true });
+  await writeFile(join(outDir, "splits.json"), JSON.stringify(ds.splits, null, 2) + "\n");
+  for (const c of ds.cases) await writeCase(outDir, c, render);
+}
