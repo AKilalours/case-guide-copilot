@@ -1,0 +1,6114 @@
+{
+  "meta": {
+    "split": "holdout",
+    "cases": [
+      "PI-002",
+      "PI-010",
+      "PI-011",
+      "PI-012",
+      "PI-013",
+      "PI-014",
+      "PI-015",
+      "PI-018",
+      "PI-019",
+      "PI-023",
+      "PI-025",
+      "PI-028",
+      "PI-036",
+      "PI-040",
+      "PI-042",
+      "PI-052",
+      "PI-053",
+      "PI-056",
+      "PI-057",
+      "PI-060"
+    ],
+    "commit": "cff66c6ce91525651f01b870c67f91a373653dff",
+    "dirty": false,
+    "ranAt": "2026-12-27T03:26:48.379Z",
+    "seconds": 114,
+    "model": "qwen2.5:7b",
+    "tesseract": "tesseract 5.5.4",
+    "generatorManifest": "1.0.0"
+  },
+  "reports": {
+    "rules": {
+      "cases": 20,
+      "metrics": {
+        "encounter.precision": {
+          "value": 1,
+          "ci": [
+            1,
+            1
+          ],
+          "n": 263,
+          "method": "bootstrap-cases"
+        },
+        "encounter.recall": {
+          "value": 0.9887218045112782,
+          "ci": [
+            0.9765625,
+            1
+          ],
+          "n": 266,
+          "method": "bootstrap-cases"
+        },
+        "diagnosis.precision": {
+          "value": 0.993801652892562,
+          "ci": [
+            0.9863945578231292,
+            1
+          ],
+          "n": 484,
+          "method": "bootstrap-cases"
+        },
+        "diagnosis.recall": {
+          "value": 0.9412915851272016,
+          "ci": [
+            0.9043478260869565,
+            0.9748549323017408
+          ],
+          "n": 511,
+          "method": "bootstrap-cases"
+        },
+        "procedure.precision": {
+          "value": 0.9938271604938271,
+          "ci": [
+            0.9801324503311258,
+            1
+          ],
+          "n": 486,
+          "method": "bootstrap-cases"
+        },
+        "procedure.recall": {
+          "value": 0.9757575757575757,
+          "ci": [
+            0.9563318777292577,
+            0.9926062846580407
+          ],
+          "n": 495,
+          "method": "bootstrap-cases"
+        },
+        "bill_line.precision": {
+          "value": 1,
+          "ci": [
+            1,
+            1
+          ],
+          "n": 528,
+          "method": "bootstrap-cases"
+        },
+        "bill_line.recall": {
+          "value": 0.9777777777777777,
+          "ci": [
+            0.9630350194552529,
+            0.9896013864818024
+          ],
+          "n": 540,
+          "method": "bootstrap-cases"
+        },
+        "gap.recall": {
+          "value": 0.8888888888888888,
+          "ci": [
+            0.565000291629209,
+            0.9801091125830901
+          ],
+          "n": 9,
+          "method": "wilson"
+        },
+        "gap.precision": {
+          "value": 0.8888888888888888,
+          "ci": [
+            0.565000291629209,
+            0.9801091125830901
+          ],
+          "n": 9,
+          "method": "wilson"
+        },
+        "pre_existing.recall": {
+          "value": 1,
+          "ci": [
+            0.6755924316585924,
+            1
+          ],
+          "n": 8,
+          "method": "wilson"
+        },
+        "pre_existing.precision": {
+          "value": 1,
+          "ci": [
+            0.6755924316585924,
+            1
+          ],
+          "n": 8,
+          "method": "wilson"
+        },
+        "contradiction.recall": {
+          "value": 1,
+          "ci": [
+            0.7224671969739421,
+            0.9999999999999999
+          ],
+          "n": 10,
+          "method": "wilson"
+        },
+        "contradiction.precision": {
+          "value": 1,
+          "ci": [
+            0.7224671969739421,
+            0.9999999999999999
+          ],
+          "n": 10,
+          "method": "wilson"
+        },
+        "provider.accuracy": {
+          "value": 0.9771863117870723,
+          "ci": [
+            0.9581749049429658,
+            0.9927536231884058
+          ],
+          "n": 263,
+          "method": "bootstrap-cases"
+        },
+        "citation.validity": {
+          "value": 0.9939478584729982,
+          "ci": [
+            0.9895366218236173,
+            0.9977817213842058
+          ],
+          "n": 2148,
+          "method": "bootstrap-cases"
+        },
+        "entries.dropped_share": {
+          "value": 0.007547169811320755,
+          "ci": [
+            0,
+            0.017985611510791366
+          ],
+          "n": 265,
+          "method": "bootstrap-cases"
+        }
+      },
+      "byFormat": {
+        "text": {
+          "encounter": {
+            "precision": 1,
+            "recall": 1,
+            "tp": 107,
+            "fp": 0,
+            "fn": 0
+          },
+          "diagnosis": {
+            "precision": 1,
+            "recall": 1,
+            "tp": 197,
+            "fp": 0,
+            "fn": 0
+          },
+          "procedure": {
+            "precision": 1,
+            "recall": 1,
+            "tp": 206,
+            "fp": 0,
+            "fn": 0
+          },
+          "bill_line": {
+            "precision": 1,
+            "recall": 1,
+            "tp": 293,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "pdf": {
+          "encounter": {
+            "precision": 1,
+            "recall": 1,
+            "tp": 88,
+            "fp": 0,
+            "fn": 0
+          },
+          "diagnosis": {
+            "precision": 1,
+            "recall": 1,
+            "tp": 174,
+            "fp": 0,
+            "fn": 0
+          },
+          "procedure": {
+            "precision": 1,
+            "recall": 1,
+            "tp": 158,
+            "fp": 0,
+            "fn": 0
+          },
+          "bill_line": {
+            "precision": 1,
+            "recall": 1,
+            "tp": 104,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "scan": {
+          "encounter": {
+            "precision": 1,
+            "recall": 0.9577464788732394,
+            "tp": 68,
+            "fp": 0,
+            "fn": 3
+          },
+          "diagnosis": {
+            "precision": 0.9734513274336283,
+            "recall": 0.7857142857142857,
+            "tp": 110,
+            "fp": 3,
+            "fn": 30
+          },
+          "procedure": {
+            "precision": 0.9754098360655737,
+            "recall": 0.9083969465648855,
+            "tp": 119,
+            "fp": 3,
+            "fn": 12
+          },
+          "bill_line": {
+            "precision": 1,
+            "recall": 0.916083916083916,
+            "tp": 131,
+            "fp": 0,
+            "fn": 12
+          }
+        }
+      },
+      "citationByFormat": {
+        "text": {
+          "validity": 1,
+          "valid": 963,
+          "total": 963
+        },
+        "pdf": {
+          "validity": 1,
+          "valid": 644,
+          "total": 644
+        },
+        "scan": {
+          "validity": 0.9759704251386322,
+          "valid": 528,
+          "total": 541
+        }
+      },
+      "specials": {
+        "medianErrorCents": 0,
+        "meanErrorCents": 11280,
+        "maxErrorCents": 225600,
+        "exact": 19,
+        "exactShare": {
+          "value": 0.95,
+          "ci": [
+            0.7638688045357189,
+            0.9911185512976646
+          ],
+          "n": 20,
+          "method": "wilson"
+        }
+      },
+      "targets": {
+        "encounter.recall": {
+          "target": ">= 0.90",
+          "met": true
+        },
+        "encounter.precision": {
+          "target": ">= 0.95",
+          "met": true
+        },
+        "provider.accuracy": {
+          "target": ">= 0.90",
+          "met": true
+        },
+        "diagnosis.recall": {
+          "target": ">= 0.90",
+          "met": true
+        },
+        "diagnosis.precision": {
+          "target": ">= 0.95",
+          "met": true
+        },
+        "procedure.recall": {
+          "target": ">= 0.90",
+          "met": true
+        },
+        "procedure.precision": {
+          "target": ">= 0.95",
+          "met": true
+        },
+        "bill_line.recall": {
+          "target": ">= 0.90",
+          "met": true
+        },
+        "bill_line.precision": {
+          "target": ">= 0.95",
+          "met": true
+        },
+        "citation.validity": {
+          "target": ">= 0.98",
+          "met": true
+        },
+        "gap.recall": {
+          "target": ">= 0.90",
+          "met": false
+        },
+        "pre_existing.recall": {
+          "target": ">= 0.85",
+          "met": true
+        },
+        "specials.median_error": {
+          "target": "$0.00",
+          "met": true
+        }
+      }
+    },
+    "rules+llm": {
+      "cases": 20,
+      "metrics": {
+        "encounter.precision": {
+          "value": 1,
+          "ci": [
+            1,
+            1
+          ],
+          "n": 263,
+          "method": "bootstrap-cases"
+        },
+        "encounter.recall": {
+          "value": 0.9887218045112782,
+          "ci": [
+            0.9765625,
+            1
+          ],
+          "n": 266,
+          "method": "bootstrap-cases"
+        },
+        "diagnosis.precision": {
+          "value": 0.9938144329896907,
+          "ci": [
+            0.9864077669902913,
+            1
+          ],
+          "n": 485,
+          "method": "bootstrap-cases"
+        },
+        "diagnosis.recall": {
+          "value": 0.9432485322896281,
+          "ci": [
+            0.9049773755656109,
+            0.9778534923339012
+          ],
+          "n": 511,
+          "method": "bootstrap-cases"
+        },
+        "procedure.precision": {
+          "value": 0.9938271604938271,
+          "ci": [
+            0.9801324503311258,
+            1
+          ],
+          "n": 486,
+          "method": "bootstrap-cases"
+        },
+        "procedure.recall": {
+          "value": 0.9757575757575757,
+          "ci": [
+            0.9563318777292577,
+            0.9926062846580407
+          ],
+          "n": 495,
+          "method": "bootstrap-cases"
+        },
+        "bill_line.precision": {
+          "value": 1,
+          "ci": [
+            1,
+            1
+          ],
+          "n": 535,
+          "method": "bootstrap-cases"
+        },
+        "bill_line.recall": {
+          "value": 0.9907407407407407,
+          "ci": [
+            0.9834254143646409,
+            0.9980353634577603
+          ],
+          "n": 540,
+          "method": "bootstrap-cases"
+        },
+        "gap.recall": {
+          "value": 0.8888888888888888,
+          "ci": [
+            0.565000291629209,
+            0.9801091125830901
+          ],
+          "n": 9,
+          "method": "wilson"
+        },
+        "gap.precision": {
+          "value": 0.8888888888888888,
+          "ci": [
+            0.565000291629209,
+            0.9801091125830901
+          ],
+          "n": 9,
+          "method": "wilson"
+        },
+        "pre_existing.recall": {
+          "value": 1,
+          "ci": [
+            0.6755924316585924,
+            1
+          ],
+          "n": 8,
+          "method": "wilson"
+        },
+        "pre_existing.precision": {
+          "value": 1,
+          "ci": [
+            0.6755924316585924,
+            1
+          ],
+          "n": 8,
+          "method": "wilson"
+        },
+        "contradiction.recall": {
+          "value": 1,
+          "ci": [
+            0.7224671969739421,
+            0.9999999999999999
+          ],
+          "n": 10,
+          "method": "wilson"
+        },
+        "contradiction.precision": {
+          "value": 1,
+          "ci": [
+            0.7224671969739421,
+            0.9999999999999999
+          ],
+          "n": 10,
+          "method": "wilson"
+        },
+        "provider.accuracy": {
+          "value": 0.9771863117870723,
+          "ci": [
+            0.9581749049429658,
+            0.9927536231884058
+          ],
+          "n": 263,
+          "method": "bootstrap-cases"
+        },
+        "citation.validity": {
+          "value": 0.9907663896583564,
+          "ci": [
+            0.9837320574162679,
+            0.9965187119234117
+          ],
+          "n": 2166,
+          "method": "bootstrap-cases"
+        },
+        "entries.dropped_share": {
+          "value": 0.007547169811320755,
+          "ci": [
+            0,
+            0.017985611510791366
+          ],
+          "n": 265,
+          "method": "bootstrap-cases"
+        }
+      },
+      "byFormat": {
+        "text": {
+          "encounter": {
+            "precision": 1,
+            "recall": 1,
+            "tp": 107,
+            "fp": 0,
+            "fn": 0
+          },
+          "diagnosis": {
+            "precision": 1,
+            "recall": 1,
+            "tp": 197,
+            "fp": 0,
+            "fn": 0
+          },
+          "procedure": {
+            "precision": 1,
+            "recall": 1,
+            "tp": 206,
+            "fp": 0,
+            "fn": 0
+          },
+          "bill_line": {
+            "precision": 1,
+            "recall": 1,
+            "tp": 293,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "pdf": {
+          "encounter": {
+            "precision": 1,
+            "recall": 1,
+            "tp": 88,
+            "fp": 0,
+            "fn": 0
+          },
+          "diagnosis": {
+            "precision": 1,
+            "recall": 1,
+            "tp": 174,
+            "fp": 0,
+            "fn": 0
+          },
+          "procedure": {
+            "precision": 1,
+            "recall": 1,
+            "tp": 158,
+            "fp": 0,
+            "fn": 0
+          },
+          "bill_line": {
+            "precision": 1,
+            "recall": 1,
+            "tp": 104,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "scan": {
+          "encounter": {
+            "precision": 1,
+            "recall": 0.9577464788732394,
+            "tp": 68,
+            "fp": 0,
+            "fn": 3
+          },
+          "diagnosis": {
+            "precision": 0.9736842105263158,
+            "recall": 0.7928571428571428,
+            "tp": 111,
+            "fp": 3,
+            "fn": 29
+          },
+          "procedure": {
+            "precision": 0.9754098360655737,
+            "recall": 0.9083969465648855,
+            "tp": 119,
+            "fp": 3,
+            "fn": 12
+          },
+          "bill_line": {
+            "precision": 1,
+            "recall": 0.965034965034965,
+            "tp": 138,
+            "fp": 0,
+            "fn": 5
+          }
+        }
+      },
+      "citationByFormat": {
+        "text": {
+          "validity": 1,
+          "valid": 963,
+          "total": 963
+        },
+        "pdf": {
+          "validity": 1,
+          "valid": 644,
+          "total": 644
+        },
+        "scan": {
+          "validity": 0.964221824686941,
+          "valid": 539,
+          "total": 559
+        }
+      },
+      "specials": {
+        "medianErrorCents": 0,
+        "meanErrorCents": 11280,
+        "maxErrorCents": 225600,
+        "exact": 19,
+        "exactShare": {
+          "value": 0.95,
+          "ci": [
+            0.7638688045357189,
+            0.9911185512976646
+          ],
+          "n": 20,
+          "method": "wilson"
+        }
+      },
+      "targets": {
+        "encounter.recall": {
+          "target": ">= 0.90",
+          "met": true
+        },
+        "encounter.precision": {
+          "target": ">= 0.95",
+          "met": true
+        },
+        "provider.accuracy": {
+          "target": ">= 0.90",
+          "met": true
+        },
+        "diagnosis.recall": {
+          "target": ">= 0.90",
+          "met": true
+        },
+        "diagnosis.precision": {
+          "target": ">= 0.95",
+          "met": true
+        },
+        "procedure.recall": {
+          "target": ">= 0.90",
+          "met": true
+        },
+        "procedure.precision": {
+          "target": ">= 0.95",
+          "met": true
+        },
+        "bill_line.recall": {
+          "target": ">= 0.90",
+          "met": true
+        },
+        "bill_line.precision": {
+          "target": ">= 0.95",
+          "met": true
+        },
+        "citation.validity": {
+          "target": ">= 0.98",
+          "met": true
+        },
+        "gap.recall": {
+          "target": ">= 0.90",
+          "met": false
+        },
+        "pre_existing.recall": {
+          "target": ">= 0.85",
+          "met": true
+        },
+        "specials.median_error": {
+          "target": "$0.00",
+          "met": true
+        }
+      }
+    }
+  },
+  "perCase": {
+    "rules": [
+      {
+        "caseId": "PI-002",
+        "counts": {
+          "encounter": {
+            "tp": 19,
+            "fp": 0,
+            "fn": 0
+          },
+          "diagnosis": {
+            "tp": 37,
+            "fp": 0,
+            "fn": 1
+          },
+          "procedure": {
+            "tp": 37,
+            "fp": 0,
+            "fn": 0
+          },
+          "bill_line": {
+            "tp": 41,
+            "fp": 0,
+            "fn": 1
+          },
+          "gap": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "pre_existing": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "contradiction": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "byFormat": {
+          "text": {
+            "encounter": {
+              "tp": 9,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 18,
+              "fp": 0,
+              "fn": 0
+            },
+            "procedure": {
+              "tp": 20,
+              "fp": 0,
+              "fn": 0
+            },
+            "bill_line": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "pdf": {
+            "encounter": {
+              "tp": 4,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 8,
+              "fp": 0,
+              "fn": 0
+            },
+            "procedure": {
+              "tp": 6,
+              "fp": 0,
+              "fn": 0
+            },
+            "bill_line": {
+              "tp": 34,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "scan": {
+            "encounter": {
+              "tp": 6,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 11,
+              "fp": 0,
+              "fn": 1
+            },
+            "procedure": {
+              "tp": 11,
+              "fp": 0,
+              "fn": 0
+            },
+            "bill_line": {
+              "tp": 4,
+              "fp": 0,
+              "fn": 1
+            }
+          }
+        },
+        "provider": {
+          "correct": 19,
+          "total": 19
+        },
+        "citations": {
+          "valid": 157,
+          "total": 157
+        },
+        "citationsByFormat": {
+          "text": {
+            "valid": 60,
+            "total": 60
+          },
+          "pdf": {
+            "valid": 58,
+            "total": 58
+          },
+          "scan": {
+            "valid": 39,
+            "total": 39
+          }
+        },
+        "entries": {
+          "kept": 19,
+          "dropped": 0
+        },
+        "specialsErrorCents": 0
+      },
+      {
+        "caseId": "PI-010",
+        "counts": {
+          "encounter": {
+            "tp": 18,
+            "fp": 0,
+            "fn": 0
+          },
+          "diagnosis": {
+            "tp": 17,
+            "fp": 0,
+            "fn": 1
+          },
+          "procedure": {
+            "tp": 35,
+            "fp": 0,
+            "fn": 0
+          },
+          "bill_line": {
+            "tp": 39,
+            "fp": 0,
+            "fn": 0
+          },
+          "gap": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "pre_existing": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "contradiction": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "byFormat": {
+          "text": {
+            "encounter": {
+              "tp": 14,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 14,
+              "fp": 0,
+              "fn": 0
+            },
+            "procedure": {
+              "tp": 30,
+              "fp": 0,
+              "fn": 0
+            },
+            "bill_line": {
+              "tp": 35,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "pdf": {
+            "encounter": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0
+            },
+            "procedure": {
+              "tp": 4,
+              "fp": 0,
+              "fn": 0
+            },
+            "bill_line": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "scan": {
+            "encounter": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1
+            },
+            "procedure": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "bill_line": {
+              "tp": 4,
+              "fp": 0,
+              "fn": 0
+            }
+          }
+        },
+        "provider": {
+          "correct": 18,
+          "total": 18
+        },
+        "citations": {
+          "valid": 135,
+          "total": 136
+        },
+        "citationsByFormat": {
+          "text": {
+            "valid": 113,
+            "total": 113
+          },
+          "pdf": {
+            "valid": 13,
+            "total": 13
+          },
+          "scan": {
+            "valid": 9,
+            "total": 10
+          }
+        },
+        "entries": {
+          "kept": 18,
+          "dropped": 0
+        },
+        "specialsErrorCents": 0
+      },
+      {
+        "caseId": "PI-011",
+        "counts": {
+          "encounter": {
+            "tp": 15,
+            "fp": 0,
+            "fn": 0
+          },
+          "diagnosis": {
+            "tp": 28,
+            "fp": 0,
+            "fn": 1
+          },
+          "procedure": {
+            "tp": 27,
+            "fp": 0,
+            "fn": 0
+          },
+          "bill_line": {
+            "tp": 29,
+            "fp": 0,
+            "fn": 0
+          },
+          "gap": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "pre_existing": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "contradiction": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "byFormat": {
+          "text": {
+            "encounter": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            },
+            "procedure": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            },
+            "bill_line": {
+              "tp": 25,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "pdf": {
+            "encounter": {
+              "tp": 13,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 25,
+              "fp": 0,
+              "fn": 0
+            },
+            "procedure": {
+              "tp": 24,
+              "fp": 0,
+              "fn": 0
+            },
+            "bill_line": {
+              "tp": 4,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "scan": {
+            "encounter": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 1
+            },
+            "procedure": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "bill_line": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          }
+        },
+        "provider": {
+          "correct": 15,
+          "total": 15
+        },
+        "citations": {
+          "valid": 119,
+          "total": 119
+        },
+        "citationsByFormat": {
+          "text": {
+            "valid": 33,
+            "total": 33
+          },
+          "pdf": {
+            "valid": 82,
+            "total": 82
+          },
+          "scan": {
+            "valid": 4,
+            "total": 4
+          }
+        },
+        "entries": {
+          "kept": 15,
+          "dropped": 0
+        },
+        "specialsErrorCents": 0
+      },
+      {
+        "caseId": "PI-012",
+        "counts": {
+          "encounter": {
+            "tp": 12,
+            "fp": 0,
+            "fn": 0
+          },
+          "diagnosis": {
+            "tp": 36,
+            "fp": 0,
+            "fn": 0
+          },
+          "procedure": {
+            "tp": 26,
+            "fp": 0,
+            "fn": 0
+          },
+          "bill_line": {
+            "tp": 27,
+            "fp": 0,
+            "fn": 2
+          },
+          "gap": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "pre_existing": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "contradiction": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "byFormat": {
+          "text": {
+            "encounter": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 6,
+              "fp": 0,
+              "fn": 0
+            },
+            "procedure": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            },
+            "bill_line": {
+              "tp": 20,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "pdf": {
+            "encounter": {
+              "tp": 10,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 30,
+              "fp": 0,
+              "fn": 0
+            },
+            "procedure": {
+              "tp": 24,
+              "fp": 0,
+              "fn": 0
+            },
+            "bill_line": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "scan": {
+            "encounter": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "procedure": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "bill_line": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 2
+            }
+          }
+        },
+        "provider": {
+          "correct": 12,
+          "total": 12
+        },
+        "citations": {
+          "valid": 117,
+          "total": 117
+        },
+        "citationsByFormat": {
+          "text": {
+            "valid": 33,
+            "total": 33
+          },
+          "pdf": {
+            "valid": 81,
+            "total": 81
+          },
+          "scan": {
+            "valid": 3,
+            "total": 3
+          }
+        },
+        "entries": {
+          "kept": 12,
+          "dropped": 0
+        },
+        "specialsErrorCents": 0
+      },
+      {
+        "caseId": "PI-013",
+        "counts": {
+          "encounter": {
+            "tp": 14,
+            "fp": 0,
+            "fn": 1
+          },
+          "diagnosis": {
+            "tp": 24,
+            "fp": 0,
+            "fn": 5
+          },
+          "procedure": {
+            "tp": 27,
+            "fp": 0,
+            "fn": 3
+          },
+          "bill_line": {
+            "tp": 31,
+            "fp": 0,
+            "fn": 1
+          },
+          "gap": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "pre_existing": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "contradiction": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "byFormat": {
+          "text": {
+            "encounter": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "procedure": {
+              "tp": 4,
+              "fp": 0,
+              "fn": 0
+            },
+            "bill_line": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "pdf": {
+            "encounter": {
+              "tp": 4,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 8,
+              "fp": 0,
+              "fn": 0
+            },
+            "procedure": {
+              "tp": 7,
+              "fp": 0,
+              "fn": 0
+            },
+            "bill_line": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "scan": {
+            "encounter": {
+              "tp": 7,
+              "fp": 0,
+              "fn": 1
+            },
+            "diagnosis": {
+              "tp": 11,
+              "fp": 0,
+              "fn": 5
+            },
+            "procedure": {
+              "tp": 16,
+              "fp": 0,
+              "fn": 3
+            },
+            "bill_line": {
+              "tp": 25,
+              "fp": 0,
+              "fn": 1
+            }
+          }
+        },
+        "provider": {
+          "correct": 13,
+          "total": 14
+        },
+        "citations": {
+          "valid": 123,
+          "total": 125
+        },
+        "citationsByFormat": {
+          "text": {
+            "valid": 23,
+            "total": 23
+          },
+          "pdf": {
+            "valid": 27,
+            "total": 27
+          },
+          "scan": {
+            "valid": 73,
+            "total": 75
+          }
+        },
+        "entries": {
+          "kept": 14,
+          "dropped": 1
+        },
+        "specialsErrorCents": 0
+      },
+      {
+        "caseId": "PI-014",
+        "counts": {
+          "encounter": {
+            "tp": 13,
+            "fp": 0,
+            "fn": 0
+          },
+          "diagnosis": {
+            "tp": 11,
+            "fp": 1,
+            "fn": 2
+          },
+          "procedure": {
+            "tp": 23,
+            "fp": 0,
+            "fn": 1
+          },
+          "bill_line": {
+            "tp": 26,
+            "fp": 0,
+            "fn": 0
+          },
+          "gap": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "pre_existing": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "contradiction": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "byFormat": {
+          "text": {
+            "encounter": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "procedure": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "bill_line": {
+              "tp": 26,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "pdf": {
+            "encounter": {
+              "tp": 4,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 4,
+              "fp": 0,
+              "fn": 0
+            },
+            "procedure": {
+              "tp": 7,
+              "fp": 0,
+              "fn": 0
+            },
+            "bill_line": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "scan": {
+            "encounter": {
+              "tp": 8,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 6,
+              "fp": 1,
+              "fn": 2
+            },
+            "procedure": {
+              "tp": 15,
+              "fp": 0,
+              "fn": 1
+            },
+            "bill_line": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          }
+        },
+        "provider": {
+          "correct": 13,
+          "total": 13
+        },
+        "citations": {
+          "valid": 89,
+          "total": 91
+        },
+        "citationsByFormat": {
+          "text": {
+            "valid": 33,
+            "total": 33
+          },
+          "pdf": {
+            "valid": 20,
+            "total": 20
+          },
+          "scan": {
+            "valid": 36,
+            "total": 38
+          }
+        },
+        "entries": {
+          "kept": 13,
+          "dropped": 0
+        },
+        "specialsErrorCents": 0
+      },
+      {
+        "caseId": "PI-015",
+        "counts": {
+          "encounter": {
+            "tp": 21,
+            "fp": 0,
+            "fn": 0
+          },
+          "diagnosis": {
+            "tp": 41,
+            "fp": 0,
+            "fn": 1
+          },
+          "procedure": {
+            "tp": 38,
+            "fp": 0,
+            "fn": 0
+          },
+          "bill_line": {
+            "tp": 40,
+            "fp": 0,
+            "fn": 0
+          },
+          "gap": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "pre_existing": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "contradiction": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "byFormat": {
+          "text": {
+            "encounter": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            },
+            "procedure": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            },
+            "bill_line": {
+              "tp": 38,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "pdf": {
+            "encounter": {
+              "tp": 18,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 36,
+              "fp": 0,
+              "fn": 0
+            },
+            "procedure": {
+              "tp": 34,
+              "fp": 0,
+              "fn": 0
+            },
+            "bill_line": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "scan": {
+            "encounter": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 1
+            },
+            "procedure": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            },
+            "bill_line": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          }
+        },
+        "provider": {
+          "correct": 21,
+          "total": 21
+        },
+        "citations": {
+          "valid": 165,
+          "total": 165
+        },
+        "citationsByFormat": {
+          "text": {
+            "valid": 47,
+            "total": 47
+          },
+          "pdf": {
+            "valid": 109,
+            "total": 109
+          },
+          "scan": {
+            "valid": 9,
+            "total": 9
+          }
+        },
+        "entries": {
+          "kept": 21,
+          "dropped": 0
+        },
+        "specialsErrorCents": 0
+      },
+      {
+        "caseId": "PI-018",
+        "counts": {
+          "encounter": {
+            "tp": 10,
+            "fp": 0,
+            "fn": 0
+          },
+          "diagnosis": {
+            "tp": 10,
+            "fp": 0,
+            "fn": 0
+          },
+          "procedure": {
+            "tp": 16,
+            "fp": 0,
+            "fn": 0
+          },
+          "bill_line": {
+            "tp": 16,
+            "fp": 0,
+            "fn": 1
+          },
+          "gap": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "pre_existing": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "contradiction": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "byFormat": {
+          "text": {
+            "encounter": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "procedure": {
+              "tp": 10,
+              "fp": 0,
+              "fn": 0
+            },
+            "bill_line": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "pdf": {
+            "encounter": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            },
+            "procedure": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0
+            },
+            "bill_line": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "scan": {
+            "encounter": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0
+            },
+            "procedure": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0
+            },
+            "bill_line": {
+              "tp": 13,
+              "fp": 0,
+              "fn": 1
+            }
+          }
+        },
+        "provider": {
+          "correct": 10,
+          "total": 10
+        },
+        "citations": {
+          "valid": 66,
+          "total": 66
+        },
+        "citationsByFormat": {
+          "text": {
+            "valid": 30,
+            "total": 30
+          },
+          "pdf": {
+            "valid": 9,
+            "total": 9
+          },
+          "scan": {
+            "valid": 27,
+            "total": 27
+          }
+        },
+        "entries": {
+          "kept": 10,
+          "dropped": 0
+        },
+        "specialsErrorCents": 0
+      },
+      {
+        "caseId": "PI-019",
+        "counts": {
+          "encounter": {
+            "tp": 19,
+            "fp": 0,
+            "fn": 0
+          },
+          "diagnosis": {
+            "tp": 55,
+            "fp": 0,
+            "fn": 0
+          },
+          "procedure": {
+            "tp": 32,
+            "fp": 0,
+            "fn": 0
+          },
+          "bill_line": {
+            "tp": 33,
+            "fp": 0,
+            "fn": 0
+          },
+          "gap": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "pre_existing": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "contradiction": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "byFormat": {
+          "text": {
+            "encounter": {
+              "tp": 17,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 49,
+              "fp": 0,
+              "fn": 0
+            },
+            "procedure": {
+              "tp": 28,
+              "fp": 0,
+              "fn": 0
+            },
+            "bill_line": {
+              "tp": 33,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "pdf": {
+            "encounter": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "procedure": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "bill_line": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "scan": {
+            "encounter": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 6,
+              "fp": 0,
+              "fn": 0
+            },
+            "procedure": {
+              "tp": 4,
+              "fp": 0,
+              "fn": 0
+            },
+            "bill_line": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          }
+        },
+        "provider": {
+          "correct": 18,
+          "total": 19
+        },
+        "citations": {
+          "valid": 167,
+          "total": 168
+        },
+        "citationsByFormat": {
+          "text": {
+            "valid": 154,
+            "total": 154
+          },
+          "pdf": {
+            "valid": 0,
+            "total": 0
+          },
+          "scan": {
+            "valid": 13,
+            "total": 14
+          }
+        },
+        "entries": {
+          "kept": 19,
+          "dropped": 0
+        },
+        "specialsErrorCents": 0
+      },
+      {
+        "caseId": "PI-023",
+        "counts": {
+          "encounter": {
+            "tp": 8,
+            "fp": 0,
+            "fn": 0
+          },
+          "diagnosis": {
+            "tp": 7,
+            "fp": 0,
+            "fn": 1
+          },
+          "procedure": {
+            "tp": 16,
+            "fp": 0,
+            "fn": 0
+          },
+          "bill_line": {
+            "tp": 17,
+            "fp": 0,
+            "fn": 1
+          },
+          "gap": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "pre_existing": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "contradiction": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "byFormat": {
+          "text": {
+            "encounter": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "procedure": {
+              "tp": 12,
+              "fp": 0,
+              "fn": 0
+            },
+            "bill_line": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "pdf": {
+            "encounter": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            },
+            "procedure": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0
+            },
+            "bill_line": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "scan": {
+            "encounter": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1
+            },
+            "procedure": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "bill_line": {
+              "tp": 15,
+              "fp": 0,
+              "fn": 1
+            }
+          }
+        },
+        "provider": {
+          "correct": 8,
+          "total": 8
+        },
+        "citations": {
+          "valid": 59,
+          "total": 59
+        },
+        "citationsByFormat": {
+          "text": {
+            "valid": 27,
+            "total": 27
+          },
+          "pdf": {
+            "valid": 12,
+            "total": 12
+          },
+          "scan": {
+            "valid": 20,
+            "total": 20
+          }
+        },
+        "entries": {
+          "kept": 8,
+          "dropped": 0
+        },
+        "specialsErrorCents": 0
+      },
+      {
+        "caseId": "PI-025",
+        "counts": {
+          "encounter": {
+            "tp": 14,
+            "fp": 0,
+            "fn": 0
+          },
+          "diagnosis": {
+            "tp": 24,
+            "fp": 0,
+            "fn": 3
+          },
+          "procedure": {
+            "tp": 22,
+            "fp": 0,
+            "fn": 1
+          },
+          "bill_line": {
+            "tp": 25,
+            "fp": 0,
+            "fn": 0
+          },
+          "gap": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "pre_existing": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "contradiction": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "byFormat": {
+          "text": {
+            "encounter": {
+              "tp": 9,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 18,
+              "fp": 0,
+              "fn": 0
+            },
+            "procedure": {
+              "tp": 17,
+              "fp": 0,
+              "fn": 0
+            },
+            "bill_line": {
+              "tp": 20,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "pdf": {
+            "encounter": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            },
+            "procedure": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "bill_line": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "scan": {
+            "encounter": {
+              "tp": 4,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 4,
+              "fp": 0,
+              "fn": 3
+            },
+            "procedure": {
+              "tp": 4,
+              "fp": 0,
+              "fn": 1
+            },
+            "bill_line": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            }
+          }
+        },
+        "provider": {
+          "correct": 13,
+          "total": 14
+        },
+        "citations": {
+          "valid": 102,
+          "total": 103
+        },
+        "citationsByFormat": {
+          "text": {
+            "valid": 76,
+            "total": 76
+          },
+          "pdf": {
+            "valid": 9,
+            "total": 9
+          },
+          "scan": {
+            "valid": 17,
+            "total": 18
+          }
+        },
+        "entries": {
+          "kept": 14,
+          "dropped": 0
+        },
+        "specialsErrorCents": 0
+      },
+      {
+        "caseId": "PI-028",
+        "counts": {
+          "encounter": {
+            "tp": 14,
+            "fp": 0,
+            "fn": 0
+          },
+          "diagnosis": {
+            "tp": 28,
+            "fp": 0,
+            "fn": 0
+          },
+          "procedure": {
+            "tp": 29,
+            "fp": 0,
+            "fn": 0
+          },
+          "bill_line": {
+            "tp": 32,
+            "fp": 0,
+            "fn": 0
+          },
+          "gap": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "pre_existing": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "contradiction": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "byFormat": {
+          "text": {
+            "encounter": {
+              "tp": 10,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 20,
+              "fp": 0,
+              "fn": 0
+            },
+            "procedure": {
+              "tp": 23,
+              "fp": 0,
+              "fn": 0
+            },
+            "bill_line": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "pdf": {
+            "encounter": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            },
+            "procedure": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            },
+            "bill_line": {
+              "tp": 6,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "scan": {
+            "encounter": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 6,
+              "fp": 0,
+              "fn": 0
+            },
+            "procedure": {
+              "tp": 4,
+              "fp": 0,
+              "fn": 0
+            },
+            "bill_line": {
+              "tp": 23,
+              "fp": 0,
+              "fn": 0
+            }
+          }
+        },
+        "provider": {
+          "correct": 14,
+          "total": 14
+        },
+        "citations": {
+          "valid": 126,
+          "total": 126
+        },
+        "citationsByFormat": {
+          "text": {
+            "valid": 67,
+            "total": 67
+          },
+          "pdf": {
+            "valid": 14,
+            "total": 14
+          },
+          "scan": {
+            "valid": 45,
+            "total": 45
+          }
+        },
+        "entries": {
+          "kept": 14,
+          "dropped": 0
+        },
+        "specialsErrorCents": 0
+      },
+      {
+        "caseId": "PI-036",
+        "counts": {
+          "encounter": {
+            "tp": 13,
+            "fp": 0,
+            "fn": 1
+          },
+          "diagnosis": {
+            "tp": 31,
+            "fp": 1,
+            "fn": 9
+          },
+          "procedure": {
+            "tp": 23,
+            "fp": 0,
+            "fn": 2
+          },
+          "bill_line": {
+            "tp": 27,
+            "fp": 0,
+            "fn": 0
+          },
+          "gap": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "pre_existing": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "contradiction": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "byFormat": {
+          "text": {
+            "encounter": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0
+            },
+            "procedure": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "bill_line": {
+              "tp": 6,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "pdf": {
+            "encounter": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 6,
+              "fp": 0,
+              "fn": 0
+            },
+            "procedure": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0
+            },
+            "bill_line": {
+              "tp": 21,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "scan": {
+            "encounter": {
+              "tp": 10,
+              "fp": 0,
+              "fn": 1
+            },
+            "diagnosis": {
+              "tp": 22,
+              "fp": 1,
+              "fn": 9
+            },
+            "procedure": {
+              "tp": 19,
+              "fp": 0,
+              "fn": 2
+            },
+            "bill_line": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          }
+        },
+        "provider": {
+          "correct": 11,
+          "total": 13
+        },
+        "citations": {
+          "valid": 114,
+          "total": 118
+        },
+        "citationsByFormat": {
+          "text": {
+            "valid": 14,
+            "total": 14
+          },
+          "pdf": {
+            "valid": 37,
+            "total": 37
+          },
+          "scan": {
+            "valid": 63,
+            "total": 67
+          }
+        },
+        "entries": {
+          "kept": 13,
+          "dropped": 1
+        },
+        "specialsErrorCents": 0
+      },
+      {
+        "caseId": "PI-040",
+        "counts": {
+          "encounter": {
+            "tp": 11,
+            "fp": 0,
+            "fn": 0
+          },
+          "diagnosis": {
+            "tp": 21,
+            "fp": 0,
+            "fn": 0
+          },
+          "procedure": {
+            "tp": 15,
+            "fp": 0,
+            "fn": 0
+          },
+          "bill_line": {
+            "tp": 16,
+            "fp": 0,
+            "fn": 1
+          },
+          "gap": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "pre_existing": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "contradiction": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "byFormat": {
+          "text": {
+            "encounter": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 4,
+              "fp": 0,
+              "fn": 0
+            },
+            "procedure": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0
+            },
+            "bill_line": {
+              "tp": 4,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "pdf": {
+            "encounter": {
+              "tp": 8,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 15,
+              "fp": 0,
+              "fn": 0
+            },
+            "procedure": {
+              "tp": 11,
+              "fp": 0,
+              "fn": 0
+            },
+            "bill_line": {
+              "tp": 10,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "scan": {
+            "encounter": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            },
+            "procedure": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "bill_line": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 1
+            }
+          }
+        },
+        "provider": {
+          "correct": 11,
+          "total": 11
+        },
+        "citations": {
+          "valid": 79,
+          "total": 79
+        },
+        "citationsByFormat": {
+          "text": {
+            "valid": 17,
+            "total": 17
+          },
+          "pdf": {
+            "valid": 53,
+            "total": 53
+          },
+          "scan": {
+            "valid": 9,
+            "total": 9
+          }
+        },
+        "entries": {
+          "kept": 11,
+          "dropped": 0
+        },
+        "specialsErrorCents": 0
+      },
+      {
+        "caseId": "PI-042",
+        "counts": {
+          "encounter": {
+            "tp": 10,
+            "fp": 0,
+            "fn": 0
+          },
+          "diagnosis": {
+            "tp": 18,
+            "fp": 0,
+            "fn": 1
+          },
+          "procedure": {
+            "tp": 18,
+            "fp": 0,
+            "fn": 0
+          },
+          "bill_line": {
+            "tp": 20,
+            "fp": 0,
+            "fn": 0
+          },
+          "gap": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "pre_existing": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "contradiction": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "byFormat": {
+          "text": {
+            "encounter": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 4,
+              "fp": 0,
+              "fn": 0
+            },
+            "procedure": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0
+            },
+            "bill_line": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "pdf": {
+            "encounter": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 4,
+              "fp": 0,
+              "fn": 0
+            },
+            "procedure": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            },
+            "bill_line": {
+              "tp": 6,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "scan": {
+            "encounter": {
+              "tp": 6,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 10,
+              "fp": 0,
+              "fn": 1
+            },
+            "procedure": {
+              "tp": 13,
+              "fp": 0,
+              "fn": 0
+            },
+            "bill_line": {
+              "tp": 12,
+              "fp": 0,
+              "fn": 0
+            }
+          }
+        },
+        "provider": {
+          "correct": 10,
+          "total": 10
+        },
+        "citations": {
+          "valid": 84,
+          "total": 84
+        },
+        "citationsByFormat": {
+          "text": {
+            "valid": 14,
+            "total": 14
+          },
+          "pdf": {
+            "valid": 22,
+            "total": 22
+          },
+          "scan": {
+            "valid": 48,
+            "total": 48
+          }
+        },
+        "entries": {
+          "kept": 10,
+          "dropped": 0
+        },
+        "specialsErrorCents": 0
+      },
+      {
+        "caseId": "PI-052",
+        "counts": {
+          "encounter": {
+            "tp": 16,
+            "fp": 0,
+            "fn": 0
+          },
+          "diagnosis": {
+            "tp": 31,
+            "fp": 0,
+            "fn": 0
+          },
+          "procedure": {
+            "tp": 31,
+            "fp": 0,
+            "fn": 0
+          },
+          "bill_line": {
+            "tp": 33,
+            "fp": 0,
+            "fn": 0
+          },
+          "gap": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "pre_existing": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "contradiction": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "byFormat": {
+          "text": {
+            "encounter": {
+              "tp": 13,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 26,
+              "fp": 0,
+              "fn": 0
+            },
+            "procedure": {
+              "tp": 26,
+              "fp": 0,
+              "fn": 0
+            },
+            "bill_line": {
+              "tp": 29,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "pdf": {
+            "encounter": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "procedure": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "bill_line": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "scan": {
+            "encounter": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "procedure": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "bill_line": {
+              "tp": 4,
+              "fp": 0,
+              "fn": 0
+            }
+          }
+        },
+        "provider": {
+          "correct": 16,
+          "total": 16
+        },
+        "citations": {
+          "valid": 132,
+          "total": 132
+        },
+        "citationsByFormat": {
+          "text": {
+            "valid": 110,
+            "total": 110
+          },
+          "pdf": {
+            "valid": 16,
+            "total": 16
+          },
+          "scan": {
+            "valid": 6,
+            "total": 6
+          }
+        },
+        "entries": {
+          "kept": 16,
+          "dropped": 0
+        },
+        "specialsErrorCents": 0
+      },
+      {
+        "caseId": "PI-053",
+        "counts": {
+          "encounter": {
+            "tp": 7,
+            "fp": 0,
+            "fn": 0
+          },
+          "diagnosis": {
+            "tp": 21,
+            "fp": 0,
+            "fn": 0
+          },
+          "procedure": {
+            "tp": 14,
+            "fp": 0,
+            "fn": 2
+          },
+          "bill_line": {
+            "tp": 16,
+            "fp": 0,
+            "fn": 2
+          },
+          "gap": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "pre_existing": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "contradiction": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "byFormat": {
+          "text": {
+            "encounter": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0
+            },
+            "procedure": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            },
+            "bill_line": {
+              "tp": 12,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "pdf": {
+            "encounter": {
+              "tp": 4,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 12,
+              "fp": 0,
+              "fn": 0
+            },
+            "procedure": {
+              "tp": 10,
+              "fp": 0,
+              "fn": 0
+            },
+            "bill_line": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "scan": {
+            "encounter": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 6,
+              "fp": 0,
+              "fn": 0
+            },
+            "procedure": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 2
+            },
+            "bill_line": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 2
+            }
+          }
+        },
+        "provider": {
+          "correct": 7,
+          "total": 7
+        },
+        "citations": {
+          "valid": 68,
+          "total": 68
+        },
+        "citationsByFormat": {
+          "text": {
+            "valid": 20,
+            "total": 20
+          },
+          "pdf": {
+            "valid": 33,
+            "total": 33
+          },
+          "scan": {
+            "valid": 15,
+            "total": 15
+          }
+        },
+        "entries": {
+          "kept": 7,
+          "dropped": 0
+        },
+        "specialsErrorCents": 0
+      },
+      {
+        "caseId": "PI-056",
+        "counts": {
+          "encounter": {
+            "tp": 10,
+            "fp": 0,
+            "fn": 0
+          },
+          "diagnosis": {
+            "tp": 10,
+            "fp": 0,
+            "fn": 0
+          },
+          "procedure": {
+            "tp": 19,
+            "fp": 0,
+            "fn": 0
+          },
+          "bill_line": {
+            "tp": 20,
+            "fp": 0,
+            "fn": 0
+          },
+          "gap": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "pre_existing": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "contradiction": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "byFormat": {
+          "text": {
+            "encounter": {
+              "tp": 9,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 9,
+              "fp": 0,
+              "fn": 0
+            },
+            "procedure": {
+              "tp": 17,
+              "fp": 0,
+              "fn": 0
+            },
+            "bill_line": {
+              "tp": 18,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "pdf": {
+            "encounter": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "procedure": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            },
+            "bill_line": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "scan": {
+            "encounter": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "procedure": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "bill_line": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          }
+        },
+        "provider": {
+          "correct": 10,
+          "total": 10
+        },
+        "citations": {
+          "valid": 76,
+          "total": 76
+        },
+        "citationsByFormat": {
+          "text": {
+            "valid": 67,
+            "total": 67
+          },
+          "pdf": {
+            "valid": 9,
+            "total": 9
+          },
+          "scan": {
+            "valid": 0,
+            "total": 0
+          }
+        },
+        "entries": {
+          "kept": 10,
+          "dropped": 0
+        },
+        "specialsErrorCents": 0
+      },
+      {
+        "caseId": "PI-057",
+        "counts": {
+          "encounter": {
+            "tp": 8,
+            "fp": 0,
+            "fn": 0
+          },
+          "diagnosis": {
+            "tp": 11,
+            "fp": 0,
+            "fn": 1
+          },
+          "procedure": {
+            "tp": 13,
+            "fp": 0,
+            "fn": 0
+          },
+          "bill_line": {
+            "tp": 14,
+            "fp": 0,
+            "fn": 2
+          },
+          "gap": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "pre_existing": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "contradiction": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "byFormat": {
+          "text": {
+            "encounter": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "procedure": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "bill_line": {
+              "tp": 6,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "pdf": {
+            "encounter": {
+              "tp": 4,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "procedure": {
+              "tp": 7,
+              "fp": 0,
+              "fn": 0
+            },
+            "bill_line": {
+              "tp": 6,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "scan": {
+            "encounter": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 1
+            },
+            "procedure": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "bill_line": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 2
+            }
+          }
+        },
+        "provider": {
+          "correct": 8,
+          "total": 8
+        },
+        "citations": {
+          "valid": 61,
+          "total": 61
+        },
+        "citationsByFormat": {
+          "text": {
+            "valid": 11,
+            "total": 11
+          },
+          "pdf": {
+            "valid": 29,
+            "total": 29
+          },
+          "scan": {
+            "valid": 21,
+            "total": 21
+          }
+        },
+        "entries": {
+          "kept": 8,
+          "dropped": 0
+        },
+        "specialsErrorCents": 225600
+      },
+      {
+        "caseId": "PI-060",
+        "counts": {
+          "encounter": {
+            "tp": 11,
+            "fp": 0,
+            "fn": 1
+          },
+          "diagnosis": {
+            "tp": 20,
+            "fp": 1,
+            "fn": 4
+          },
+          "procedure": {
+            "tp": 22,
+            "fp": 3,
+            "fn": 3
+          },
+          "bill_line": {
+            "tp": 26,
+            "fp": 0,
+            "fn": 1
+          },
+          "gap": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1
+          },
+          "pre_existing": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "contradiction": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "byFormat": {
+          "text": {
+            "encounter": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            },
+            "procedure": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            },
+            "bill_line": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "pdf": {
+            "encounter": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 4,
+              "fp": 0,
+              "fn": 0
+            },
+            "procedure": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0
+            },
+            "bill_line": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "scan": {
+            "encounter": {
+              "tp": 8,
+              "fp": 0,
+              "fn": 1
+            },
+            "diagnosis": {
+              "tp": 14,
+              "fp": 1,
+              "fn": 4
+            },
+            "procedure": {
+              "tp": 17,
+              "fp": 3,
+              "fn": 3
+            },
+            "bill_line": {
+              "tp": 21,
+              "fp": 0,
+              "fn": 1
+            }
+          }
+        },
+        "provider": {
+          "correct": 10,
+          "total": 11
+        },
+        "citations": {
+          "valid": 96,
+          "total": 98
+        },
+        "citationsByFormat": {
+          "text": {
+            "valid": 14,
+            "total": 14
+          },
+          "pdf": {
+            "valid": 11,
+            "total": 11
+          },
+          "scan": {
+            "valid": 71,
+            "total": 73
+          }
+        },
+        "entries": {
+          "kept": 11,
+          "dropped": 0
+        },
+        "specialsErrorCents": 0
+      }
+    ],
+    "rules+llm": [
+      {
+        "caseId": "PI-002",
+        "counts": {
+          "encounter": {
+            "tp": 19,
+            "fp": 0,
+            "fn": 0
+          },
+          "diagnosis": {
+            "tp": 37,
+            "fp": 0,
+            "fn": 1
+          },
+          "procedure": {
+            "tp": 37,
+            "fp": 0,
+            "fn": 0
+          },
+          "bill_line": {
+            "tp": 41,
+            "fp": 0,
+            "fn": 1
+          },
+          "gap": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "pre_existing": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "contradiction": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "byFormat": {
+          "text": {
+            "encounter": {
+              "tp": 9,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 18,
+              "fp": 0,
+              "fn": 0
+            },
+            "procedure": {
+              "tp": 20,
+              "fp": 0,
+              "fn": 0
+            },
+            "bill_line": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "pdf": {
+            "encounter": {
+              "tp": 4,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 8,
+              "fp": 0,
+              "fn": 0
+            },
+            "procedure": {
+              "tp": 6,
+              "fp": 0,
+              "fn": 0
+            },
+            "bill_line": {
+              "tp": 34,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "scan": {
+            "encounter": {
+              "tp": 6,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 11,
+              "fp": 0,
+              "fn": 1
+            },
+            "procedure": {
+              "tp": 11,
+              "fp": 0,
+              "fn": 0
+            },
+            "bill_line": {
+              "tp": 4,
+              "fp": 0,
+              "fn": 1
+            }
+          }
+        },
+        "provider": {
+          "correct": 19,
+          "total": 19
+        },
+        "citations": {
+          "valid": 157,
+          "total": 157
+        },
+        "citationsByFormat": {
+          "text": {
+            "valid": 60,
+            "total": 60
+          },
+          "pdf": {
+            "valid": 58,
+            "total": 58
+          },
+          "scan": {
+            "valid": 39,
+            "total": 39
+          }
+        },
+        "entries": {
+          "kept": 19,
+          "dropped": 0
+        },
+        "specialsErrorCents": 0
+      },
+      {
+        "caseId": "PI-010",
+        "counts": {
+          "encounter": {
+            "tp": 18,
+            "fp": 0,
+            "fn": 0
+          },
+          "diagnosis": {
+            "tp": 17,
+            "fp": 0,
+            "fn": 1
+          },
+          "procedure": {
+            "tp": 35,
+            "fp": 0,
+            "fn": 0
+          },
+          "bill_line": {
+            "tp": 39,
+            "fp": 0,
+            "fn": 0
+          },
+          "gap": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "pre_existing": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "contradiction": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "byFormat": {
+          "text": {
+            "encounter": {
+              "tp": 14,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 14,
+              "fp": 0,
+              "fn": 0
+            },
+            "procedure": {
+              "tp": 30,
+              "fp": 0,
+              "fn": 0
+            },
+            "bill_line": {
+              "tp": 35,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "pdf": {
+            "encounter": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0
+            },
+            "procedure": {
+              "tp": 4,
+              "fp": 0,
+              "fn": 0
+            },
+            "bill_line": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "scan": {
+            "encounter": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1
+            },
+            "procedure": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "bill_line": {
+              "tp": 4,
+              "fp": 0,
+              "fn": 0
+            }
+          }
+        },
+        "provider": {
+          "correct": 18,
+          "total": 18
+        },
+        "citations": {
+          "valid": 135,
+          "total": 136
+        },
+        "citationsByFormat": {
+          "text": {
+            "valid": 113,
+            "total": 113
+          },
+          "pdf": {
+            "valid": 13,
+            "total": 13
+          },
+          "scan": {
+            "valid": 9,
+            "total": 10
+          }
+        },
+        "entries": {
+          "kept": 18,
+          "dropped": 0
+        },
+        "specialsErrorCents": 0
+      },
+      {
+        "caseId": "PI-011",
+        "counts": {
+          "encounter": {
+            "tp": 15,
+            "fp": 0,
+            "fn": 0
+          },
+          "diagnosis": {
+            "tp": 28,
+            "fp": 0,
+            "fn": 1
+          },
+          "procedure": {
+            "tp": 27,
+            "fp": 0,
+            "fn": 0
+          },
+          "bill_line": {
+            "tp": 29,
+            "fp": 0,
+            "fn": 0
+          },
+          "gap": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "pre_existing": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "contradiction": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "byFormat": {
+          "text": {
+            "encounter": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            },
+            "procedure": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            },
+            "bill_line": {
+              "tp": 25,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "pdf": {
+            "encounter": {
+              "tp": 13,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 25,
+              "fp": 0,
+              "fn": 0
+            },
+            "procedure": {
+              "tp": 24,
+              "fp": 0,
+              "fn": 0
+            },
+            "bill_line": {
+              "tp": 4,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "scan": {
+            "encounter": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 1
+            },
+            "procedure": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "bill_line": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          }
+        },
+        "provider": {
+          "correct": 15,
+          "total": 15
+        },
+        "citations": {
+          "valid": 119,
+          "total": 119
+        },
+        "citationsByFormat": {
+          "text": {
+            "valid": 33,
+            "total": 33
+          },
+          "pdf": {
+            "valid": 82,
+            "total": 82
+          },
+          "scan": {
+            "valid": 4,
+            "total": 4
+          }
+        },
+        "entries": {
+          "kept": 15,
+          "dropped": 0
+        },
+        "specialsErrorCents": 0
+      },
+      {
+        "caseId": "PI-012",
+        "counts": {
+          "encounter": {
+            "tp": 12,
+            "fp": 0,
+            "fn": 0
+          },
+          "diagnosis": {
+            "tp": 36,
+            "fp": 0,
+            "fn": 0
+          },
+          "procedure": {
+            "tp": 26,
+            "fp": 0,
+            "fn": 0
+          },
+          "bill_line": {
+            "tp": 28,
+            "fp": 0,
+            "fn": 1
+          },
+          "gap": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "pre_existing": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "contradiction": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "byFormat": {
+          "text": {
+            "encounter": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 6,
+              "fp": 0,
+              "fn": 0
+            },
+            "procedure": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            },
+            "bill_line": {
+              "tp": 20,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "pdf": {
+            "encounter": {
+              "tp": 10,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 30,
+              "fp": 0,
+              "fn": 0
+            },
+            "procedure": {
+              "tp": 24,
+              "fp": 0,
+              "fn": 0
+            },
+            "bill_line": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "scan": {
+            "encounter": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "procedure": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "bill_line": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 1
+            }
+          }
+        },
+        "provider": {
+          "correct": 12,
+          "total": 12
+        },
+        "citations": {
+          "valid": 118,
+          "total": 119
+        },
+        "citationsByFormat": {
+          "text": {
+            "valid": 33,
+            "total": 33
+          },
+          "pdf": {
+            "valid": 81,
+            "total": 81
+          },
+          "scan": {
+            "valid": 4,
+            "total": 5
+          }
+        },
+        "entries": {
+          "kept": 12,
+          "dropped": 0
+        },
+        "specialsErrorCents": 0
+      },
+      {
+        "caseId": "PI-013",
+        "counts": {
+          "encounter": {
+            "tp": 14,
+            "fp": 0,
+            "fn": 1
+          },
+          "diagnosis": {
+            "tp": 24,
+            "fp": 0,
+            "fn": 5
+          },
+          "procedure": {
+            "tp": 27,
+            "fp": 0,
+            "fn": 3
+          },
+          "bill_line": {
+            "tp": 31,
+            "fp": 0,
+            "fn": 1
+          },
+          "gap": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "pre_existing": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "contradiction": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "byFormat": {
+          "text": {
+            "encounter": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "procedure": {
+              "tp": 4,
+              "fp": 0,
+              "fn": 0
+            },
+            "bill_line": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "pdf": {
+            "encounter": {
+              "tp": 4,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 8,
+              "fp": 0,
+              "fn": 0
+            },
+            "procedure": {
+              "tp": 7,
+              "fp": 0,
+              "fn": 0
+            },
+            "bill_line": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "scan": {
+            "encounter": {
+              "tp": 7,
+              "fp": 0,
+              "fn": 1
+            },
+            "diagnosis": {
+              "tp": 11,
+              "fp": 0,
+              "fn": 5
+            },
+            "procedure": {
+              "tp": 16,
+              "fp": 0,
+              "fn": 3
+            },
+            "bill_line": {
+              "tp": 25,
+              "fp": 0,
+              "fn": 1
+            }
+          }
+        },
+        "provider": {
+          "correct": 13,
+          "total": 14
+        },
+        "citations": {
+          "valid": 124,
+          "total": 127
+        },
+        "citationsByFormat": {
+          "text": {
+            "valid": 23,
+            "total": 23
+          },
+          "pdf": {
+            "valid": 27,
+            "total": 27
+          },
+          "scan": {
+            "valid": 74,
+            "total": 77
+          }
+        },
+        "entries": {
+          "kept": 14,
+          "dropped": 1
+        },
+        "specialsErrorCents": 0
+      },
+      {
+        "caseId": "PI-014",
+        "counts": {
+          "encounter": {
+            "tp": 13,
+            "fp": 0,
+            "fn": 0
+          },
+          "diagnosis": {
+            "tp": 11,
+            "fp": 1,
+            "fn": 2
+          },
+          "procedure": {
+            "tp": 23,
+            "fp": 0,
+            "fn": 1
+          },
+          "bill_line": {
+            "tp": 26,
+            "fp": 0,
+            "fn": 0
+          },
+          "gap": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "pre_existing": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "contradiction": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "byFormat": {
+          "text": {
+            "encounter": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "procedure": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "bill_line": {
+              "tp": 26,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "pdf": {
+            "encounter": {
+              "tp": 4,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 4,
+              "fp": 0,
+              "fn": 0
+            },
+            "procedure": {
+              "tp": 7,
+              "fp": 0,
+              "fn": 0
+            },
+            "bill_line": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "scan": {
+            "encounter": {
+              "tp": 8,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 6,
+              "fp": 1,
+              "fn": 2
+            },
+            "procedure": {
+              "tp": 15,
+              "fp": 0,
+              "fn": 1
+            },
+            "bill_line": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          }
+        },
+        "provider": {
+          "correct": 13,
+          "total": 13
+        },
+        "citations": {
+          "valid": 89,
+          "total": 91
+        },
+        "citationsByFormat": {
+          "text": {
+            "valid": 33,
+            "total": 33
+          },
+          "pdf": {
+            "valid": 20,
+            "total": 20
+          },
+          "scan": {
+            "valid": 36,
+            "total": 38
+          }
+        },
+        "entries": {
+          "kept": 13,
+          "dropped": 0
+        },
+        "specialsErrorCents": 0
+      },
+      {
+        "caseId": "PI-015",
+        "counts": {
+          "encounter": {
+            "tp": 21,
+            "fp": 0,
+            "fn": 0
+          },
+          "diagnosis": {
+            "tp": 42,
+            "fp": 0,
+            "fn": 0
+          },
+          "procedure": {
+            "tp": 38,
+            "fp": 0,
+            "fn": 0
+          },
+          "bill_line": {
+            "tp": 40,
+            "fp": 0,
+            "fn": 0
+          },
+          "gap": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "pre_existing": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "contradiction": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "byFormat": {
+          "text": {
+            "encounter": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            },
+            "procedure": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            },
+            "bill_line": {
+              "tp": 38,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "pdf": {
+            "encounter": {
+              "tp": 18,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 36,
+              "fp": 0,
+              "fn": 0
+            },
+            "procedure": {
+              "tp": 34,
+              "fp": 0,
+              "fn": 0
+            },
+            "bill_line": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "scan": {
+            "encounter": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 4,
+              "fp": 0,
+              "fn": 0
+            },
+            "procedure": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            },
+            "bill_line": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          }
+        },
+        "provider": {
+          "correct": 21,
+          "total": 21
+        },
+        "citations": {
+          "valid": 166,
+          "total": 166
+        },
+        "citationsByFormat": {
+          "text": {
+            "valid": 47,
+            "total": 47
+          },
+          "pdf": {
+            "valid": 109,
+            "total": 109
+          },
+          "scan": {
+            "valid": 10,
+            "total": 10
+          }
+        },
+        "entries": {
+          "kept": 21,
+          "dropped": 0
+        },
+        "specialsErrorCents": 0
+      },
+      {
+        "caseId": "PI-018",
+        "counts": {
+          "encounter": {
+            "tp": 10,
+            "fp": 0,
+            "fn": 0
+          },
+          "diagnosis": {
+            "tp": 10,
+            "fp": 0,
+            "fn": 0
+          },
+          "procedure": {
+            "tp": 16,
+            "fp": 0,
+            "fn": 0
+          },
+          "bill_line": {
+            "tp": 17,
+            "fp": 0,
+            "fn": 0
+          },
+          "gap": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "pre_existing": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "contradiction": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "byFormat": {
+          "text": {
+            "encounter": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "procedure": {
+              "tp": 10,
+              "fp": 0,
+              "fn": 0
+            },
+            "bill_line": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "pdf": {
+            "encounter": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            },
+            "procedure": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0
+            },
+            "bill_line": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "scan": {
+            "encounter": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0
+            },
+            "procedure": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0
+            },
+            "bill_line": {
+              "tp": 14,
+              "fp": 0,
+              "fn": 0
+            }
+          }
+        },
+        "provider": {
+          "correct": 10,
+          "total": 10
+        },
+        "citations": {
+          "valid": 67,
+          "total": 67
+        },
+        "citationsByFormat": {
+          "text": {
+            "valid": 30,
+            "total": 30
+          },
+          "pdf": {
+            "valid": 9,
+            "total": 9
+          },
+          "scan": {
+            "valid": 28,
+            "total": 28
+          }
+        },
+        "entries": {
+          "kept": 10,
+          "dropped": 0
+        },
+        "specialsErrorCents": 0
+      },
+      {
+        "caseId": "PI-019",
+        "counts": {
+          "encounter": {
+            "tp": 19,
+            "fp": 0,
+            "fn": 0
+          },
+          "diagnosis": {
+            "tp": 55,
+            "fp": 0,
+            "fn": 0
+          },
+          "procedure": {
+            "tp": 32,
+            "fp": 0,
+            "fn": 0
+          },
+          "bill_line": {
+            "tp": 33,
+            "fp": 0,
+            "fn": 0
+          },
+          "gap": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "pre_existing": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "contradiction": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "byFormat": {
+          "text": {
+            "encounter": {
+              "tp": 17,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 49,
+              "fp": 0,
+              "fn": 0
+            },
+            "procedure": {
+              "tp": 28,
+              "fp": 0,
+              "fn": 0
+            },
+            "bill_line": {
+              "tp": 33,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "pdf": {
+            "encounter": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "procedure": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "bill_line": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "scan": {
+            "encounter": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 6,
+              "fp": 0,
+              "fn": 0
+            },
+            "procedure": {
+              "tp": 4,
+              "fp": 0,
+              "fn": 0
+            },
+            "bill_line": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          }
+        },
+        "provider": {
+          "correct": 18,
+          "total": 19
+        },
+        "citations": {
+          "valid": 167,
+          "total": 168
+        },
+        "citationsByFormat": {
+          "text": {
+            "valid": 154,
+            "total": 154
+          },
+          "pdf": {
+            "valid": 0,
+            "total": 0
+          },
+          "scan": {
+            "valid": 13,
+            "total": 14
+          }
+        },
+        "entries": {
+          "kept": 19,
+          "dropped": 0
+        },
+        "specialsErrorCents": 0
+      },
+      {
+        "caseId": "PI-023",
+        "counts": {
+          "encounter": {
+            "tp": 8,
+            "fp": 0,
+            "fn": 0
+          },
+          "diagnosis": {
+            "tp": 7,
+            "fp": 0,
+            "fn": 1
+          },
+          "procedure": {
+            "tp": 16,
+            "fp": 0,
+            "fn": 0
+          },
+          "bill_line": {
+            "tp": 18,
+            "fp": 0,
+            "fn": 0
+          },
+          "gap": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "pre_existing": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "contradiction": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "byFormat": {
+          "text": {
+            "encounter": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "procedure": {
+              "tp": 12,
+              "fp": 0,
+              "fn": 0
+            },
+            "bill_line": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "pdf": {
+            "encounter": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            },
+            "procedure": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0
+            },
+            "bill_line": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "scan": {
+            "encounter": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 1
+            },
+            "procedure": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "bill_line": {
+              "tp": 16,
+              "fp": 0,
+              "fn": 0
+            }
+          }
+        },
+        "provider": {
+          "correct": 8,
+          "total": 8
+        },
+        "citations": {
+          "valid": 60,
+          "total": 60
+        },
+        "citationsByFormat": {
+          "text": {
+            "valid": 27,
+            "total": 27
+          },
+          "pdf": {
+            "valid": 12,
+            "total": 12
+          },
+          "scan": {
+            "valid": 21,
+            "total": 21
+          }
+        },
+        "entries": {
+          "kept": 8,
+          "dropped": 0
+        },
+        "specialsErrorCents": 0
+      },
+      {
+        "caseId": "PI-025",
+        "counts": {
+          "encounter": {
+            "tp": 14,
+            "fp": 0,
+            "fn": 0
+          },
+          "diagnosis": {
+            "tp": 24,
+            "fp": 0,
+            "fn": 3
+          },
+          "procedure": {
+            "tp": 22,
+            "fp": 0,
+            "fn": 1
+          },
+          "bill_line": {
+            "tp": 25,
+            "fp": 0,
+            "fn": 0
+          },
+          "gap": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "pre_existing": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "contradiction": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "byFormat": {
+          "text": {
+            "encounter": {
+              "tp": 9,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 18,
+              "fp": 0,
+              "fn": 0
+            },
+            "procedure": {
+              "tp": 17,
+              "fp": 0,
+              "fn": 0
+            },
+            "bill_line": {
+              "tp": 20,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "pdf": {
+            "encounter": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            },
+            "procedure": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "bill_line": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "scan": {
+            "encounter": {
+              "tp": 4,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 4,
+              "fp": 0,
+              "fn": 3
+            },
+            "procedure": {
+              "tp": 4,
+              "fp": 0,
+              "fn": 1
+            },
+            "bill_line": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            }
+          }
+        },
+        "provider": {
+          "correct": 13,
+          "total": 14
+        },
+        "citations": {
+          "valid": 102,
+          "total": 104
+        },
+        "citationsByFormat": {
+          "text": {
+            "valid": 76,
+            "total": 76
+          },
+          "pdf": {
+            "valid": 9,
+            "total": 9
+          },
+          "scan": {
+            "valid": 17,
+            "total": 19
+          }
+        },
+        "entries": {
+          "kept": 14,
+          "dropped": 0
+        },
+        "specialsErrorCents": 0
+      },
+      {
+        "caseId": "PI-028",
+        "counts": {
+          "encounter": {
+            "tp": 14,
+            "fp": 0,
+            "fn": 0
+          },
+          "diagnosis": {
+            "tp": 28,
+            "fp": 0,
+            "fn": 0
+          },
+          "procedure": {
+            "tp": 29,
+            "fp": 0,
+            "fn": 0
+          },
+          "bill_line": {
+            "tp": 32,
+            "fp": 0,
+            "fn": 0
+          },
+          "gap": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "pre_existing": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "contradiction": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "byFormat": {
+          "text": {
+            "encounter": {
+              "tp": 10,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 20,
+              "fp": 0,
+              "fn": 0
+            },
+            "procedure": {
+              "tp": 23,
+              "fp": 0,
+              "fn": 0
+            },
+            "bill_line": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "pdf": {
+            "encounter": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            },
+            "procedure": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            },
+            "bill_line": {
+              "tp": 6,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "scan": {
+            "encounter": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 6,
+              "fp": 0,
+              "fn": 0
+            },
+            "procedure": {
+              "tp": 4,
+              "fp": 0,
+              "fn": 0
+            },
+            "bill_line": {
+              "tp": 23,
+              "fp": 0,
+              "fn": 0
+            }
+          }
+        },
+        "provider": {
+          "correct": 14,
+          "total": 14
+        },
+        "citations": {
+          "valid": 126,
+          "total": 126
+        },
+        "citationsByFormat": {
+          "text": {
+            "valid": 67,
+            "total": 67
+          },
+          "pdf": {
+            "valid": 14,
+            "total": 14
+          },
+          "scan": {
+            "valid": 45,
+            "total": 45
+          }
+        },
+        "entries": {
+          "kept": 14,
+          "dropped": 0
+        },
+        "specialsErrorCents": 0
+      },
+      {
+        "caseId": "PI-036",
+        "counts": {
+          "encounter": {
+            "tp": 13,
+            "fp": 0,
+            "fn": 1
+          },
+          "diagnosis": {
+            "tp": 31,
+            "fp": 1,
+            "fn": 9
+          },
+          "procedure": {
+            "tp": 23,
+            "fp": 0,
+            "fn": 2
+          },
+          "bill_line": {
+            "tp": 27,
+            "fp": 0,
+            "fn": 0
+          },
+          "gap": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "pre_existing": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "contradiction": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "byFormat": {
+          "text": {
+            "encounter": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0
+            },
+            "procedure": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "bill_line": {
+              "tp": 6,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "pdf": {
+            "encounter": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 6,
+              "fp": 0,
+              "fn": 0
+            },
+            "procedure": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0
+            },
+            "bill_line": {
+              "tp": 21,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "scan": {
+            "encounter": {
+              "tp": 10,
+              "fp": 0,
+              "fn": 1
+            },
+            "diagnosis": {
+              "tp": 22,
+              "fp": 1,
+              "fn": 9
+            },
+            "procedure": {
+              "tp": 19,
+              "fp": 0,
+              "fn": 2
+            },
+            "bill_line": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          }
+        },
+        "provider": {
+          "correct": 11,
+          "total": 13
+        },
+        "citations": {
+          "valid": 116,
+          "total": 123
+        },
+        "citationsByFormat": {
+          "text": {
+            "valid": 14,
+            "total": 14
+          },
+          "pdf": {
+            "valid": 37,
+            "total": 37
+          },
+          "scan": {
+            "valid": 65,
+            "total": 72
+          }
+        },
+        "entries": {
+          "kept": 13,
+          "dropped": 1
+        },
+        "specialsErrorCents": 0
+      },
+      {
+        "caseId": "PI-040",
+        "counts": {
+          "encounter": {
+            "tp": 11,
+            "fp": 0,
+            "fn": 0
+          },
+          "diagnosis": {
+            "tp": 21,
+            "fp": 0,
+            "fn": 0
+          },
+          "procedure": {
+            "tp": 15,
+            "fp": 0,
+            "fn": 0
+          },
+          "bill_line": {
+            "tp": 17,
+            "fp": 0,
+            "fn": 0
+          },
+          "gap": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "pre_existing": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "contradiction": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "byFormat": {
+          "text": {
+            "encounter": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 4,
+              "fp": 0,
+              "fn": 0
+            },
+            "procedure": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0
+            },
+            "bill_line": {
+              "tp": 4,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "pdf": {
+            "encounter": {
+              "tp": 8,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 15,
+              "fp": 0,
+              "fn": 0
+            },
+            "procedure": {
+              "tp": 11,
+              "fp": 0,
+              "fn": 0
+            },
+            "bill_line": {
+              "tp": 10,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "scan": {
+            "encounter": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            },
+            "procedure": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "bill_line": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0
+            }
+          }
+        },
+        "provider": {
+          "correct": 11,
+          "total": 11
+        },
+        "citations": {
+          "valid": 80,
+          "total": 80
+        },
+        "citationsByFormat": {
+          "text": {
+            "valid": 17,
+            "total": 17
+          },
+          "pdf": {
+            "valid": 53,
+            "total": 53
+          },
+          "scan": {
+            "valid": 10,
+            "total": 10
+          }
+        },
+        "entries": {
+          "kept": 11,
+          "dropped": 0
+        },
+        "specialsErrorCents": 0
+      },
+      {
+        "caseId": "PI-042",
+        "counts": {
+          "encounter": {
+            "tp": 10,
+            "fp": 0,
+            "fn": 0
+          },
+          "diagnosis": {
+            "tp": 18,
+            "fp": 0,
+            "fn": 1
+          },
+          "procedure": {
+            "tp": 18,
+            "fp": 0,
+            "fn": 0
+          },
+          "bill_line": {
+            "tp": 20,
+            "fp": 0,
+            "fn": 0
+          },
+          "gap": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "pre_existing": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "contradiction": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "byFormat": {
+          "text": {
+            "encounter": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 4,
+              "fp": 0,
+              "fn": 0
+            },
+            "procedure": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0
+            },
+            "bill_line": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "pdf": {
+            "encounter": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 4,
+              "fp": 0,
+              "fn": 0
+            },
+            "procedure": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            },
+            "bill_line": {
+              "tp": 6,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "scan": {
+            "encounter": {
+              "tp": 6,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 10,
+              "fp": 0,
+              "fn": 1
+            },
+            "procedure": {
+              "tp": 13,
+              "fp": 0,
+              "fn": 0
+            },
+            "bill_line": {
+              "tp": 12,
+              "fp": 0,
+              "fn": 0
+            }
+          }
+        },
+        "provider": {
+          "correct": 10,
+          "total": 10
+        },
+        "citations": {
+          "valid": 84,
+          "total": 84
+        },
+        "citationsByFormat": {
+          "text": {
+            "valid": 14,
+            "total": 14
+          },
+          "pdf": {
+            "valid": 22,
+            "total": 22
+          },
+          "scan": {
+            "valid": 48,
+            "total": 48
+          }
+        },
+        "entries": {
+          "kept": 10,
+          "dropped": 0
+        },
+        "specialsErrorCents": 0
+      },
+      {
+        "caseId": "PI-052",
+        "counts": {
+          "encounter": {
+            "tp": 16,
+            "fp": 0,
+            "fn": 0
+          },
+          "diagnosis": {
+            "tp": 31,
+            "fp": 0,
+            "fn": 0
+          },
+          "procedure": {
+            "tp": 31,
+            "fp": 0,
+            "fn": 0
+          },
+          "bill_line": {
+            "tp": 33,
+            "fp": 0,
+            "fn": 0
+          },
+          "gap": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "pre_existing": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "contradiction": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "byFormat": {
+          "text": {
+            "encounter": {
+              "tp": 13,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 26,
+              "fp": 0,
+              "fn": 0
+            },
+            "procedure": {
+              "tp": 26,
+              "fp": 0,
+              "fn": 0
+            },
+            "bill_line": {
+              "tp": 29,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "pdf": {
+            "encounter": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "procedure": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "bill_line": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "scan": {
+            "encounter": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "procedure": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "bill_line": {
+              "tp": 4,
+              "fp": 0,
+              "fn": 0
+            }
+          }
+        },
+        "provider": {
+          "correct": 16,
+          "total": 16
+        },
+        "citations": {
+          "valid": 132,
+          "total": 132
+        },
+        "citationsByFormat": {
+          "text": {
+            "valid": 110,
+            "total": 110
+          },
+          "pdf": {
+            "valid": 16,
+            "total": 16
+          },
+          "scan": {
+            "valid": 6,
+            "total": 6
+          }
+        },
+        "entries": {
+          "kept": 16,
+          "dropped": 0
+        },
+        "specialsErrorCents": 0
+      },
+      {
+        "caseId": "PI-053",
+        "counts": {
+          "encounter": {
+            "tp": 7,
+            "fp": 0,
+            "fn": 0
+          },
+          "diagnosis": {
+            "tp": 21,
+            "fp": 0,
+            "fn": 0
+          },
+          "procedure": {
+            "tp": 14,
+            "fp": 0,
+            "fn": 2
+          },
+          "bill_line": {
+            "tp": 17,
+            "fp": 0,
+            "fn": 1
+          },
+          "gap": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "pre_existing": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "contradiction": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "byFormat": {
+          "text": {
+            "encounter": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0
+            },
+            "procedure": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            },
+            "bill_line": {
+              "tp": 12,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "pdf": {
+            "encounter": {
+              "tp": 4,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 12,
+              "fp": 0,
+              "fn": 0
+            },
+            "procedure": {
+              "tp": 10,
+              "fp": 0,
+              "fn": 0
+            },
+            "bill_line": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "scan": {
+            "encounter": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 6,
+              "fp": 0,
+              "fn": 0
+            },
+            "procedure": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 2
+            },
+            "bill_line": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 1
+            }
+          }
+        },
+        "provider": {
+          "correct": 7,
+          "total": 7
+        },
+        "citations": {
+          "valid": 69,
+          "total": 69
+        },
+        "citationsByFormat": {
+          "text": {
+            "valid": 20,
+            "total": 20
+          },
+          "pdf": {
+            "valid": 33,
+            "total": 33
+          },
+          "scan": {
+            "valid": 16,
+            "total": 16
+          }
+        },
+        "entries": {
+          "kept": 7,
+          "dropped": 0
+        },
+        "specialsErrorCents": 0
+      },
+      {
+        "caseId": "PI-056",
+        "counts": {
+          "encounter": {
+            "tp": 10,
+            "fp": 0,
+            "fn": 0
+          },
+          "diagnosis": {
+            "tp": 10,
+            "fp": 0,
+            "fn": 0
+          },
+          "procedure": {
+            "tp": 19,
+            "fp": 0,
+            "fn": 0
+          },
+          "bill_line": {
+            "tp": 20,
+            "fp": 0,
+            "fn": 0
+          },
+          "gap": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          },
+          "pre_existing": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "contradiction": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "byFormat": {
+          "text": {
+            "encounter": {
+              "tp": 9,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 9,
+              "fp": 0,
+              "fn": 0
+            },
+            "procedure": {
+              "tp": 17,
+              "fp": 0,
+              "fn": 0
+            },
+            "bill_line": {
+              "tp": 18,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "pdf": {
+            "encounter": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "procedure": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            },
+            "bill_line": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "scan": {
+            "encounter": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "procedure": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            },
+            "bill_line": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          }
+        },
+        "provider": {
+          "correct": 10,
+          "total": 10
+        },
+        "citations": {
+          "valid": 76,
+          "total": 76
+        },
+        "citationsByFormat": {
+          "text": {
+            "valid": 67,
+            "total": 67
+          },
+          "pdf": {
+            "valid": 9,
+            "total": 9
+          },
+          "scan": {
+            "valid": 0,
+            "total": 0
+          }
+        },
+        "entries": {
+          "kept": 10,
+          "dropped": 0
+        },
+        "specialsErrorCents": 0
+      },
+      {
+        "caseId": "PI-057",
+        "counts": {
+          "encounter": {
+            "tp": 8,
+            "fp": 0,
+            "fn": 0
+          },
+          "diagnosis": {
+            "tp": 11,
+            "fp": 0,
+            "fn": 1
+          },
+          "procedure": {
+            "tp": 13,
+            "fp": 0,
+            "fn": 0
+          },
+          "bill_line": {
+            "tp": 15,
+            "fp": 0,
+            "fn": 1
+          },
+          "gap": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "pre_existing": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "contradiction": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "byFormat": {
+          "text": {
+            "encounter": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "procedure": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "bill_line": {
+              "tp": 6,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "pdf": {
+            "encounter": {
+              "tp": 4,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "procedure": {
+              "tp": 7,
+              "fp": 0,
+              "fn": 0
+            },
+            "bill_line": {
+              "tp": 6,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "scan": {
+            "encounter": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 1
+            },
+            "procedure": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            },
+            "bill_line": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 1
+            }
+          }
+        },
+        "provider": {
+          "correct": 8,
+          "total": 8
+        },
+        "citations": {
+          "valid": 62,
+          "total": 63
+        },
+        "citationsByFormat": {
+          "text": {
+            "valid": 11,
+            "total": 11
+          },
+          "pdf": {
+            "valid": 29,
+            "total": 29
+          },
+          "scan": {
+            "valid": 22,
+            "total": 23
+          }
+        },
+        "entries": {
+          "kept": 8,
+          "dropped": 0
+        },
+        "specialsErrorCents": 225600
+      },
+      {
+        "caseId": "PI-060",
+        "counts": {
+          "encounter": {
+            "tp": 11,
+            "fp": 0,
+            "fn": 1
+          },
+          "diagnosis": {
+            "tp": 20,
+            "fp": 1,
+            "fn": 4
+          },
+          "procedure": {
+            "tp": 22,
+            "fp": 3,
+            "fn": 3
+          },
+          "bill_line": {
+            "tp": 27,
+            "fp": 0,
+            "fn": 0
+          },
+          "gap": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 1
+          },
+          "pre_existing": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "contradiction": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "byFormat": {
+          "text": {
+            "encounter": {
+              "tp": 1,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            },
+            "procedure": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            },
+            "bill_line": {
+              "tp": 5,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "pdf": {
+            "encounter": {
+              "tp": 2,
+              "fp": 0,
+              "fn": 0
+            },
+            "diagnosis": {
+              "tp": 4,
+              "fp": 0,
+              "fn": 0
+            },
+            "procedure": {
+              "tp": 3,
+              "fp": 0,
+              "fn": 0
+            },
+            "bill_line": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0
+            }
+          },
+          "scan": {
+            "encounter": {
+              "tp": 8,
+              "fp": 0,
+              "fn": 1
+            },
+            "diagnosis": {
+              "tp": 14,
+              "fp": 1,
+              "fn": 4
+            },
+            "procedure": {
+              "tp": 17,
+              "fp": 3,
+              "fn": 3
+            },
+            "bill_line": {
+              "tp": 22,
+              "fp": 0,
+              "fn": 0
+            }
+          }
+        },
+        "provider": {
+          "correct": 10,
+          "total": 11
+        },
+        "citations": {
+          "valid": 97,
+          "total": 99
+        },
+        "citationsByFormat": {
+          "text": {
+            "valid": 14,
+            "total": 14
+          },
+          "pdf": {
+            "valid": 11,
+            "total": 11
+          },
+          "scan": {
+            "valid": 72,
+            "total": 74
+          }
+        },
+        "entries": {
+          "kept": 11,
+          "dropped": 0
+        },
+        "specialsErrorCents": 0
+      }
+    ]
+  }
+}

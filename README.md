@@ -105,7 +105,41 @@ recall. Text and digital PDF documents score 1.000 on every field; all losses ar
 
 ### Held-out results (20 cases, scored once)
 
-Not run yet. The code is frozen at the commit that adds this line; the held-out run follows.
+Run once on 2026-12-27 at commit `cff66c6` (clean tree, pushed before the run), with
+`pnpm eval:holdout`. Full table and per-format breakdown: [results/holdout.md](results/holdout.md);
+raw per-case scores: [results/holdout.json](results/holdout.json); run log:
+[results/holdout-runs.log](results/holdout-runs.log).
+
+| Metric | Target | rules | rules + model |
+|---|---|---|---|
+| encounter.recall | >= 0.90 | 0.989 (0.977-1.000) ✓ | 0.989 (0.977-1.000) ✓ |
+| encounter.precision | >= 0.95 | 1.000 (1.000-1.000) ✓ | 1.000 (1.000-1.000) ✓ |
+| provider.accuracy | >= 0.90 | 0.977 (0.958-0.993) ✓ | 0.977 (0.958-0.993) ✓ |
+| diagnosis.recall | >= 0.90 | 0.941 (0.904-0.975) ✓ | 0.943 (0.905-0.978) ✓ |
+| diagnosis.precision | >= 0.95 | 0.994 (0.986-1.000) ✓ | 0.994 (0.986-1.000) ✓ |
+| procedure.recall | >= 0.90 | 0.976 (0.956-0.993) ✓ | 0.976 (0.956-0.993) ✓ |
+| procedure.precision | >= 0.95 | 0.994 (0.980-1.000) ✓ | 0.994 (0.980-1.000) ✓ |
+| bill_line.recall | >= 0.90 | 0.978 (0.963-0.990) ✓ | 0.991 (0.983-0.998) ✓ |
+| bill_line.precision | >= 0.95 | 1.000 (1.000-1.000) ✓ | 1.000 (1.000-1.000) ✓ |
+| citation.validity | >= 0.98 | 0.994 (0.990-0.998) ✓ | 0.991 (0.984-0.997) ✓ |
+| gap.recall | >= 0.90 | 0.889 (0.565-0.980) **✗ missed** | 0.889 (0.565-0.980) **✗ missed** |
+| pre_existing.recall | >= 0.85 | 1.000 (0.676-1.000) ✓ | 1.000 (0.676-1.000) ✓ |
+| contradiction.recall |  | 1.000 (0.722-1.000) | 1.000 (0.722-1.000) |
+| specials: median abs error / cases exact | $0.00 | $0.00 ✓ / 19 of 20 | $0.00 ✓ / 19 of 20 |
+
+**Missed target: gap recall, 8 of 9 (0.889, Wilson 95% CI 0.565-0.980) against 0.90.** In case PI-060 the
+47-day gap was flagged, but OCR lost the date line of one physical therapy visit in a scanned note, so the
+gap was reported as ending at the next visit (51 days). The pre-registered match rule needs the same start
+and end dates, so this counts as one miss and one false positive. The rule and target are unchanged.
+
+Other notes:
+- Text and digital PDF documents again score 1.000 on every field. All losses are on scans: scan
+  diagnosis recall is 0.786 (rules) and 0.793 (with the model).
+- The local model adds little: +0.002 diagnosis recall and +0.013 bill-line recall, and it slightly lowers
+  citation validity (0.994 to 0.991) because its repairs on scans are cited less exactly.
+- Held-out cases come from the same templates as dev cases, so these numbers are an upper bound for real
+  records (see Limits).
+- With 9 gaps, 8 pre-existing conditions and 10 contradictions, those intervals are wide.
 
 ## Run
 
