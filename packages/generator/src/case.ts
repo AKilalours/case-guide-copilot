@@ -3,6 +3,7 @@ import { GAP_DAYS } from "@cgc/schema";
 import { DRUGS, FIRST, LAST, LATERAL, MECHANISMS, PLACES, PROCEDURES, REGIONS, type Region, type Side } from "./catalog.js";
 import { DocBuilder, col, rcol } from "./doc.js";
 import { rewriter, type Layout } from "./layouts.js";
+import { specRewriter, type LayoutSpec } from "./procedural.js";
 import { addDays, daysBetween, longDate, money, toDay, fromDay, usDate } from "./dates.js";
 import type { Rng } from "./rng.js";
 
@@ -67,12 +68,15 @@ export interface BuildOptions {
   layout?: Layout;
   /** Cumulative cut points for text and pdf; the rest are scans. */
   formatCuts?: [number, number];
+  /** A procedural layout (unseen-layout evaluation); overrides `layout`. */
+  spec?: LayoutSpec;
 }
 
-export function buildCase(caseId: string, split: "dev" | "holdout" | "stress", flags: CaseFlags, rng: Rng, opts: BuildOptions = {}): GeneratedCase {
+export function buildCase(caseId: string, split: "dev" | "holdout" | "stress" | "layouts", flags: CaseFlags, rng: Rng, opts: BuildOptions = {}): GeneratedCase {
   const layout = opts.layout ?? "default";
   const [cutText, cutPdf] = opts.formatCuts ?? [0.4, 0.75];
-  const rw = rewriter(layout);
+  const rw = opts.spec ? specRewriter(opts.spec) : rewriter(layout);
+  const layoutName = opts.spec ? `family-${opts.spec.family}` : layout;
   const r = rng.fork("plan");
   const t = rng.fork("text");
 
@@ -540,7 +544,7 @@ export function buildCase(caseId: string, split: "dev" | "holdout" | "stress", f
     treatmentGaps,
     preExisting: pre && preCite ? [{ code: pre.code, description: pre.description, diagnosedYear: preYear, cite: preCite }] : [],
     contradictions,
-    ...(layout === "default" ? {} : { layout }),
+    ...(layoutName === "default" ? {} : { layout: layoutName }),
   };
   const texts: Record<string, string> = {};
   for (const { b } of builders) texts[b.docId] = b.text();

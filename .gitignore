@@ -3,6 +3,7 @@ dist/
 *.tsbuildinfo
 data/generated/
 data/generated-stress/
+data/generated-layouts/
 data/reference/
 .env
 .env.*

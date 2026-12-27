@@ -100,7 +100,7 @@ export const Contradiction = z.object({
 export type Contradiction = z.infer<typeof Contradiction>;
 
 export const Scenario = z.enum(["motor_vehicle", "slip_and_fall"]);
-export const Split = z.enum(["dev", "holdout", "stress"]);
+export const Split = z.enum(["dev", "holdout", "stress", "layouts"]);
 
 export const CaseTruth = z.object({
   caseId: z.string(),
@@ -115,8 +115,8 @@ export const CaseTruth = z.object({
   treatmentGaps: z.array(TreatmentGap),
   preExisting: z.array(PreExisting),
   contradictions: z.array(Contradiction),
-  /** Set only for stress cases: the unseen document template family. */
-  layout: z.enum(["q", "r"]).optional(),
+  /** Set only for unseen-layout cases: "q" or "r" (stress set) or "family-A".. (procedural set). */
+  layout: z.string().optional(),
 });
 export type CaseTruth = z.infer<typeof CaseTruth>;
 
@@ -129,6 +129,20 @@ export type Splits = z.infer<typeof Splits>;
 
 export const StressSplit = z.object({ seed: z.number().int(), stress: z.array(z.string()).length(10) });
 export type StressSplit = z.infer<typeof StressSplit>;
+
+export const LayoutSplit = z.object({
+  seed: z.number().int(),
+  families: z.array(z.object({
+    family: z.string(),
+    /** Case 1: onboarding sample, text and PDF only, never scored. */
+    onboarding: z.string(),
+    /** Cases 2-6: scored. */
+    scored: z.array(z.string()).length(5),
+    /** The scored cases delivered entirely as fax scans. */
+    fax: z.array(z.string()),
+  })).length(4),
+});
+export type LayoutSplit = z.infer<typeof LayoutSplit>;
 
 /** Fixed layout shared by the generator, renderers and the citation checker. */
 export const PAGE_LINES = 40;
