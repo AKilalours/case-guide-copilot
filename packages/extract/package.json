@@ -1,0 +1,18 @@
+{
+  "name": "@cgc/extract",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "src/index.ts",
+  "scripts": {
+    "extract": "tsx src/cli.ts"
+  },
+  "dependencies": {
+    "@cgc/schema": "workspace:*",
+    "pdfjs-dist": "^4.10.38",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@cgc/generator": "workspace:*"
+  }
+}

@@ -6,8 +6,8 @@ chronology, flags gaps in treatment, pre-existing conditions and contradictions,
 
 | Phase | What | Status |
 |---|---|---|
-| A | Sample case generator and ground truth | this PR |
-| B | Extraction agent and cited chronology | planned |
+| A | Sample case generator and ground truth | done |
+| B | Extraction agent and cited chronology | done |
 | C | Case Guides (per-firm config) and onboarding CLI | planned |
 | D | Case-management connector (mock) | planned |
 | E | Voice intake agent | planned |
@@ -52,6 +52,61 @@ holds a hash of every case, and the tests fail if the generator output changes, 
 cannot drift without a visible diff. The metrics and targets are fixed in advance in
 [docs/eval-plan.md](docs/eval-plan.md).
 
+## Cited chronology (PR B)
+
+`pnpm extract PI-001` reads one case's delivered files and prints its medical chronology: date, provider,
+diagnoses (ICD-10), treatment (CPT), cost, and the document, page and line behind every entry. It then
+flags treatment gaps of 30+ days, pre-existing conditions and contradictions, and totals the medical
+specials. Add `--llm` to use the local model for hard fields, and `--json out.json` to save the result.
+
+```
+documents ──► ingest ──────────────► rules ─────────────► local model ─────► citation check ──► chronology + flags
+              text: lines             labels, codes,      (Ollama, only       value must be on
+              PDF: pdf.js text layer   bill rows, OCR      lines the rules     the cited line,
+              scan: Tesseract word     repairs ($ → S)     could not read)     else dropped
+              boxes, deskewed, line
+              number from position
+```
+
+- The pipeline only sees `cases/<id>/`: the delivered files. A test runs it from a folder with no truth
+  files, and another checks that its source never refers to them.
+- Every shown value cites a line. If the cited line does not contain the value (after folding common OCR
+  confusions such as `$` for `S`), the value or the whole entry is dropped.
+- The local model is `qwen2.5:7b` through Ollama, temperature 0, with answers cached by prompt hash so a
+  rerun is identical. No hosted model is used.
+- After inspecting **dev** errors, I added deterministic OCR repairs to the rules (leading `S` read as
+  `$`, `§` or `5`; `Dx:` read as `px:`; debris around bill rows) and made code grounding exact. The model
+  was poor at character-level repair (it turned `$13.4XXD` into `S34.4XXD`), so it is now only asked about
+  lines the rules still cannot read.
+
+### Dev results (40 cases, used for building)
+
+`pnpm eval --split dev` (needs `pnpm gen` first; full table in [results/dev.md](results/dev.md)):
+
+| Metric | Target | rules | rules + model |
+|---|---|---|---|
+| encounter.recall | >= 0.90 | 0.988 (0.977-0.996) | 0.988 (0.977-0.996) |
+| encounter.precision | >= 0.95 | 1.000 (1.000-1.000) | 1.000 (1.000-1.000) |
+| provider.accuracy | >= 0.90 | 0.991 (0.983-0.998) | 0.991 (0.983-0.998) |
+| diagnosis.recall | >= 0.90 | 0.960 (0.940-0.977) | 0.964 (0.945-0.980) |
+| diagnosis.precision | >= 0.95 | 0.997 (0.991-1.000) | 0.997 (0.991-1.000) |
+| procedure.recall | >= 0.90 | 0.971 (0.957-0.983) | 0.974 (0.962-0.986) |
+| procedure.precision | >= 0.95 | 0.998 (0.994-1.000) | 0.998 (0.994-1.000) |
+| bill_line.recall | >= 0.90 | 0.963 (0.915-0.991) | 0.966 (0.919-0.993) |
+| bill_line.precision | >= 0.95 | 0.999 (0.997-1.000) | 0.999 (0.997-1.000) |
+| citation.validity | >= 0.98 | 0.997 (0.995-0.999) | 0.996 (0.993-0.998) |
+| gap.recall | >= 0.90 | 1.000 (0.824-1.000) | 1.000 (0.824-1.000) |
+| pre_existing.recall | >= 0.85 | 1.000 (0.806-1.000) | 1.000 (0.806-1.000) |
+| contradiction.recall |  | 0.950 (0.764-0.991) | 0.950 (0.764-0.991) |
+| specials: median abs error / cases exact | $0.00 | $0.00 / 38 of 40 | $0.00 / 39 of 40 |
+
+Intervals are 95%: case-level bootstrap for item metrics, Wilson for gap, pre-existing and contradiction
+recall. Text and digital PDF documents score 1.000 on every field; all losses are on scans.
+
+### Held-out results (20 cases, scored once)
+
+Not run yet. The code is frozen at the commit that adds this line; the held-out run follows.
+
 ## Run
 
 ```
@@ -60,15 +115,22 @@ pnpm install
 pnpm gen          # text, PDFs and scans, about 40 s
 pnpm gen --no-render   # text and truth only, under 1 s
 pnpm test
+pnpm extract PI-001          # one chronology (add --llm for the local model)
+pnpm eval --split dev         # score dev cases, both configurations
+pnpm eval:holdout             # held-out, once: refuses to overwrite results/holdout.json
 ```
 
-Requires Node 20+. The OCR legibility test runs only when the Tesseract CLI is installed.
+Requires Node 20+ and the Tesseract CLI. The rules + model configuration needs Ollama running locally
+with `qwen2.5:7b` pulled (`ollama pull qwen2.5:7b`).
 
 ## Limits
 
 - Sample data only. All cases come from one generator's templates, so held-out cases are new content,
   not new document layouts.
 - Scanned pages are simulated (skew, specks, uneven ink), milder than many real faxes.
+- The rules are written against this generator's document layouts. Real records from other systems
+  would need new rules or more model work, and scores would be lower.
+- Codes are checked for shape (including the ICD-10-CM 7th character), not against the full CMS code set.
 
 ---
 

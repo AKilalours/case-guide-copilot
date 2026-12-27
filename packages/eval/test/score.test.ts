@@ -1,0 +1,90 @@
+import { describe, expect, it } from "vitest";
+import type { CaseResult, CaseTruth, Citation } from "@cgc/schema";
+import { generateAll } from "@cgc/generator/src/generate.js";
+import { aggregate } from "../src/report.js";
+import { citationValid, normProvider, scoreCase } from "../src/score.js";
+
+const cases = generateAll().cases.filter((c) => c.truth.split === "dev").slice(0, 8);
+const canon = (texts: Record<string, string>) => Object.fromEntries(Object.entries(texts).map(([k, v]) => [k, v.replace(/\n$/, "").split("\n")]));
+const q = (c: Citation) => ({ ...c, quote: "" });
+
+/** A result that reproduces the truth exactly, to check the scorer gives full marks. */
+function perfect(t: CaseTruth): CaseResult {
+  return {
+    caseId: t.caseId,
+    config: "rules",
+    chronology: t.encounters.map((e, i) => ({
+      entryId: `C${i}`, date: e.date, docId: e.docId, docType: "er_visit", facility: e.facility, provider: e.provider,
+      dateCite: q(e.dateCite), providerCite: q(e.providerCite),
+      diagnoses: e.diagnoses.map((d) => ({ code: d.code, description: d.description, cite: q(d.cite), via: "rules" as const })),
+      procedures: e.procedures.map((p) => ({ code: p.cpt, units: p.units, description: p.description, cite: q(p.cite), via: "rules" as const })),
+      costCents: null, costCites: [],
+    })),
+    bills: t.bills.map((b) => ({ docId: b.docId, facility: b.facility, kind: "itemized_bill" as const, lines: b.lines.map((l) => ({ date: l.date, code: l.code, units: 1, amountCents: l.amountCents, cite: q(l.cite), via: "rules" as const })), totalCents: b.totalCents, totalCite: q(b.totalCite) })),
+    flags: {
+      gaps: t.treatmentGaps.map((g) => ({ ...g, fromCite: q(t.encounters[0]!.dateCite), toCite: q(t.encounters[0]!.dateCite) })),
+      preExisting: t.preExisting.map((p) => ({ code: p.code, description: p.description, cite: q(p.cite), via: "rules" as const })),
+      contradictions: t.contradictions.map((c) => ({ kind: c.kind, a: { value: c.a.value, cite: q(c.a.cite) }, b: { value: c.b.value, cite: q(c.b.cite) } })),
+      specialsTotalCents: t.specialsTotalCents,
+      specialsNote: null,
+    },
+    emitted: [
+      ...t.encounters.flatMap((e) => [
+        { field: "date" as const, value: e.date, cite: q(e.dateCite), grounded: true },
+        { field: "provider" as const, value: e.provider, cite: q(e.providerCite), grounded: true },
+        ...e.diagnoses.map((d) => ({ field: "diagnosis" as const, value: d.code, cite: q(d.cite), grounded: true })),
+      ]),
+      ...t.bills.flatMap((b) => b.lines.map((l) => ({ field: "bill_line" as const, value: `${l.date}|${l.code}|${l.amountCents}`, cite: q(l.cite), grounded: true }))),
+    ],
+    dropped: [],
+    llmCalls: 0,
+  };
+}
+
+describe("scorer", () => {
+  it("gives full marks to a perfect result", () => {
+    const scores = cases.map((c) => scoreCase(c.truth, perfect(c.truth), canon(c.texts)));
+    const r = aggregate(scores);
+    for (const k of ["encounter", "diagnosis", "procedure", "bill_line"]) {
+      expect(r.metrics[`${k}.precision`]!.value).toBe(1);
+      expect(r.metrics[`${k}.recall`]!.value).toBe(1);
+    }
+    expect(r.metrics["citation.validity"]!.value).toBe(1);
+    expect(r.metrics["provider.accuracy"]!.value).toBe(1);
+    expect(r.specials.exact).toBe(cases.length);
+    expect(Object.values(r.targets).every((t) => t.met)).toBe(true);
+  });
+
+  it("counts a missing diagnosis as a miss and a wrong one as a false positive", () => {
+    const c = cases[0]!;
+    const res = perfect(c.truth);
+    const dx = res.chronology[0]!.diagnoses[0]!;
+    dx.code = "Z99.89";
+    const s = scoreCase(c.truth, res, canon(c.texts));
+    expect(s.counts.diagnosis.fp).toBe(1);
+    expect(s.counts.diagnosis.fn).toBe(1);
+  });
+
+  it("checks citations strictly against the canonical line", () => {
+    const c = cases[0]!;
+    const e = c.truth.encounters[0]!;
+    const lines = canon(c.texts);
+    expect(citationValid({ field: "date", value: e.date, cite: q(e.dateCite), grounded: true }, lines)).toBe(true);
+    expect(citationValid({ field: "date", value: e.date, cite: q({ ...e.dateCite, line: e.dateCite.line + 1 }), grounded: true }, lines)).toBe(false);
+    expect(citationValid({ field: "date", value: e.date, cite: q({ ...e.dateCite, line: 41 }), grounded: true }, lines)).toBe(false);
+    const d = e.diagnoses[0]!;
+    expect(citationValid({ field: "diagnosis", value: d.code.slice(0, -1), cite: q(d.cite), grounded: true }, lines)).toBe(false);
+  });
+
+  it("matches providers without credentials or punctuation", () => {
+    expect(normProvider("Conrad Haverford, PT, DPT")).toBe(normProvider("conrad haverford"));
+    expect(normProvider("Imani Oyelaran, MD")).not.toBe(normProvider("Imani Okafor, MD"));
+  });
+
+  it("specials error is the absolute difference in cents", () => {
+    const c = cases[1]!;
+    const res = perfect(c.truth);
+    res.flags.specialsTotalCents += 1234;
+    expect(scoreCase(c.truth, res, canon(c.texts)).specialsErrorCents).toBe(1234);
+  });
+});
