@@ -19,22 +19,37 @@ export interface CaseScore {
   citationsByFormat: Record<DocFormat, { valid: number; total: number }>;
   entries: { kept: number; dropped: number };
   specialsErrorCents: number;
+  /** Code-to-visit assignment (docs/eval-plan-layouts.md): extracted codes that are true codes in that document, and how many sit on the visit with the right date. */
+  assignment: { correct: number; total: number };
 }
 
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-/** Every printed date form in any sample layout: 03/14/2025, March 14, 2025, 14-Mar-2025, 2025-03-14. */
+/**
+ * Every printed date form in any sample layout: 03/14/2025, March 14, 2025, 14-Mar-2025, 2025-03-14,
+ * and the procedural layouts' 3/14/25, Mar 14, 2025, 14 March 2025, 14.03.2025. A test shows the
+ * procedural forms never occur in dev or held-out documents, so adding them changes no earlier score.
+ */
 const dateForms = (iso: string) => {
   const [y, m, d] = iso.split("-");
-  return [`${m}/${d}/${y}`, `${MONTHS[Number(m) - 1]} ${Number(d)}, ${y}`, `${d}-${MON[Number(m) - 1]}-${y}`, iso];
+  const mi = Number(m) - 1, di = Number(d);
+  return [
+    `${m}/${d}/${y}`, `${MONTHS[mi]} ${di}, ${y}`, `${d}-${MON[mi]}-${y}`, iso,
+    `${Number(m)}/${di}/${y!.slice(2)}`, `${MON[mi]} ${di}, ${y}`, `${di} ${MONTHS[mi]} ${y}`, `${d}.${m}.${y}`,
+  ];
 };
 const money = (c: number) => `$${(c / 100).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ",")}`;
-/** Every printed money form in any sample layout: $1,450.00, 1,450.00, USD 1450.00. */
+/** Every printed money form in any sample layout: $1,450.00, 1,450.00, USD 1450.00, 1450.00 USD, $1450.00. */
 const hasMoney = (line: string, c: number) => {
   const esc = (x: string) => x.replace(/[.$]/g, "\\$&");
   const comma = money(c).slice(1), plain = (c / 100).toFixed(2);
   // Whole amounts only: 1,450.00 must not match inside 11,450.00.
-  return new RegExp(`(^|[^\\d,.])\\$?${esc(comma)}(?![\\d])`).test(line) || new RegExp(`USD ${esc(plain)}(?![\\d])`).test(line);
+  return (
+    new RegExp(`(^|[^\\d,.])\\$?${esc(comma)}(?![\\d])`).test(line) ||
+    new RegExp(`USD ${esc(plain)}(?![\\d])`).test(line) ||
+    new RegExp(`(^|[^\\d,.])\\$?${esc(plain)} USD`).test(line) ||
+    new RegExp(`(^|[^\\d,.])\\$${esc(plain)}(?![\\d])`).test(line)
+  );
 };
 const zero = (): Counts => ({ tp: 0, fp: 0, fn: 0 });
 
@@ -139,8 +154,27 @@ export function scoreCase(truth: CaseTruth, result: CaseResult, canonical: Recor
     if (ok) citationsByFormat[f].valid++;
   }
 
+  // Code-to-visit assignment: of extracted codes that are a true code of some visit in the same
+  // document, the share attached to a visit with a date on which that code is true.
+  const codeDates = new Map<string, Set<string>>();
+  for (const e of truth.encounters)
+    for (const c of [...e.diagnoses.map((d) => d.code), ...e.procedures.map((p) => p.cpt)]) {
+      const k = `${e.docId}|${c}`;
+      if (!codeDates.has(k)) codeDates.set(k, new Set());
+      codeDates.get(k)!.add(e.date);
+    }
+  const assignment = { correct: 0, total: 0 };
+  for (const e of result.chronology)
+    for (const c of [...e.diagnoses.map((d) => d.code), ...e.procedures.map((p) => p.code)]) {
+      const dates = codeDates.get(`${e.docId}|${c}`);
+      if (!dates) continue;
+      assignment.total++;
+      if (dates.has(e.date)) assignment.correct++;
+    }
+
   return {
     caseId: truth.caseId,
+    assignment,
     counts,
     byFormat,
     provider: { correct, total },

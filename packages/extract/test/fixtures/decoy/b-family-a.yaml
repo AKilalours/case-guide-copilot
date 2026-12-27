@@ -1,0 +1,27 @@
+source: Test fixture, layout family A of test seed 29
+titles:
+  er_visit: [EMERGENCY CARE NOTE]
+  imaging_report: [X-RAY / CT REPORT, MRI RESULT]
+  specialist_note: [Specialist Evaluation, RETURN VISIT]
+  pt_note: [Physical Rehab Evaluation, Therapy Progress Log]
+  pharmacy_record: [PHARMACY PROFILE]
+  itemized_bill: [Charge Detail]
+date_format: M/D/YY
+labels:
+  visit_date: [Encounter date, Exam date]
+  provider: [Attending, Radiologist, Treating doctor, Therapist]
+  injury_date: [Accident date]
+  mechanism: [Mechanism]
+  side: [Side]
+  total: [Amount due]
+sections:
+  diagnoses: [Clinical diagnoses, Assessment and diagnoses, Indications]
+  procedures: [Services provided, Procedures done, Imaging performed]
+  history: [Past history, PMH]
+  other: [Complaint, Narrative, Physical, Disposition, Report, Impression, Plan of care, Update, Present illness, Reported, Measurements]
+patterns:
+  diagnosis: '^(?<description>.+?) \(ICD-10 (?<code>[A-Z]\d{2}(?:\.[0-9A-Z]{1,4})?)\)$'
+  procedure: '^(?<description>.+?) / (?<code>\d{5}) / units (?<units>\d+)$'
+  bill_line: '^(?<date>\d{1,2}/\d{1,2}/\d{2}) (?<code>\d{5}) .+? (?<units>\d+) (?<amount>[\d,]+\.\d{2} USD)$'
+  pharmacy_line: '^(?<date>\d{1,2}/\d{1,2}/\d{2}) #\d+ .+? (?<amount>[\d,]+\.\d{2} USD)$'
+  history: '^(?<description>.+?)\W+\(?(?<code>[A-Z]\d{2}\.[0-9A-Z]{1,4})\b'

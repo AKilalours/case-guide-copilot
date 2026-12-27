@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { CaseResult, CaseTruth, Citation } from "@cgc/schema";
-import { generateAll } from "@cgc/generator/src/generate.js";
+import { generateAll, generateLayoutSet } from "@cgc/generator/src/generate.js";
 import { aggregate } from "../src/report.js";
 import { citationValid, normProvider, scoreCase } from "../src/score.js";
 
@@ -42,6 +42,40 @@ function perfect(t: CaseTruth): CaseResult {
 }
 
 describe("scorer", () => {
+  it("code-to-visit assignment: full marks when codes sit on their visits, misses when moved to another visit", () => {
+    const c = cases.find((x) => x.truth.encounters.some((e, i) => i > 0 && e.docId === x.truth.encounters[i - 1]!.docId && e.date !== x.truth.encounters[i - 1]!.date))!;
+    const t = c.truth;
+    expect(scoreCase(t, perfect(t), canon(c.texts)).assignment).toEqual({ correct: expect.any(Number), total: expect.any(Number) });
+    const s0 = scoreCase(t, perfect(t), canon(c.texts)).assignment;
+    expect(s0.correct).toBe(s0.total);
+    // Move every code of one multi-visit document onto its first visit's date.
+    const r = perfect(t);
+    const i = t.encounters.findIndex((e, k) => k > 0 && e.docId === t.encounters[k - 1]!.docId && e.date !== t.encounters[k - 1]!.date);
+    const moved = r.chronology[i]!;
+    moved.date = t.encounters[i - 1]!.date;
+    const s1 = scoreCase(t, r, canon(c.texts)).assignment;
+    const onlyOnMovedDay = moved.diagnoses.concat(moved.procedures as never[]).filter((d) => !t.encounters.some((e) => e.docId === moved.docId && e.date === moved.date && [...e.diagnoses.map((x) => x.code), ...e.procedures.map((x) => x.cpt)].includes(d.code))).length;
+    expect(s1.total).toBe(s0.total);
+    expect(s1.correct).toBe(s0.total - onlyOnMovedDay);
+  });
+
+  it("accepts the procedural layouts' printed dates and amounts in citation checks", () => {
+    const ds = generateLayoutSet(29);
+    let checked = 0;
+    for (const c of ds.cases.slice(0, 6)) {
+      const lines = canon(c.texts);
+      for (const e of c.truth.encounters) {
+        expect(citationValid({ field: "date", value: e.date, cite: q(e.dateCite), grounded: true }, lines)).toBe(true);
+        checked++;
+      }
+      for (const b of c.truth.bills) for (const l of b.lines) {
+        expect(citationValid({ field: "bill_line", value: `${l.date}|${l.code}|${l.amountCents}`, cite: q(l.cite), grounded: true }, lines)).toBe(true);
+        checked++;
+      }
+    }
+    expect(checked).toBeGreaterThan(50);
+  });
+
   it("gives full marks to a perfect result", () => {
     const scores = cases.map((c) => scoreCase(c.truth, perfect(c.truth), canon(c.texts)));
     const r = aggregate(scores);
