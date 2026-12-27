@@ -113,6 +113,28 @@ metric, by half, including misses.
   sources would vary in ways the lists do not cover.
 - Fax image cleanup is not part of this work.
 
+## Clarifications before the freeze
+
+Added while building, before the seed was given and before any evaluation data existed. No metric or
+target changed.
+
+1. **Reading order.** For each document: the built-in rules read it; a source profile whose titles match
+   replaces that reading only if it reads strictly more facts (visits, codes, bill lines, totals, history
+   entries); the model fallback runs only if neither read anything. Titles are shared between sources, so
+   among matching profiles the one that reads the most wins. This keeps "rules first", and avoids the built-in
+   rules half-reading a new source and blocking its profile. Found while practising on test seed 29, where
+   several families share titles.
+2. **Files allowed after the freeze**: `profiles/`, `results/` and `data/layouts-manifest.json` (written by
+   step 5, generating the set). The freeze commit is marked with the git tag `layouts-freeze`; `pnpm
+   eval:layouts` refuses to run if anything else changed since that tag.
+3. **Onboarding tools.** `pnpm onboard:show <family>` prints the onboarding sample's documents and refuses any
+   other case. Ground truth of the onboarding sample may be used to check a profile, as stated above.
+4. **Model fallback output** is marked `via: llm`, like PR B's line repairs. Dates the model copies as
+   printed are read by value; the cited line must still contain the date.
+5. **Practice.** The engine was developed against layouts from test seeds (1, 2, 3, 11, 29, 101, 4242,
+   90001), never the evaluation seed. Practice profiles are not committed under `profiles/`; one is a test
+   fixture.
+
 ## Changes after results
 
 None yet.

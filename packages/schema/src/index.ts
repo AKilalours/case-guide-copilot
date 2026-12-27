@@ -194,7 +194,7 @@ export type EmittedCitation = z.infer<typeof EmittedCitation>;
 
 export const CaseResult = z.object({
   caseId: z.string(),
-  config: z.enum(["rules", "rules+llm"]),
+  config: z.enum(["rules", "rules+llm", "option1", "option2", "combined"]),
   chronology: z.array(ChronologyEntry),
   bills: z.array(ExtractedBill),
   flags: z.object({
@@ -211,5 +211,7 @@ export const CaseResult = z.object({
   emitted: z.array(EmittedCitation),
   dropped: z.array(z.object({ field: z.string(), value: z.string(), reason: z.string() })),
   llmCalls: z.number().int(),
+  /** Unseen-layout configurations only: which reader handled each document (rules, profile:<file>, fallback). */
+  readBy: z.record(z.string()).optional(),
 });
 export type CaseResult = z.infer<typeof CaseResult>;

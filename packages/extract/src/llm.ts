@@ -21,9 +21,11 @@ export class LocalModel {
   calls = 0;
   constructor(private readonly opts: LlmOptions) {}
 
-  async json<T>(prompt: string, schema: z.ZodType<T>): Promise<T | undefined> {
+  /** `extra` adds Ollama options (context size, output cap); without it the cache key is the PR B one. */
+  async json<T>(prompt: string, schema: z.ZodType<T, z.ZodTypeDef, unknown>, extra?: Record<string, number>): Promise<T | undefined> {
     this.calls++;
-    const key = createHash("sha256").update(`${this.opts.model}\n${prompt}`).digest("hex").slice(0, 32);
+    const keyText = extra ? `${this.opts.model}\n${JSON.stringify(extra)}\n${prompt}` : `${this.opts.model}\n${prompt}`;
+    const key = createHash("sha256").update(keyText).digest("hex").slice(0, 32);
     const file = this.opts.cacheDir ? join(this.opts.cacheDir, `${key}.json`) : undefined;
     let raw: string | undefined;
     if (file) raw = await readFile(file, "utf8").catch(() => undefined);
@@ -31,7 +33,7 @@ export class LocalModel {
       const res = await fetch(`${this.opts.host}/api/generate`, {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ model: this.opts.model, prompt, format: "json", stream: false, options: { temperature: 0, seed: 1 } }),
+        body: JSON.stringify({ model: this.opts.model, prompt, format: "json", stream: false, options: { temperature: 0, seed: 1, ...extra } }),
       });
       if (!res.ok) throw new Error(`Ollama returned ${res.status}. Is "ollama serve" running with ${this.opts.model} pulled?`);
       raw = ((await res.json()) as { response: string }).response;

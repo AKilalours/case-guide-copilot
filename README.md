@@ -79,6 +79,7 @@ PR C's Case Guides are for; this result is the baseline they have to move.
 |---|---|---|
 | A | Sample case generator and ground truth | done |
 | B | Extraction agent and cited chronology | done (B1: headline, B2: stress set and ICD-10-CM check) |
+| B3 | Unseen layouts: source profiles, model fallback, new evaluation set | in progress: plan and generator committed, code being frozen ([plan](docs/eval-plan-layouts.md)) |
 | C | Case Guides (per-firm config) and onboarding CLI | planned |
 | D | Case-management connector (mock) | planned |
 | E | Voice intake agent | planned |
@@ -270,6 +271,15 @@ with `qwen2.5:7b` pulled (`ollama pull qwen2.5:7b`).
   The separate audit against the CMS list found 2 extracted codes that are not real codes.
 - On unseen document layouts the pipeline extracts nothing (stress set above). It only works on sources
   it has layout rules for.
+
+## Still open
+
+- **Fax image cleanup.** Fax-quality OCR places only 21.6% of lines correctly. Image cleanup before OCR
+  (upscaling, denoising, thresholding) is a separate piece of work and is not planned yet. The unseen-layout
+  evaluation reports its fax half without targets for this reason.
+- **Unseen layouts (B3).** Source profiles (configuration per document source) and a local-model fallback,
+  evaluated on a new, never-seen set of layouts with targets written down first
+  ([docs/eval-plan-layouts.md](docs/eval-plan-layouts.md)). Not scored yet.
 
 ---
 
