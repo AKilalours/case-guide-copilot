@@ -16,7 +16,10 @@
     "eval:ingest": "pnpm --filter @cgc/eval exec tsx src/diag-ingest.ts --all-dev",
     "results:compare": "pnpm --filter @cgc/eval exec tsx src/compare.ts",
     "gen:stress": "pnpm --filter @cgc/generator gen --stress",
-    "eval:stress": "pnpm --filter @cgc/eval eval --split stress"
+    "eval:stress": "pnpm --filter @cgc/eval eval --split stress",
+    "eval:ingest:stress": "pnpm --filter @cgc/eval exec tsx src/diag-ingest.ts --split stress",
+    "codes:fetch": "pnpm --filter @cgc/eval exec tsx src/fetch-cli.ts",
+    "codes:audit": "pnpm --filter @cgc/eval exec tsx src/codes-audit.ts"
   },
   "devDependencies": {
     "@types/node": "^20.17.0",

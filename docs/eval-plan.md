@@ -64,3 +64,11 @@ hard fields. Both are reported, including where the model makes things worse.
 
 None. Held-out run completed once on 2026-12-27 at commit cff66c6. Gap recall (0.889) missed its
 0.90 target; it is reported as missed, and no metric, rule or target was changed.
+
+## Stress set (added in PR B2, after the held-out run)
+
+Added on request after the held-out results were known, so it is not part of the pre-registration. It uses
+the same metrics, match rules and score-once protocol (`results/stress.json`, refuses to overwrite). The
+extraction pipeline was not changed. The scorer was extended to accept the stress layouts' printed date
+and money forms; a test shows those forms never occur in dev or held-out documents, and rescoring dev gave
+identical numbers. Result: every extraction metric fell to 0 (see README).

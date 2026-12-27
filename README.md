@@ -34,13 +34,51 @@ Sources: results/dev.json (uncommitted changes on top of commit fa04783); result
   pre-registered in [docs/eval-plan.md](docs/eval-plan.md). Nothing was changed after seeing it.
 - One target was missed: treatment gaps, 8 of 9. The missed gap was flagged with the wrong end date
   because OCR lost one visit's date line on a scanned page (details below).
-- **This is an upper bound.** Held-out cases share the generator's document layouts with dev cases. Real
-  records from other systems would score lower (see Limits).
+- **This is an upper bound.** Held-out cases share the generator's document layouts with dev cases.
+
+### Realistic estimate: unseen layouts and fax noise
+
+The same frozen pipeline on a stress set of 10 cases written in **two document templates its rules never
+saw** (different titles, labels, date and money formats, bill column order), about two thirds of them
+delivered as noisy fax scans. Scored once (`pnpm eval:stress`, commit `cdaafb7`).
+
+| Metric | Target | Held-out: upper bound (20, same layouts) | Stress: realistic estimate (10, new layouts + fax) | Change |
+|---|---|---|---|---|
+| Visits found (recall) | ≥ 0.90 | 0.989 [0.977-1.000] | 0.000 [0.000-0.000] ✗ | -0.989 |
+| Visits found (precision) | ≥ 0.95 | 1.000 [1.000-1.000] | n/a (nothing extracted) | n/a |
+| Provider correct | ≥ 0.90 | 0.977 [0.958-0.993] | n/a (nothing extracted) | n/a |
+| ICD-10 codes (recall) | ≥ 0.90 | 0.941 [0.904-0.975] | 0.000 [0.000-0.000] ✗ | -0.941 |
+| ICD-10 codes (precision) | ≥ 0.95 | 0.994 [0.986-1.000] | n/a (nothing extracted) | n/a |
+| CPT codes (recall) | ≥ 0.90 | 0.976 [0.956-0.993] | 0.000 [0.000-0.000] ✗ | -0.976 |
+| CPT codes (precision) | ≥ 0.95 | 0.994 [0.980-1.000] | n/a (nothing extracted) | n/a |
+| Bill lines (recall) | ≥ 0.90 | 0.978 [0.963-0.990] | 0.000 [0.000-0.000] ✗ | -0.978 |
+| Bill lines (precision) | ≥ 0.95 | 1.000 [1.000-1.000] | n/a (nothing extracted) | n/a |
+| Citations valid | ≥ 0.98 | 0.994 [0.990-0.998] | n/a (nothing extracted) | n/a |
+| Treatment gaps found | ≥ 0.90 | 0.889 (8/9) [0.565-0.980] ✗ | 0.000 (0/5) [0.000-0.434] ✗ | -0.889 |
+| Pre-existing conditions found | ≥ 0.85 | 1.000 (8/8) [0.676-1.000] | 0.000 (0/4) [0.000-0.490] ✗ | -1.000 |
+| Contradictions found |  | 1.000 (10/10) [0.722-1.000] | 0.000 (0/5) [0.000-0.434] | -1.000 |
+| Specials exact to the cent | | 19/20 [0.764-0.991] | 0/10 [0.000-0.278] | -0.950 |
+| Specials median abs error | $0.00 | $0.00 | $5656.27 | +$5656.27 |
+
+Configuration: rules. Brackets: 95% CI (case-level bootstrap; Wilson where a count is shown). ✗ = pre-registered target missed.
+Sources: results/holdout.json (commit cff66c6); results/stress.json (commit cdaafb7).
+
+**It drops to zero.** The pipeline reads the stress documents (text and PDF lines arrive 100% intact), but
+none of the new titles, labels (`DOS:`, `Encounter date:`) or date formats (`02-Apr-2025`, `2025-04-02`)
+match its rules, so it opens no visits and no bills; the local model is only consulted inside sections the
+rules already recognise, so it never ran. Fax noise is a second, separate loss: OCR places only 21.6% of fax
+lines on the right line, against 98.8% on the dev scans (`pnpm eval:ingest:stress`, `pnpm eval:ingest`).
+
+What this means: the held-out numbers measure a pipeline tuned to known document sources. Each new source
+(a hospital system, a billing vendor) needs its own layout rules before the numbers above apply, and
+heavily degraded faxes need better imaging or a different OCR approach. Per-source configuration is what
+PR C's Case Guides are for; this result is the baseline they have to move.
+
 
 | Phase | What | Status |
 |---|---|---|
 | A | Sample case generator and ground truth | done |
-| B | Extraction agent and cited chronology | done |
+| B | Extraction agent and cited chronology | done (B1: headline, B2: stress set and ICD-10-CM check) |
 | C | Case Guides (per-firm config) and onboarding CLI | planned |
 | D | Case-management connector (mock) | planned |
 | E | Voice intake agent | planned |
@@ -174,6 +212,32 @@ Other notes:
   records (see Limits).
 - With 9 gaps, 8 pre-existing conditions and 10 contradictions, those intervals are wide.
 
+### ICD-10-CM codes checked against the official list (PR B2)
+
+`pnpm codes:fetch` downloads the CMS FY2027 ICD-10-CM release (public domain; 6.4 MB, so not committed),
+checks its SHA-256 and extracts the code list into `data/reference/`. `pnpm codes:audit` then checks every
+code the frozen pipeline extracts. Report only: nothing in the pipeline or any score changed.
+
+### ICD-10-CM check against the official CMS list (FY2027, 74,879 billable codes)
+
+| Split | Config | Codes extracted | Valid format | Real codes | **Valid format, not a real code** | Real code, not planted for that visit |
+|---|---|---|---|---|---|---|
+| dev | rules | 1056 | 1056 | 1056 | **0** | 0 |
+| dev | rules+llm | 1060 | 1060 | 1060 | **0** | 0 |
+| holdout | rules | 492 | 492 | 490 | **2** | 0 |
+| holdout | rules+llm | 493 | 493 | 491 | **2** | 0 |
+| stress | rules | 0 | 0 | 0 | **0** | 0 |
+| stress | rules+llm | 0 | 0 | 0 | **0** | 0 |
+
+Planted (ground-truth) codes: 1921 of 1921 are real billable codes.
+Examples, holdout rules: S13.4KXD (PI-014 D04 p2 l15); G39.012A (PI-036 D02 p1 l18)
+Examples, holdout rules+llm: S13.4KXD (PI-014 D04 p2 l15); G39.012A (PI-036 D02 p1 l18)
+
+Both invalid codes are OCR misreads on held-out scans (`K` read for `X`, `G` for `S`) that the format check
+let through; both were already counted as false positives in the held-out precision. Checking against the
+official list would have caught them. It is not part of the scored pipeline, because adding it after the
+held-out run would mean the held-out numbers no longer describe the code that produced them.
+
 ## Run
 
 ```
@@ -186,6 +250,10 @@ pnpm extract PI-001          # one chronology (add --llm for the local model)
 pnpm eval --split dev         # score dev cases, both configurations
 pnpm eval:holdout             # held-out, once: refuses to overwrite results/holdout.json
 pnpm results:compare          # dev vs held-out table from the committed result files
+pnpm gen:stress               # 10 stress cases in two unseen layouts with fax noise
+pnpm eval:stress              # stress set, once: refuses to overwrite results/stress.json
+pnpm codes:fetch              # official CMS ICD-10-CM list into data/reference/ (checksum verified)
+pnpm codes:audit              # extracted codes vs the official list
 ```
 
 Requires Node 20+ and the Tesseract CLI. The rules + model configuration needs Ollama running locally
@@ -198,7 +266,10 @@ with `qwen2.5:7b` pulled (`ollama pull qwen2.5:7b`).
 - Scanned pages are simulated (skew, specks, uneven ink), milder than many real faxes.
 - The rules are written against this generator's document layouts. Real records from other systems
   would need new rules or more model work, and scores would be lower.
-- Codes are checked for shape (including the ICD-10-CM 7th character), not against the full CMS code set.
+- The scored pipeline checks code shape (including the ICD-10-CM 7th character), not the official list.
+  The separate audit against the CMS list found 2 extracted codes that are not real codes.
+- On unseen document layouts the pipeline extracts nothing (stress set above). It only works on sources
+  it has layout rules for.
 
 ---
 

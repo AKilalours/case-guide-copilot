@@ -1,0 +1,79 @@
+{
+  "release": "FY2027",
+  "url": "https://www.cms.gov/files/zip/2027-code-descriptions-tabular-order.zip",
+  "sha256": "91c6c9d1117764ce72375a0f3a5493b1725dafbc1ab283b55799076c9e194965",
+  "billableCodes": 74879,
+  "truth": {
+    "total": 1921,
+    "real": 1921,
+    "notReal": []
+  },
+  "rows": [
+    {
+      "split": "dev",
+      "config": "rules",
+      "extracted": 1056,
+      "validFormat": 1056,
+      "realCodes": 1056,
+      "formatOkNotReal": 0,
+      "realButNotPlanted": 0,
+      "examples": []
+    },
+    {
+      "split": "dev",
+      "config": "rules+llm",
+      "extracted": 1060,
+      "validFormat": 1060,
+      "realCodes": 1060,
+      "formatOkNotReal": 0,
+      "realButNotPlanted": 0,
+      "examples": []
+    },
+    {
+      "split": "holdout",
+      "config": "rules",
+      "extracted": 492,
+      "validFormat": 492,
+      "realCodes": 490,
+      "formatOkNotReal": 2,
+      "realButNotPlanted": 0,
+      "examples": [
+        "S13.4KXD (PI-014 D04 p2 l15)",
+        "G39.012A (PI-036 D02 p1 l18)"
+      ]
+    },
+    {
+      "split": "holdout",
+      "config": "rules+llm",
+      "extracted": 493,
+      "validFormat": 493,
+      "realCodes": 491,
+      "formatOkNotReal": 2,
+      "realButNotPlanted": 0,
+      "examples": [
+        "S13.4KXD (PI-014 D04 p2 l15)",
+        "G39.012A (PI-036 D02 p1 l18)"
+      ]
+    },
+    {
+      "split": "stress",
+      "config": "rules",
+      "extracted": 0,
+      "validFormat": 0,
+      "realCodes": 0,
+      "formatOkNotReal": 0,
+      "realButNotPlanted": 0,
+      "examples": []
+    },
+    {
+      "split": "stress",
+      "config": "rules+llm",
+      "extracted": 0,
+      "validFormat": 0,
+      "realCodes": 0,
+      "formatOkNotReal": 0,
+      "realButNotPlanted": 0,
+      "examples": []
+    }
+  ]
+}
