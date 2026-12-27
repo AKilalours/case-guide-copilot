@@ -4,6 +4,39 @@ A portfolio project that reviews **sample** personal-injury medical records: it 
 chronology, flags gaps in treatment, pre-existing conditions and contradictions, and pushes results to a
 **mock** case-management system. Built in phases, one pull request each.
 
+## Headline result: held-out cases, scored once
+
+The extraction pipeline (rules only) on 20 held-out sample cases it was never tuned on, next to the 40 dev
+cases used to build it. Produced by `pnpm results:compare` from the committed result files.
+
+| Metric | Target | Dev (40, used for building) | Held-out (20, scored once) |
+|---|---|---|---|
+| Visits found (recall) | ≥ 0.90 | 0.988 [0.977-0.996] | 0.989 [0.977-1.000] |
+| Visits found (precision) | ≥ 0.95 | 1.000 [1.000-1.000] | 1.000 [1.000-1.000] |
+| Provider correct | ≥ 0.90 | 0.991 [0.983-0.998] | 0.977 [0.958-0.993] |
+| ICD-10 codes (recall) | ≥ 0.90 | 0.960 [0.940-0.977] | 0.941 [0.904-0.975] |
+| ICD-10 codes (precision) | ≥ 0.95 | 0.997 [0.991-1.000] | 0.994 [0.986-1.000] |
+| CPT codes (recall) | ≥ 0.90 | 0.971 [0.957-0.983] | 0.976 [0.956-0.993] |
+| CPT codes (precision) | ≥ 0.95 | 0.998 [0.994-1.000] | 0.994 [0.980-1.000] |
+| Bill lines (recall) | ≥ 0.90 | 0.963 [0.915-0.991] | 0.978 [0.963-0.990] |
+| Bill lines (precision) | ≥ 0.95 | 0.999 [0.997-1.000] | 1.000 [1.000-1.000] |
+| Citations valid | ≥ 0.98 | 0.997 [0.995-0.999] | 0.994 [0.990-0.998] |
+| Treatment gaps found | ≥ 0.90 | 1.000 (18/18) [0.824-1.000] | 0.889 (8/9) [0.565-0.980] ✗ |
+| Pre-existing conditions found | ≥ 0.85 | 1.000 (16/16) [0.806-1.000] | 1.000 (8/8) [0.676-1.000] |
+| Contradictions found |  | 0.950 (19/20) [0.764-0.991] | 1.000 (10/10) [0.722-1.000] |
+| Specials exact to the cent | | 38/40 [0.835-0.986] | 19/20 [0.764-0.991] |
+| Specials median abs error | $0.00 | $0.00 | $0.00 |
+
+Configuration: rules. Brackets: 95% CI (case-level bootstrap; Wilson where a count is shown). ✗ = pre-registered target missed.
+Sources: results/dev.json (uncommitted changes on top of commit fa04783); results/holdout.json (commit cff66c6).
+
+- The held-out set was scored exactly once, at frozen commit `cff66c6`, with the metrics and targets
+  pre-registered in [docs/eval-plan.md](docs/eval-plan.md). Nothing was changed after seeing it.
+- One target was missed: treatment gaps, 8 of 9. The missed gap was flagged with the wrong end date
+  because OCR lost one visit's date line on a scanned page (details below).
+- **This is an upper bound.** Held-out cases share the generator's document layouts with dev cases. Real
+  records from other systems would score lower (see Limits).
+
 | Phase | What | Status |
 |---|---|---|
 | A | Sample case generator and ground truth | done |
@@ -152,6 +185,7 @@ pnpm test
 pnpm extract PI-001          # one chronology (add --llm for the local model)
 pnpm eval --split dev         # score dev cases, both configurations
 pnpm eval:holdout             # held-out, once: refuses to overwrite results/holdout.json
+pnpm results:compare          # dev vs held-out table from the committed result files
 ```
 
 Requires Node 20+ and the Tesseract CLI. The rules + model configuration needs Ollama running locally

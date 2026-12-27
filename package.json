@@ -13,7 +13,8 @@
     "extract": "pnpm --filter @cgc/extract extract",
     "eval": "pnpm --filter @cgc/eval eval",
     "eval:holdout": "pnpm --filter @cgc/eval eval --split holdout",
-    "eval:ingest": "pnpm --filter @cgc/eval exec tsx src/diag-ingest.ts --all-dev"
+    "eval:ingest": "pnpm --filter @cgc/eval exec tsx src/diag-ingest.ts --all-dev",
+    "results:compare": "pnpm --filter @cgc/eval exec tsx src/compare.ts"
   },
   "devDependencies": {
     "@types/node": "^20.17.0",
