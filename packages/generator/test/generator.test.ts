@@ -43,7 +43,7 @@ describe("dataset shape", () => {
     expect(ds.splits.dev).toHaveLength(40);
     expect(ds.splits.holdout).toHaveLength(20);
     expect(new Set([...ds.splits.dev, ...ds.splits.holdout]).size).toBe(60);
-    for (const c of all) expect(ds.splits[c.truth.split]).toContain(c.truth.caseId);
+    for (const c of all) expect(ds.splits[c.truth.split as "dev" | "holdout"]).toContain(c.truth.caseId);
   });
 
   it("covers both scenarios in both splits", () => {

@@ -2,6 +2,7 @@ import type { Bill, CaseTruth, Citation, Contradiction, DocFormat, DocType, Docu
 import { GAP_DAYS } from "@cgc/schema";
 import { DRUGS, FIRST, LAST, LATERAL, MECHANISMS, PLACES, PROCEDURES, REGIONS, type Region, type Side } from "./catalog.js";
 import { DocBuilder, col, rcol } from "./doc.js";
+import { rewriter, type Layout } from "./layouts.js";
 import { addDays, daysBetween, longDate, money, toDay, fromDay, usDate } from "./dates.js";
 import type { Rng } from "./rng.js";
 
@@ -61,7 +62,17 @@ function cents(rng: Rng, base: number): number {
   return Math.round((base * (0.92 + rng.next() * 0.16)) / 100) * 100;
 }
 
-export function buildCase(caseId: string, split: "dev" | "holdout", flags: CaseFlags, rng: Rng): GeneratedCase {
+export interface BuildOptions {
+  /** Document template family. "default" is the layout of the dev and held-out sets. */
+  layout?: Layout;
+  /** Cumulative cut points for text and pdf; the rest are scans. */
+  formatCuts?: [number, number];
+}
+
+export function buildCase(caseId: string, split: "dev" | "holdout" | "stress", flags: CaseFlags, rng: Rng, opts: BuildOptions = {}): GeneratedCase {
+  const layout = opts.layout ?? "default";
+  const [cutText, cutPdf] = opts.formatCuts ?? [0.4, 0.75];
+  const rw = rewriter(layout);
   const r = rng.fork("plan");
   const t = rng.fork("text");
 
@@ -178,7 +189,7 @@ export function buildCase(caseId: string, split: "dev" | "holdout", flags: CaseF
   let docNo = 0;
   const builders: { b: DocBuilder; meta: Omit<DocumentMeta, "pages" | "files" | "format"> }[] = [];
   const newDoc = (type: DocType, provider: string, facility: string, date: string) => {
-    const b = new DocBuilder(`D${String(++docNo).padStart(2, "0")}`);
+    const b = new DocBuilder(`D${String(++docNo).padStart(2, "0")}`, rw);
     builders.push({ b, meta: { docId: b.docId, type, provider, facility, date } });
     return b;
   };
@@ -490,7 +501,7 @@ export function buildCase(caseId: string, split: "dev" | "holdout", flags: CaseF
   const fmt = rng.fork("format");
   const documents: DocumentMeta[] = builders.map(({ b, meta }) => {
     const roll = fmt.next();
-    const format: DocFormat = roll < 0.4 ? "text" : roll < 0.75 ? "pdf" : "scan";
+    const format: DocFormat = roll < cutText ? "text" : roll < cutPdf ? "pdf" : "scan";
     const files =
       format === "text"
         ? [`docs/${b.docId}.txt`]
@@ -529,6 +540,7 @@ export function buildCase(caseId: string, split: "dev" | "holdout", flags: CaseF
     treatmentGaps,
     preExisting: pre && preCite ? [{ code: pre.code, description: pre.description, diagnosedYear: preYear, cite: preCite }] : [],
     contradictions,
+    ...(layout === "default" ? {} : { layout }),
   };
   const texts: Record<string, string> = {};
   for (const { b } of builders) texts[b.docId] = b.text();

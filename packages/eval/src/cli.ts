@@ -13,23 +13,24 @@ import { runCase } from "@cgc/extract";
 import { DEFAULT_LLM } from "@cgc/extract";
 import { aggregate, toMarkdown, type Report } from "./report.js";
 import { scoreCase, type CaseScore } from "./score.js";
-import { CACHE, DATA, ROOT, canonical, caseDir, splits, truth } from "./paths.js";
+import { CACHE, DATA, ROOT, canonical, caseDir, splits, stressSplit, truth } from "./paths.js";
 
 const args = process.argv.slice(2);
 const opt = (f: string) => {
   const i = args.indexOf(f);
   return i >= 0 ? args[i + 1] : undefined;
 };
-const split = (opt("--split") ?? "dev") as "dev" | "holdout";
+const split = (opt("--split") ?? "dev") as "dev" | "holdout" | "stress";
+const once = split !== "dev";
 const cfgArg = opt("--config") ?? "both";
 const configs = (cfgArg === "both" ? ["rules", "rules+llm"] : [cfgArg]) as CaseResult["config"][];
 const RESULTS = join(ROOT, "results");
-const HOLDOUT = join(RESULTS, "holdout.json");
+const HOLDOUT = join(RESULTS, `${split}.json`);
 const git = (...a: string[]) => execFileSync("git", a, { cwd: ROOT, encoding: "utf8" }).trim();
 
-if (split === "holdout") {
+if (once) {
   if (existsSync(HOLDOUT)) {
-    console.error("results/holdout.json already exists. The held-out set is scored once.");
+    console.error(`results/${split}.json already exists. The ${split} set is scored once.`);
     console.error("A rerun is only allowed for a bug in the eval script: see docs/eval-plan.md.");
     process.exit(1);
   }
@@ -38,13 +39,13 @@ if (split === "holdout") {
     process.exit(1);
   }
   if (opt("--limit") || cfgArg !== "both") {
-    console.error("The held-out run scores all 20 cases with both configurations, once.");
+    console.error(`The ${split} run scores all cases with both configurations, once.`);
     process.exit(1);
   }
 }
 
 const s = await splits();
-let ids = split === "dev" ? s.dev : s.holdout;
+let ids = split === "dev" ? s.dev : split === "holdout" ? s.holdout : (await stressSplit()).stress;
 if (opt("--limit")) ids = ids.slice(0, Number(opt("--limit")));
 
 const llm = { ...DEFAULT_LLM, cacheDir: join(DATA, ".llm-cache") };
@@ -78,13 +79,13 @@ const meta = {
   tesseract: execFileSync("tesseract", ["--version"], { encoding: "utf8" }).split("\n")[0],
   generatorManifest: JSON.parse(await readFile(join(ROOT, "data", "manifest.json"), "utf8")).generatorVersion,
 };
-const md = toMarkdown(`${split === "dev" ? "Dev" : "Held-out"} results`, reports);
+const md = toMarkdown(`${{ dev: "Dev", holdout: "Held-out", stress: "Stress (new layouts, fax noise)" }[split]} results`, reports);
 await mkdir(RESULTS, { recursive: true });
 const out = { meta, reports, perCase };
-if (split === "holdout") {
+if (once) {
   await writeFile(HOLDOUT, JSON.stringify(out, null, 2) + "\n", { flag: "wx" });
-  await writeFile(join(RESULTS, "holdout.md"), md + "\n");
-  await appendFile(join(RESULTS, "holdout-runs.log"), `${meta.ranAt} commit ${meta.commit} configs ${configs.join(",")} cases ${ids.length}\n`);
+  await writeFile(join(RESULTS, `${split}.md`), md + "\n");
+  await appendFile(join(RESULTS, `${split}-runs.log`), `${meta.ranAt} commit ${meta.commit} configs ${configs.join(",")} cases ${ids.length}\n`);
 } else {
   await writeFile(join(RESULTS, "dev.json"), JSON.stringify(out, null, 2) + "\n");
   await writeFile(join(RESULTS, "dev.md"), md + "\n");

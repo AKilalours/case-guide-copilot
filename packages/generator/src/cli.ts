@@ -1,8 +1,8 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { DEFAULT_SEED, generateAll } from "./generate.js";
-import { buildManifest, writeDataset, type Manifest } from "./io.js";
+import { DEFAULT_SEED, generateAll, generateStress } from "./generate.js";
+import { buildManifest, buildStressManifest, writeDataset, writeStress, type Manifest } from "./io.js";
 import { summarize } from "./summary.js";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
@@ -13,6 +13,25 @@ const opt = (f: string) => {
   const i = args.indexOf(f);
   return i >= 0 ? args[i + 1] : undefined;
 };
+
+if (flag("--stress")) {
+  const STRESS_MANIFEST = join(ROOT, "data", "stress-manifest.json");
+  const sd = generateStress();
+  const m = buildStressManifest(sd);
+  if (flag("--write-manifest")) await writeFile(STRESS_MANIFEST, JSON.stringify(m, null, 2) + "\n");
+  else {
+    const committed = await readFile(STRESS_MANIFEST, "utf8").catch(() => "null");
+    if (committed !== "null" && committed !== JSON.stringify(m, null, 2) + "\n") {
+      console.error("Stress data differs from data/stress-manifest.json.");
+      process.exit(1);
+    }
+  }
+  const outS = resolve(opt("--out") ?? join(ROOT, "data", "generated-stress"));
+  if (!flag("--manifest-only")) await writeStress(outS, sd, !flag("--no-render"));
+  const docs = sd.cases.flatMap((c) => c.truth.documents);
+  console.log(`stress: ${sd.cases.length} cases, ${docs.length} documents (text ${docs.filter((d) => d.format === "text").length}, pdf ${docs.filter((d) => d.format === "pdf").length}, scan ${docs.filter((d) => d.format === "scan").length}), layouts q=${sd.cases.filter((c) => c.truth.layout === "q").length} r=${sd.cases.filter((c) => c.truth.layout === "r").length}, gaps ${sd.cases.filter((c) => c.truth.treatmentGaps.length).length}, pre-existing ${sd.cases.filter((c) => c.truth.preExisting.length).length}, contradictions ${sd.cases.reduce((a, c) => a + c.truth.contradictions.length, 0)} -> ${outS}`);
+  process.exit(0);
+}
 
 const seed = Number(opt("--seed") ?? DEFAULT_SEED);
 const out = resolve(opt("--out") ?? join(ROOT, "data", "generated"));

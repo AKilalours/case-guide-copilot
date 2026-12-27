@@ -1,4 +1,4 @@
-import { CaseTruth, Splits } from "@cgc/schema";
+import { CaseTruth, Splits, StressSplit } from "@cgc/schema";
 import { buildCase, type CaseFlags, type GeneratedCase } from "./case.js";
 import { Rng } from "./rng.js";
 
@@ -46,4 +46,33 @@ export function generateAll(seed = DEFAULT_SEED): Dataset {
     return c;
   });
   return { seed, cases, splits: Splits.parse({ seed, dev, holdout }) };
+}
+
+export const STRESS_SEED = 7_000_777;
+
+export interface StressDataset {
+  seed: number;
+  cases: GeneratedCase[];
+  splits: StressSplit;
+}
+
+/**
+ * Stress set: 10 cases in two document layouts the rules were never written for (5 in "q", 5 in "r"),
+ * mostly delivered as noisy fax scans. Never used for building; scored once.
+ */
+export function generateStress(seed = STRESS_SEED): StressDataset {
+  const root = new Rng(seed);
+  const ids = Array.from({ length: 10 }, (_, i) => `ST-${String(i + 1).padStart(3, "0")}`);
+  const q = root.fork("quota-stress");
+  const mv = assign(q, 10, QUOTAS.motorVehicle);
+  const gap = assign(q, 10, 0.5);
+  const pre = assign(q, 10, 0.4);
+  const con = assign(q, 10, 0.4);
+  const cases = ids.map((id, i) => {
+    const flags: CaseFlags = { scenario: mv[i] ? "motor_vehicle" : "slip_and_fall", gap: gap[i]!, preExisting: pre[i]!, contradiction: con[i]! };
+    const c = buildCase(id, "stress", flags, root.fork(`case-${id}`), { layout: i < 5 ? "q" : "r", formatCuts: [0.15, 0.4] });
+    CaseTruth.parse(c.truth);
+    return c;
+  });
+  return { seed, cases, splits: StressSplit.parse({ seed, stress: ids }) };
 }

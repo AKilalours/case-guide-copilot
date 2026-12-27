@@ -1,0 +1,28 @@
+{
+  "generatorVersion": "1.0.0",
+  "seed": 7000777,
+  "stress": [
+    "ST-001",
+    "ST-002",
+    "ST-003",
+    "ST-004",
+    "ST-005",
+    "ST-006",
+    "ST-007",
+    "ST-008",
+    "ST-009",
+    "ST-010"
+  ],
+  "cases": {
+    "ST-001": "3c598d7249c0babe9281d06d08f74ddc5ec96a52ca61e921cad1cade8780c298",
+    "ST-002": "9af5f3584a36b3f55978072f10697b388b89b1766cf08754100507f1bc6841d5",
+    "ST-003": "5ae55f661928e607e47a969ba04f0a5a50107b31451883cb935036ab41de2cbd",
+    "ST-004": "8bab1354fbcf2e2536e3d9121c3512ec485ca735aad8a6bba4b7ded7ae940091",
+    "ST-005": "2e9b1e85977becc5d05c269013fb4800a2512dde63bcf584f8fbfa8d6d84cd25",
+    "ST-006": "e46f5ffb6f9896105782205e59d9150e0b53bec0f97c518b446a0ef1d7bcd7c4",
+    "ST-007": "688ec5f60e338c6918cfc59c7469c322420e761fa8294a89be635c71ea2005cc",
+    "ST-008": "4cb65b0a6ad8e06e2cd47623fb6d6366f5099071c510eb28a4451b950e5b7cc1",
+    "ST-009": "1271541cce7c0ceb89278b2d5a2a1349fe9d6de651908cfc395a8f1b1ad1e3cf",
+    "ST-010": "d08d3442d09c9494e0c9dc93e4cdff4d179f454dde94f0de9fcc58303fabd317"
+  }
+}

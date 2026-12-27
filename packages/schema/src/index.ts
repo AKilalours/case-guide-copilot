@@ -100,7 +100,7 @@ export const Contradiction = z.object({
 export type Contradiction = z.infer<typeof Contradiction>;
 
 export const Scenario = z.enum(["motor_vehicle", "slip_and_fall"]);
-export const Split = z.enum(["dev", "holdout"]);
+export const Split = z.enum(["dev", "holdout", "stress"]);
 
 export const CaseTruth = z.object({
   caseId: z.string(),
@@ -115,6 +115,8 @@ export const CaseTruth = z.object({
   treatmentGaps: z.array(TreatmentGap),
   preExisting: z.array(PreExisting),
   contradictions: z.array(Contradiction),
+  /** Set only for stress cases: the unseen document template family. */
+  layout: z.enum(["q", "r"]).optional(),
 });
 export type CaseTruth = z.infer<typeof CaseTruth>;
 
@@ -124,6 +126,9 @@ export const Splits = z.object({
   holdout: z.array(z.string()).length(20),
 });
 export type Splits = z.infer<typeof Splits>;
+
+export const StressSplit = z.object({ seed: z.number().int(), stress: z.array(z.string()).length(10) });
+export type StressSplit = z.infer<typeof StressSplit>;
 
 /** Fixed layout shared by the generator, renderers and the citation checker. */
 export const PAGE_LINES = 40;
