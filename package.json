@@ -19,7 +19,8 @@
     "eval:stress": "pnpm --filter @cgc/eval eval --split stress",
     "eval:ingest:stress": "pnpm --filter @cgc/eval exec tsx src/diag-ingest.ts --split stress",
     "codes:fetch": "pnpm --filter @cgc/eval exec tsx src/fetch-cli.ts",
-    "codes:audit": "pnpm --filter @cgc/eval exec tsx src/codes-audit.ts"
+    "codes:audit": "pnpm --filter @cgc/eval exec tsx src/codes-audit.ts",
+    "gen:layouts": "pnpm --filter @cgc/generator gen --layouts"
   },
   "devDependencies": {
     "@types/node": "^20.17.0",

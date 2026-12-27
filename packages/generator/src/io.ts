@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import type { Dataset, StressDataset } from "./generate.js";
+import type { Dataset, LayoutDataset, StressDataset } from "./generate.js";
 import type { GeneratedCase } from "./case.js";
 import { renderPdf, renderScanPages, renderScanPdf, type Noise } from "./render.js";
 
@@ -82,6 +82,23 @@ export function buildStressManifest(ds: StressDataset) {
     generatorVersion: GENERATOR_VERSION,
     seed: ds.seed,
     stress: ds.splits.stress,
+    cases: Object.fromEntries(ds.cases.map((c) => [c.truth.caseId, caseHash(c)])),
+  };
+}
+
+/** Writes the unseen-layout set. Layout specs go under truth/: onboarding sees sample documents, not specs. */
+export async function writeLayouts(outDir: string, ds: LayoutDataset, render: boolean): Promise<void> {
+  await mkdir(join(outDir, "truth"), { recursive: true });
+  await writeFile(join(outDir, "splits.json"), JSON.stringify(ds.splits, null, 2) + "\n");
+  await writeFile(join(outDir, "truth", "layout-specs.json"), JSON.stringify(ds.specs, null, 2) + "\n");
+  for (const c of ds.cases) await writeCase(outDir, c, render, ds.fax.has(c.truth.caseId) ? "fax" : "scan");
+}
+
+export function buildLayoutManifest(ds: LayoutDataset) {
+  return {
+    generatorVersion: GENERATOR_VERSION,
+    seed: ds.seed,
+    families: ds.splits.families,
     cases: Object.fromEntries(ds.cases.map((c) => [c.truth.caseId, caseHash(c)])),
   };
 }
