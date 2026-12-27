@@ -22,11 +22,20 @@ export interface CaseScore {
 }
 
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+/** Every printed date form in any sample layout: 03/14/2025, March 14, 2025, 14-Mar-2025, 2025-03-14. */
 const dateForms = (iso: string) => {
   const [y, m, d] = iso.split("-");
-  return [`${m}/${d}/${y}`, `${MONTHS[Number(m) - 1]} ${Number(d)}, ${y}`];
+  return [`${m}/${d}/${y}`, `${MONTHS[Number(m) - 1]} ${Number(d)}, ${y}`, `${d}-${MON[Number(m) - 1]}-${y}`, iso];
 };
 const money = (c: number) => `$${(c / 100).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ",")}`;
+/** Every printed money form in any sample layout: $1,450.00, 1,450.00, USD 1450.00. */
+const hasMoney = (line: string, c: number) => {
+  const esc = (x: string) => x.replace(/[.$]/g, "\\$&");
+  const comma = money(c).slice(1), plain = (c / 100).toFixed(2);
+  // Whole amounts only: 1,450.00 must not match inside 11,450.00.
+  return new RegExp(`(^|[^\\d,.])\\$?${esc(comma)}(?![\\d])`).test(line) || new RegExp(`USD ${esc(plain)}(?![\\d])`).test(line);
+};
 const zero = (): Counts => ({ tp: 0, fp: 0, fn: 0 });
 
 /** Provider names compared without case, punctuation or credentials. */
@@ -70,10 +79,10 @@ export function citationValid(e: EmittedCitation, canonical: Record<string, stri
       return line.split(/\s+/).map((t) => t.replace(/^[^A-Za-z0-9]+|[^A-Za-z0-9]+$/g, "")).includes(e.value);
     case "bill_line": {
       const [date, , amount] = e.value.split("|");
-      return dateForms(date!).some((f) => line.includes(f)) && line.includes(money(Number(amount)));
+      return dateForms(date!).some((f) => line.includes(f)) && hasMoney(line, Number(amount));
     }
     case "bill_total":
-      return line.includes(money(Number(e.value)));
+      return hasMoney(line, Number(e.value));
     case "contradiction":
       return /^\d{4}-\d{2}-\d{2}$/.test(e.value) ? dateForms(e.value).some((f) => line.includes(f)) : line.toLowerCase().includes(e.value.toLowerCase());
     default:

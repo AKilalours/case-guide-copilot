@@ -40,8 +40,15 @@ export function renderPdf(text: string): Promise<Buffer> {
   });
 }
 
-/** Scanned-looking page images: off-white paper, slight skew, specks, uneven ink. No text layer. */
-export function renderScanPages(text: string, seed: number): Buffer[] {
+export type Noise = "scan" | "fax";
+
+/**
+ * Scanned-looking page images, no text layer.
+ * "scan": off-white paper, slight skew, specks, uneven ink (dev and held-out sets).
+ * "fax": lower resolution, up to 3 degrees of skew, heavy specks, dark streaks, faded bands (stress set).
+ */
+export function renderScanPages(text: string, seed: number, noise: Noise = "scan"): Buffer[] {
+  if (noise === "fax") return renderFaxPages(text, seed);
   const rng = new Rng(seed);
   return pages(text).map((page) => {
     const W = 1275, H = 1650; // letter at 150 dpi
@@ -68,6 +75,49 @@ export function renderScanPages(text: string, seed: number): Buffer[] {
     for (let i = 0; i < 2500; i++) {
       g.fillStyle = `rgba(30,30,30,${0.15 + rng.next() * 0.5})`;
       const s = rng.next() < 0.9 ? 1 : 2;
+      g.fillRect(rng.int(0, W), rng.int(0, H), s, s);
+    }
+    return c.toBuffer("image/png");
+  });
+}
+
+function renderFaxPages(text: string, seed: number): Buffer[] {
+  const rng = new Rng(seed);
+  return pages(text).map((page) => {
+    const W = 850, H = 1100; // letter at 100 dpi, typical fine-mode fax
+    const c = createCanvas(W, H);
+    const g = c.getContext("2d");
+    g.fillStyle = "#f7f7f4";
+    g.fillRect(0, 0, W, H);
+    g.save();
+    g.translate(W / 2, H / 2);
+    g.rotate(((rng.next() - 0.5) * 6 * Math.PI) / 180);
+    g.translate(-W / 2 + rng.int(-18, 18), -H / 2 + rng.int(-14, 14));
+    g.font = "14px Courier, 'Courier New', monospace";
+    g.textBaseline = "top";
+    page.forEach((line, i) => {
+      const ink = rng.int(10, 90);
+      g.fillStyle = `rgb(${ink},${ink},${ink})`;
+      const x = 70 + rng.int(-2, 2), y = 70 + i * 23;
+      g.fillText(line, x, y);
+      if (rng.chance(0.5)) {
+        g.globalAlpha = 0.35; // smeared second impression
+        g.fillText(line, x + 1, y + 1);
+        g.globalAlpha = 1;
+      }
+    });
+    g.restore();
+    for (let i = 0; i < rng.int(2, 5); i++) {
+      g.fillStyle = `rgba(247,247,244,${0.55 + rng.next() * 0.3})`; // faded band from a dirty roller
+      g.fillRect(0, rng.int(60, H - 60), W, rng.int(6, 16));
+    }
+    for (let i = 0; i < rng.int(1, 3); i++) {
+      g.fillStyle = "rgba(20,20,20,0.55)"; // dark streak across the page
+      g.fillRect(0, rng.int(0, H), W, rng.int(1, 3));
+    }
+    for (let i = 0; i < 7000; i++) {
+      g.fillStyle = `rgba(20,20,20,${0.2 + rng.next() * 0.6})`;
+      const s = rng.next() < 0.85 ? 1 : 2;
       g.fillRect(rng.int(0, W), rng.int(0, H), s, s);
     }
     return c.toBuffer("image/png");

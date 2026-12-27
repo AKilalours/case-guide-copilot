@@ -2,6 +2,8 @@ node_modules/
 dist/
 *.tsbuildinfo
 data/generated/
+data/generated-stress/
+data/reference/
 .env
 .env.*
 !.env.example

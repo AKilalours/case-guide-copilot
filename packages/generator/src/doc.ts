@@ -8,9 +8,13 @@ export const MAX_LINE = 88;
  */
 export class DocBuilder {
   readonly lines: string[] = [];
-  constructor(readonly docId: string) {}
+  constructor(
+    readonly docId: string,
+    private readonly rewrite: (line: string) => string = (l) => l,
+  ) {}
 
-  add(text = ""): Citation {
+  add(raw = ""): Citation {
+    const text = this.rewrite(raw);
     if (text.length > MAX_LINE) throw new Error(`line too long in ${this.docId}: ${text}`);
     if (text.includes("\n")) throw new Error("newline inside a line");
     this.lines.push(text);

@@ -1,9 +1,9 @@
 import { createHash } from "node:crypto";
 import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import type { Dataset } from "./generate.js";
+import type { Dataset, StressDataset } from "./generate.js";
 import type { GeneratedCase } from "./case.js";
-import { renderPdf, renderScanPages, renderScanPdf } from "./render.js";
+import { renderPdf, renderScanPages, renderScanPdf, type Noise } from "./render.js";
 
 export const GENERATOR_VERSION = "1.0.0";
 
@@ -39,7 +39,7 @@ export function buildManifest(ds: Dataset): Manifest {
  *   truth/<id>/canonical/<doc>.txt canonical text, the reference for citation checks
  *   splits.json
  */
-export async function writeCase(outDir: string, c: GeneratedCase, render: boolean): Promise<void> {
+export async function writeCase(outDir: string, c: GeneratedCase, render: boolean, noise: Noise = "scan"): Promise<void> {
   const id = c.truth.caseId;
   const caseDir = join(outDir, "cases", id);
   const canon = join(outDir, "truth", id, "canonical");
@@ -58,7 +58,7 @@ export async function writeCase(outDir: string, c: GeneratedCase, render: boolea
     else if (d.format === "pdf") await writeFile(join(caseDir, "docs", `${d.docId}.pdf`), await renderPdf(text));
     else {
       const seed = parseInt(sha(`${id}/${d.docId}`).slice(0, 8), 16);
-      const imgs = renderScanPages(text, seed);
+      const imgs = renderScanPages(text, seed, noise);
       for (const [i, img] of imgs.entries()) await writeFile(join(caseDir, "docs", `${d.docId}-p${i + 1}.png`), img);
       await writeFile(join(caseDir, "docs", `${d.docId}.pdf`), await renderScanPdf(imgs));
     }
@@ -69,4 +69,19 @@ export async function writeDataset(outDir: string, ds: Dataset, render: boolean)
   await mkdir(outDir, { recursive: true });
   await writeFile(join(outDir, "splits.json"), JSON.stringify(ds.splits, null, 2) + "\n");
   for (const c of ds.cases) await writeCase(outDir, c, render);
+}
+
+export async function writeStress(outDir: string, ds: StressDataset, render: boolean): Promise<void> {
+  await mkdir(outDir, { recursive: true });
+  await writeFile(join(outDir, "splits.json"), JSON.stringify(ds.splits, null, 2) + "\n");
+  for (const c of ds.cases) await writeCase(outDir, c, render, "fax");
+}
+
+export function buildStressManifest(ds: StressDataset) {
+  return {
+    generatorVersion: GENERATOR_VERSION,
+    seed: ds.seed,
+    stress: ds.splits.stress,
+    cases: Object.fromEntries(ds.cases.map((c) => [c.truth.caseId, caseHash(c)])),
+  };
 }

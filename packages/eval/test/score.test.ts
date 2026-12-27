@@ -76,6 +76,16 @@ describe("scorer", () => {
     expect(citationValid({ field: "diagnosis", value: d.code.slice(0, -1), cite: q(d.cite), grounded: true }, lines)).toBe(false);
   });
 
+  it("accepts every sample layout's money form, but only whole amounts", () => {
+    const e = (line: string, amount: number) =>
+      citationValid({ field: "bill_total", value: String(amount), cite: { docId: "X", page: 1, line: 1, quote: "" }, grounded: true }, { X: [line] });
+    expect(e("TOTAL CHARGES      $1,450.00", 145000)).toBe(true);
+    expect(e("Balance due: 1,450.00", 145000)).toBe(true);
+    expect(e("TOTAL USD 1450.00", 145000)).toBe(true);
+    expect(e("TOTAL CHARGES     $11,450.00", 145000)).toBe(false);
+    expect(e("TOTAL USD 11450.00", 145000)).toBe(false);
+  });
+
   it("matches providers without credentials or punctuation", () => {
     expect(normProvider("Conrad Haverford, PT, DPT")).toBe(normProvider("conrad haverford"));
     expect(normProvider("Imani Oyelaran, MD")).not.toBe(normProvider("Imani Okafor, MD"));
