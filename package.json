@@ -2,12 +2,18 @@
   "name": "case-guide-copilot",
   "private": true,
   "packageManager": "pnpm@9.15.4",
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "gen": "pnpm --filter @cgc/generator gen",
     "render": "pnpm --filter @cgc/generator render",
     "test": "vitest run",
-    "typecheck": "tsc -b packages/schema packages/generator"
+    "typecheck": "tsc -b packages/schema packages/generator packages/extract packages/eval",
+    "extract": "pnpm --filter @cgc/extract extract",
+    "eval": "pnpm --filter @cgc/eval eval",
+    "eval:holdout": "pnpm --filter @cgc/eval eval --split holdout",
+    "eval:ingest": "pnpm --filter @cgc/eval exec tsx src/diag-ingest.ts --all-dev"
   },
   "devDependencies": {
     "@types/node": "^20.17.0",

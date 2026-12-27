@@ -128,3 +128,69 @@ export type Splits = z.infer<typeof Splits>;
 /** Fixed layout shared by the generator, renderers and the citation checker. */
 export const PAGE_LINES = 40;
 export const GAP_DAYS = 30;
+
+// ---------------------------------------------------------------------------------------------
+// Pipeline output (PR B). Every value the pipeline shows carries a citation into the delivered file.
+
+/** A citation emitted by the pipeline, with the line text it read there. */
+export const SourceCite = Citation.extend({ quote: z.string() });
+export type SourceCite = z.infer<typeof SourceCite>;
+
+export const Via = z.enum(["rules", "llm"]);
+
+export const ChronologyEntry = z.object({
+  entryId: z.string(),
+  date: IsoDate,
+  docId: z.string(),
+  docType: DocType,
+  facility: z.string(),
+  provider: z.string(),
+  dateCite: SourceCite,
+  providerCite: SourceCite,
+  diagnoses: z.array(z.object({ code: z.string(), description: z.string(), cite: SourceCite, via: Via })),
+  procedures: z.array(z.object({ code: z.string(), units: z.number().int(), description: z.string(), cite: SourceCite, via: Via })),
+  costCents: z.number().int().nullable(),
+  costCites: z.array(SourceCite),
+});
+export type ChronologyEntry = z.infer<typeof ChronologyEntry>;
+
+export const ExtractedBill = z.object({
+  docId: z.string(),
+  facility: z.string(),
+  kind: z.enum(["itemized_bill", "pharmacy_record"]),
+  lines: z.array(z.object({ date: IsoDate, code: z.string(), units: z.number().int(), amountCents: z.number().int(), cite: SourceCite, via: Via })),
+  totalCents: z.number().int().nullable(),
+  totalCite: SourceCite.nullable(),
+});
+export type ExtractedBill = z.infer<typeof ExtractedBill>;
+
+/** One checked value: what was claimed, where, and whether the cited line supports it. */
+export const EmittedCitation = z.object({
+  field: z.enum(["date", "provider", "diagnosis", "procedure", "bill_line", "bill_total", "pre_existing", "contradiction"]),
+  value: z.string(),
+  cite: SourceCite,
+  grounded: z.boolean(),
+});
+export type EmittedCitation = z.infer<typeof EmittedCitation>;
+
+export const CaseResult = z.object({
+  caseId: z.string(),
+  config: z.enum(["rules", "rules+llm"]),
+  chronology: z.array(ChronologyEntry),
+  bills: z.array(ExtractedBill),
+  flags: z.object({
+    gaps: z.array(z.object({ from: IsoDate, to: IsoDate, days: z.number().int(), fromCite: SourceCite, toCite: SourceCite })),
+    preExisting: z.array(z.object({ code: z.string(), description: z.string(), cite: SourceCite, via: Via })),
+    contradictions: z.array(z.object({
+      kind: ContradictionKind,
+      a: z.object({ value: z.string(), cite: SourceCite }),
+      b: z.object({ value: z.string(), cite: SourceCite }),
+    })),
+    specialsTotalCents: z.number().int(),
+    specialsNote: z.string().nullable(),
+  }),
+  emitted: z.array(EmittedCitation),
+  dropped: z.array(z.object({ field: z.string(), value: z.string(), reason: z.string() })),
+  llmCalls: z.number().int(),
+});
+export type CaseResult = z.infer<typeof CaseResult>;

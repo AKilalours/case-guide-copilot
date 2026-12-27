@@ -1,0 +1,17 @@
+{
+  "name": "@cgc/eval",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "src/index.ts",
+  "scripts": {
+    "eval": "tsx src/cli.ts"
+  },
+  "dependencies": {
+    "@cgc/schema": "workspace:*",
+    "@cgc/extract": "workspace:*"
+  },
+  "devDependencies": {
+    "@cgc/generator": "workspace:*"
+  }
+}
