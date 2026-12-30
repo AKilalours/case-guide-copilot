@@ -1,8 +1,8 @@
 {
   "label": "MOCK case system",
-  "commit": "1aedf6a",
+  "commit": "a5e4564",
   "dirty": false,
-  "ranAt": "2026-12-30T20:36:09.112Z",
+  "ranAt": "2026-12-30T20:49:28.410Z",
   "rows": [
     {
       "scenario": "Dropped responses",

@@ -1,6 +1,6 @@
 # Fault suite: MOCK case system
 
-Run 2026-12-30T20:36:09.112Z at commit `1aedf6a`. Faults, including rate limits, are injected by a local proxy.
+Run 2026-12-30T20:49:28.410Z at commit `a5e4564`. Faults, including rate limits, are injected by a local proxy.
 
 | Scenario | Retries | Items | Writes sent | Faults | Duplicate records | Duplicate files | Missing | Target |
 |---|---|---|---|---|---|---|---|---|
