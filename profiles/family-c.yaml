@@ -1,0 +1,25 @@
+source: Layout family C (onboarded from sample NL-C1)
+titles:
+  er_visit: [ED Visit Record]
+  imaging_report: [RADIOLOGY RESULT]
+  pt_note: [Physical Rehab Evaluation, Therapy Progress Log]
+  pharmacy_record: [Dispensing History]
+  itemized_bill: [Charge Detail]
+date_format: D Month YYYY
+labels:
+  visit_date: [Service date, Exam date]
+  provider: [ED physician, Interpreted by, Therapist]
+  injury_date: [Date injured]
+  mechanism: [Injury mechanism]
+  total: [Balance due]
+sections:
+  diagnoses: [DX, HISTORY GIVEN]
+  procedures: [CPT, Imaging performed]
+  history: [PMH]
+  other: [CC, HISTORY, PE, OUTCOME, RESULTS, OPINION, Patient report, O, PLAN]
+patterns:
+  diagnosis: '^(?<code>[A-Z]\d{2}(?:\.[0-9A-Z]{1,4})?) (?<description>.+)$'
+  procedure: '^(?<code>\d{5}) (?:x(?<units>\d+) )?(?<description>.+)$'
+  bill_line: '^(?<date>\d{1,2} [A-Za-z]+ \d{4}) \| (?<code>\d{5}) \| (?<units>\d+) \| (?<amount>(?:USD )?[\d,]+\.\d{2})'
+  pharmacy_line: '^(?<date>\d{1,2} [A-Za-z]+ \d{4}) \| #\d+ \|.*?(?<amount>(?:USD )?[\d,]+\.\d{2})'
+  history: '^(?<code>[A-Z]\d{2}(?:\.[0-9A-Z]{1,4})?)\b\W*(?<description>.*)$'
