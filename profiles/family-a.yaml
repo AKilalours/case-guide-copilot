@@ -1,0 +1,26 @@
+source: Layout family A (onboarded from sample NL-A1)
+titles:
+  er_visit: [ER PHYSICIAN DOCUMENTATION]
+  imaging_report: [Image Interpretation]
+  pt_note: [Rehab Initial Assessment, Therapy Visit Log]
+  pharmacy_record: [Pharmacy Claims History]
+  itemized_bill: [BILLING SUMMARY]
+date_format: M/D/YY
+labels:
+  visit_date: [Visit date, Performed]
+  provider: [Physician, Interpreted by, Clinician]
+  injury_date: [DOI]
+  mechanism: [MOI]
+  side: [Side]
+  total: [Total]
+sections:
+  diagnoses: [DX, HISTORY GIVEN]
+  procedures: [CPT, STUDY]
+  history: [PMH]
+  other: [CC, HPI, Physical, OUTCOME, RESULTS, OPINION, S, OBJECTIVE, Next steps]
+patterns:
+  diagnosis: '^(?<code>[A-Z]\d{2}(?:\.[0-9A-Z]{1,4})?) (?<description>.+)$'
+  procedure: '^\[(?<code>\d{5})\] (?<description>.+?)(?: x(?<units>\d+))?$'
+  bill_line: '^(?<code>\d{5}) \| .*?\| (?<date>\d{1,2}/\d{1,2}/\d{2}) \| (?<units>\d+) \| (?<amount>\$?[\d,]+\.\d{2})$'
+  pharmacy_line: '^#\d+ \|.*\| (?<date>\d{1,2}/\d{1,2}/\d{2}) \|.*?(?<amount>\$?[\d,]+\.\d{2})$'
+  history: '^(?<code>[A-Z]\d{2}\.[0-9A-Z]{1,4})\b\W*(?<description>.*)$'

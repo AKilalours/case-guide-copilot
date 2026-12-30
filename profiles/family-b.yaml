@@ -1,0 +1,27 @@
+source: Layout family B (onboarded from sample NL-B1)
+titles:
+  er_visit: [ER PHYSICIAN DOCUMENTATION]
+  imaging_report: [X-RAY / CT REPORT]
+  specialist_note: [Consultation Report, Progress Note]
+  pt_note: [Therapy Evaluation, Therapy Visit Log]
+  pharmacy_record: [Dispensing History]
+  itemized_bill: [STATEMENT OF ACCOUNT]
+date_format: MM/DD/YYYY
+labels:
+  visit_date: [DOS, Performed]
+  provider: [Physician, Read by, Provider, Therapist]
+  injury_date: [Injury date]
+  mechanism: [MOI]
+  side: [Side]
+  total: [TOTAL CHARGES]
+sections:
+  diagnoses: [DX, HISTORY GIVEN]
+  procedures: [CPT, Imaging performed]
+  history: [PMH]
+  other: [CC, Narrative, Physical, DISCHARGE, RESULTS, OPINION, PLAN, PROGRESS, S, O]
+patterns:
+  diagnosis: '^- (?<description>.+?) \[(?<code>[A-Z]\d{2}(?:\.[0-9A-Z]{1,4})?)\]$'
+  procedure: '^\[(?<code>\d{5})\] (?<description>.+?)(?: x(?<units>\d+))?$'
+  bill_line: '^(?<date>\d{2}/\d{2}/\d{4}) \| (?<code>\d{5}) \| (?<units>\d+) \| (?<amount>(?:USD )?[\d,]+\.\d{2})'
+  pharmacy_line: '^(?<date>\d{2}/\d{2}/\d{4}) \| #\d+ \|.*?(?<amount>(?:USD )?[\d,]+\.\d{2})'
+  history: '^(?<description>.+?) \((?<code>[A-Z]\d{2}(?:\.[0-9A-Z]{1,4})?)\)$'
