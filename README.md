@@ -117,7 +117,8 @@ layout, no model. `option2` = rules plus a local model, no profiles. `combined` 
 | Specials exact to the cent | - | 0/10 | 0/10 | 0/10 |
 | Specials median abs error | - | $5897.25 | $3362.80 | $3362.80 |
 
-Brackets: 95% CI. ✓/✗: against the pre-registered target. Source: results/layouts.json (commit `58f448b`).
+Brackets: 95% CI. ✓/✗: against the pre-registered target. Source: results/layouts.json (commit `58f448b`, tag
+`layouts-scored`).
 
 - **One target was missed:** `option2` citation validity, 0.950 against 0.98. All other targets were met.
 - **Fax is not solved.** `option1` extracts nothing from fax, and the model finds about 10% of visits, with
