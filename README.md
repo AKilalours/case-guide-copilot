@@ -84,7 +84,7 @@ PR C's Case Guides are for; this result is the baseline they have to move.
 | E | Voice intake agent | planned |
 | F | Web UI | planned |
 | G | Customer-facing kit | planned |
-| H | README, CI, deploy | planned |
+| H | README, CI, deploy | CI done (type check and tests on every push and PR); rest planned |
 
 ## Sample cases
 
