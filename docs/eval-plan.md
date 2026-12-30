@@ -62,5 +62,5 @@ hard fields. Both are reported, including where the model makes things worse.
 
 ## Changes after results
 
-None. Held-out run completed once on 2026-12-27 at commit cff66c6. Gap recall (0.889) missed its
+None. Held-out run completed once on 2026-12-27 at commit 143e327. Gap recall (0.889) missed its
 0.90 target; it is reported as missed, and no metric, rule or target was changed.

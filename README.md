@@ -15,6 +15,8 @@ chronology, flags gaps in treatment, pre-existing conditions and contradictions,
 | G | Customer-facing kit | planned |
 | H | README, CI, deploy | planned |
 
+History recreated on Dec 30, 2026 to remove tool attribution lines; commit contents and dates unchanged; old-to-new ID map in docs/commit-map.md.
+
 ## Sample cases
 
 `pnpm gen` writes 60 invented PI cases (motor vehicle and slip and fall) to `data/generated/`. No real
@@ -105,7 +107,7 @@ recall. Text and digital PDF documents score 1.000 on every field; all losses ar
 
 ### Held-out results (20 cases, scored once)
 
-Run once on 2026-12-27 at commit `cff66c6` (clean tree, pushed before the run), with
+Run once on 2026-12-27 at commit `143e327` (clean tree, pushed before the run), with
 `pnpm eval:holdout`. Full table and per-format breakdown: [results/holdout.md](results/holdout.md);
 raw per-case scores: [results/holdout.json](results/holdout.json); run log:
 [results/holdout-runs.log](results/holdout-runs.log).
