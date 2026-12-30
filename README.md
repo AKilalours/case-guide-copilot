@@ -125,8 +125,12 @@ Brackets: 95% CI. ✓/✗: against the pre-registered target. Source: results/la
 - **Weak spots without a target here:** `option1` found none of the 6 pre-existing conditions. The model
   configurations raise false flags: 21 false contradictions for `option2` and 4 for `combined` (1 real one),
   and 10 and 1 false pre-existing conditions.
-- **Onboarding was AI-assisted:** profiles were written with an AI coding tool from one sample case per layout,
-  in 0.4 to 0.6 minutes each (target ≤ 2 h). Real sources would take longer.
+- **Onboarding was AI-assisted, and its time is AI working time, not human time:** 0.4 to 0.6 minutes per layout
+  (target ≤ 2 h). The timer covered an AI coding tool reading one clean sample case, writing the profile and
+  checking it against that sample's ground truth. It did not cover building the profile engine and format,
+  practising on layouts from test seeds before the freeze, about half a minute of tool setup before the first
+  timer (including a no-profile score check on family A's sample), or any human review; no person worked on
+  the profiles during the timed windows. It is not an estimate for onboarding a real source.
 - **The first scored run was interrupted.** Closing the terminal killed it after about two minutes, with only
   `option1` finished. No result file was written and its log shows no scores, only progress and
   document counts; cached OCR text and one cached model answer remained. The rerun used identical code, seed,
