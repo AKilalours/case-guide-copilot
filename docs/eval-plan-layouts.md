@@ -137,7 +137,7 @@ target changed.
 
 ## Run record: first scored run interrupted, then rerun
 
-1. **First run, interrupted.** Started 2026-12-30 01:29:11 EST at commit `58f448b` (tag
+1. **First run, interrupted.** Started 2026-12-30 01:29:11 EST at commit `a97f44d` (tag
    `layouts-scored`), killed at about 01:31:25 when the terminal was closed. `option1` had finished its 20 cases, `option2` had just started and
    `combined` had not begun.
 2. **Partial output.** No result file was written: the tool writes `results/layouts.json`, `layouts.md` and
@@ -145,16 +145,16 @@ target changed.
    and were lost. The log held progress dots and one line of reader counts (`option1`: 20 cases, 0 model calls,
    124 documents under `rules`, 100 under `profile`), no metric. No sign was found that anyone saw a score. Two caches were left on disk:
    OCR text of the fax pages and one model answer.
-3. **Rerun.** Started 01:52:52 EST the same day at the same commit `58f448b` (tag
+3. **Rerun.** Started 01:52:52 EST the same day at the same commit `a97f44d` (tag
    `layouts-scored`), with the same code (nothing under
-   `packages/` changed since `4e479f4`), seed 739204, onboarded profiles and model (`qwen2.5:7b`). Before it
+   `packages/` changed since `6eed160`), seed 739204, onboarded profiles and model (`qwen2.5:7b`). Before it
    started, the set was regenerated from the seed and matched the manifest hashes and the truth files on disk.
    The rerun reused the two caches; both are keyed by input, so they hold what the same code had
    already read. It finished at 11:28:41 EST with exit code 0. The Mac slept with its lid closed from 04:06 to
    11:17, which paused the run, so the recorded 34,547 seconds is not compute time.
 4. The rerun is the only completed scoring of this set.
-5. The branch was later rebased to add CI, which changed its commit IDs. The tags `layouts-freeze` (`4e479f4`) and
-   `layouts-scored` (`58f448b`) keep the original commits.
+5. The branch was later rebased to add CI, which changed its commit IDs. The tags `layouts-freeze` (`6eed160`) and
+   `layouts-scored` (`a97f44d`) keep the original commits.
 
 ## Results
 

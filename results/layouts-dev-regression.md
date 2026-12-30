@@ -1,6 +1,6 @@
 ### Dev regression check (before the seed): PASS
 
-40 dev cases, original layouts. Baseline: results/dev.json (PR B, commit fa04783). Rule: no metric drops by more than 0.01.
+40 dev cases, original layouts. Baseline: results/dev.json (PR B, commit aaf6280). Rule: no metric drops by more than 0.01.
 
 | Metric | option1 vs rules | option2 vs rules+llm | combined vs rules+llm |
 |---|---|---|---|
