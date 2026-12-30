@@ -2,7 +2,7 @@
 
 A portfolio project that reviews **sample** personal-injury medical records: it builds a cited medical
 chronology, flags gaps in treatment, pre-existing conditions and contradictions, and pushes results to a
-**mock** case-management system. Built in phases, one pull request each.
+case system: a **Salesforce test org** or a **MOCK** server. Built in phases, one pull request each.
 
 ## Headline result: held-out cases, scored once
 
@@ -238,6 +238,36 @@ let through; both were already counted as false positives in the held-out precis
 official list would have caught them. It is not part of the scored pipeline, because adding it after the
 held-out run would mean the held-out numbers no longer describe the code that produced them.
 
+## Case-system connectors (PR D)
+
+One interface, `CaseSystem`: fetch a case, attach a document, add a note. Two adapters:
+
+- **Salesforce test org:** a free Developer Edition org, reached with OAuth sign-in and the REST API, with custom
+  objects for matter, contact, document and note. It is not any company's product.
+  **Not run against a real org yet.** So far it has only passed against a small local stand-in, which says
+  nothing about Salesforce itself. Setup: [docs/salesforce-setup.md](docs/salesforce-setup.md).
+- **MOCK:** a server in this repo that stands in for other case systems.
+
+Every write carries an idempotency key built from its content. On Salesforce the key is a unique field, and a
+document and its file are created in one all-or-none request, so a retry should not leave a second file.
+
+Every adapter runs the same fault suite, with targets set before the first run
+([docs/connector-plan.md](docs/connector-plan.md)). MOCK results, from `pnpm connect faults mock`
+([full report](results/connectors-mock.md)):
+
+| Scenario | Retries | Items | Writes sent | Faults | Duplicate records | Duplicate files | Missing | Target |
+|---|---|---|---|---|---|---|---|---|
+| Dropped responses | blind | 40 | 59 | 19 | 19 | 19 | 0 | none |
+| Rate limits | blind | 40 | 80 | 40 | 0 | 0 | 0 | none |
+| Sender killed 15 times | blind | 40 | 55 | 15 | 10 | 4 | 0 | none |
+| Dropped responses | idempotent | 40 | 59 | 19 | 0 | 0 | 0 | 0 ✓ |
+| Rate limits | idempotent | 40 | 80 | 40 | 0 | 0 | 0 | 0 ✓ |
+| Sender killed 15 times | idempotent | 40 | 55 | 15 | 0 | 0 | 0 | 0 ✓ |
+
+Blind and idempotent retries use the same retry policy and face the same kinds of faults. Rate limits are
+simulated by a local proxy. A lost reply or a kill can leave the sender not knowing if its write landed: only the
+key makes sending it again safe.
+
 ## Run
 
 ```
@@ -254,6 +284,8 @@ pnpm gen:stress               # 10 stress cases in two unseen layouts with fax n
 pnpm eval:stress              # stress set, once: refuses to overwrite results/stress.json
 pnpm codes:fetch              # official CMS ICD-10-CM list into data/reference/ (checksum verified)
 pnpm codes:audit              # extracted codes vs the official list
+pnpm connect                  # list the case-system commands
+pnpm connect faults mock      # fault suite against the MOCK case system, about 10 s
 ```
 
 Requires Node 20+ and the Tesseract CLI. The rules + model configuration needs Ollama running locally

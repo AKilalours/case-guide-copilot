@@ -1,0 +1,83 @@
+{
+  "label": "MOCK case system",
+  "commit": "1aedf6a",
+  "dirty": false,
+  "ranAt": "2026-12-30T20:36:09.112Z",
+  "rows": [
+    {
+      "scenario": "Dropped responses",
+      "mode": "blind",
+      "items": 40,
+      "writesSent": 59,
+      "faults": 19,
+      "kills": 0,
+      "duplicateRecords": 19,
+      "duplicateFiles": 19,
+      "missing": 0
+    },
+    {
+      "scenario": "Rate limits",
+      "mode": "blind",
+      "items": 40,
+      "writesSent": 80,
+      "faults": 40,
+      "kills": 0,
+      "duplicateRecords": 0,
+      "duplicateFiles": 0,
+      "missing": 0
+    },
+    {
+      "scenario": "Sender killed",
+      "mode": "blind",
+      "items": 40,
+      "writesSent": 55,
+      "faults": 15,
+      "kills": 15,
+      "duplicateRecords": 10,
+      "duplicateFiles": 4,
+      "missing": 0
+    },
+    {
+      "scenario": "Dropped responses",
+      "mode": "idempotent",
+      "items": 40,
+      "writesSent": 59,
+      "faults": 19,
+      "kills": 0,
+      "duplicateRecords": 0,
+      "duplicateFiles": 0,
+      "missing": 0
+    },
+    {
+      "scenario": "Rate limits",
+      "mode": "idempotent",
+      "items": 40,
+      "writesSent": 80,
+      "faults": 40,
+      "kills": 0,
+      "duplicateRecords": 0,
+      "duplicateFiles": 0,
+      "missing": 0
+    },
+    {
+      "scenario": "Sender killed",
+      "mode": "idempotent",
+      "items": 40,
+      "writesSent": 55,
+      "faults": 15,
+      "kills": 15,
+      "duplicateRecords": 0,
+      "duplicateFiles": 0,
+      "missing": 0
+    }
+  ],
+  "parallel": {
+    "pairs": 5,
+    "duplicates": 0,
+    "missing": 0
+  },
+  "reusedKey": {
+    "refused": true,
+    "firstRecordIntact": true
+  }
+}
