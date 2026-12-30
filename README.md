@@ -4,6 +4,8 @@ A portfolio project that reviews **sample** personal-injury medical records: it 
 chronology, flags gaps in treatment, pre-existing conditions and contradictions, and pushes results to a
 case system: a **Salesforce test org** or a **MOCK** server. Built in phases, one pull request each.
 
+History recreated on Dec 30, 2026 to remove tool attribution lines; commit contents and dates unchanged; old-to-new ID map in docs/commit-map.md.
+
 ## Headline result: held-out cases, scored once
 
 The extraction pipeline (rules only) on 20 held-out sample cases it was never tuned on, next to the 40 dev
@@ -28,9 +30,9 @@ cases used to build it. Produced by `pnpm results:compare` from the committed re
 | Specials median abs error | $0.00 | $0.00 | $0.00 |
 
 Configuration: rules. Brackets: 95% CI (case-level bootstrap; Wilson where a count is shown). ✗ = pre-registered target missed.
-Sources: results/dev.json (uncommitted changes on top of commit fa04783); results/holdout.json (commit cff66c6).
+Sources: results/dev.json (uncommitted changes on top of commit aaf6280); results/holdout.json (commit 143e327).
 
-- The held-out set was scored exactly once, at frozen commit `cff66c6`, with the metrics and targets
+- The held-out set was scored exactly once, at frozen commit `143e327`, with the metrics and targets
   pre-registered in [docs/eval-plan.md](docs/eval-plan.md). Nothing was changed after seeing it.
 - One target was missed: treatment gaps, 8 of 9. The missed gap was flagged with the wrong end date
   because OCR lost one visit's date line on a scanned page (details below).
@@ -40,7 +42,7 @@ Sources: results/dev.json (uncommitted changes on top of commit fa04783); result
 
 The same frozen pipeline on a stress set of 10 cases written in **two document templates its rules never
 saw** (different titles, labels, date and money formats, bill column order), about two thirds of them
-delivered as noisy fax scans. Scored once (`pnpm eval:stress`, commit `cdaafb7`).
+delivered as noisy fax scans. Scored once (`pnpm eval:stress`, commit `7796027`).
 
 | Metric | Target | Held-out: upper bound (20, same layouts) | Stress: realistic estimate (10, new layouts + fax) | Change |
 |---|---|---|---|---|
@@ -61,7 +63,7 @@ delivered as noisy fax scans. Scored once (`pnpm eval:stress`, commit `cdaafb7`)
 | Specials median abs error | $0.00 | $0.00 | $5656.27 | +$5656.27 |
 
 Configuration: rules. Brackets: 95% CI (case-level bootstrap; Wilson where a count is shown). ✗ = pre-registered target missed.
-Sources: results/holdout.json (commit cff66c6); results/stress.json (commit cdaafb7).
+Sources: results/holdout.json (commit 143e327); results/stress.json (commit 7796027).
 
 **It drops to zero.** The pipeline reads the stress documents (text and PDF lines arrive 100% intact), but
 none of the new titles, labels (`DOS:`, `Encounter date:`) or date formats (`02-Apr-2025`, `2025-04-02`)
@@ -176,7 +178,7 @@ recall. Text and digital PDF documents score 1.000 on every field; all losses ar
 
 ### Held-out results (20 cases, scored once)
 
-Run once on 2026-12-27 at commit `cff66c6` (clean tree, pushed before the run), with
+Run once on 2026-12-27 at commit `143e327` (clean tree, pushed before the run), with
 `pnpm eval:holdout`. Full table and per-format breakdown: [results/holdout.md](results/holdout.md);
 raw per-case scores: [results/holdout.json](results/holdout.json); run log:
 [results/holdout-runs.log](results/holdout-runs.log).
