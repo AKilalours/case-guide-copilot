@@ -332,6 +332,10 @@ with `qwen2.5:7b` pulled (`ollama pull qwen2.5:7b`).
 
 ## Limits
 
+- **Faxes are the main unsolved limit.** On the 10 fax cases of the unseen-layout set, source profiles alone
+  (`option1`) extracted nothing. With the model fallback (`option2` and `combined`, same scores) recall was 0.104
+  for visits, 0.026 for ICD-10 codes, 0.027 for CPT codes and 0.034 for bill lines, and only 0.525 of citations
+  were valid. Do not rely on this pipeline for faxed records from new sources.
 - Sample data only. All cases come from one generator's templates, so held-out cases are new content,
   not new document layouts.
 - Scanned pages are simulated (skew, specks, uneven ink), milder than many real faxes.
@@ -344,9 +348,15 @@ with `qwen2.5:7b` pulled (`ollama pull qwen2.5:7b`).
 
 ## Still open
 
-- **Fax image cleanup.** Fax-quality OCR places only 21.6% of lines correctly. Image cleanup before OCR
+- **Fax image cleanup (the main open problem).** Fax-quality OCR places only 21.6% of lines correctly. Image cleanup before OCR
   (upscaling, denoising, thresholding) is a separate piece of work and is not planned yet. The unseen-layout
   evaluation reports its fax half without targets for this reason.
+- **Pre-existing conditions in `combined` (B3).** On the text/PDF half, `combined` found 4 of 6 and `option2` 6 of 6.
+  The fallback runs only on documents that neither the rules nor a profile could read. In both missed cases
+  (NL-D2, NL-D6) the family D profile read the specialist note but not its history line, which ends with a date
+  (`, since 2021`) that the profile's pattern does not allow, so the model never saw that document. The onboarding
+  sample had no such line. This is a design fix for later, such as letting the model check sections a profile left
+  unread. It was not tuned here, because these cases have already been scored.
 - **Model fallback citations (B3).** `option2` missed its citation target (0.950 against 0.98); not fixed yet.
 
 ---
