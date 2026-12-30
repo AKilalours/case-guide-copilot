@@ -1,0 +1,399 @@
+{
+  "commit": "bcee606acc85c63c7a1632f19563d2502f9b69bf",
+  "dirty": false,
+  "ranAt": "2026-12-30T06:29:04.208Z",
+  "pass": true,
+  "rows": [
+    {
+      "config": "option1",
+      "against": "rules",
+      "metric": "encounter.recall",
+      "before": 0.9878048780487805,
+      "after": 0.9878048780487805,
+      "change": 0,
+      "ok": true
+    },
+    {
+      "config": "option1",
+      "against": "rules",
+      "metric": "encounter.precision",
+      "before": 1,
+      "after": 1,
+      "change": 0,
+      "ok": true
+    },
+    {
+      "config": "option1",
+      "against": "rules",
+      "metric": "provider.accuracy",
+      "before": 0.9911816578483245,
+      "after": 0.9911816578483245,
+      "change": 0,
+      "ok": true
+    },
+    {
+      "config": "option1",
+      "against": "rules",
+      "metric": "diagnosis.recall",
+      "before": 0.9601851851851851,
+      "after": 0.9601851851851851,
+      "change": 0,
+      "ok": true
+    },
+    {
+      "config": "option1",
+      "against": "rules",
+      "metric": "diagnosis.precision",
+      "before": 0.9971153846153846,
+      "after": 0.9971153846153846,
+      "change": 0,
+      "ok": true
+    },
+    {
+      "config": "option1",
+      "against": "rules",
+      "metric": "procedure.recall",
+      "before": 0.9705611775528978,
+      "after": 0.9705611775528978,
+      "change": 0,
+      "ok": true
+    },
+    {
+      "config": "option1",
+      "against": "rules",
+      "metric": "procedure.precision",
+      "before": 0.9981078524124882,
+      "after": 0.9981078524124882,
+      "change": 0,
+      "ok": true
+    },
+    {
+      "config": "option1",
+      "against": "rules",
+      "metric": "bill_line.recall",
+      "before": 0.9628064243448858,
+      "after": 0.9628064243448858,
+      "change": 0,
+      "ok": true
+    },
+    {
+      "config": "option1",
+      "against": "rules",
+      "metric": "bill_line.precision",
+      "before": 0.9991228070175439,
+      "after": 0.9991228070175439,
+      "change": 0,
+      "ok": true
+    },
+    {
+      "config": "option1",
+      "against": "rules",
+      "metric": "citation.validity",
+      "before": 0.9973952680703277,
+      "after": 0.9973952680703277,
+      "change": 0,
+      "ok": true
+    },
+    {
+      "config": "option1",
+      "against": "rules",
+      "metric": "gap.recall",
+      "before": 1,
+      "after": 1,
+      "change": 0,
+      "ok": true
+    },
+    {
+      "config": "option1",
+      "against": "rules",
+      "metric": "pre_existing.recall",
+      "before": 1,
+      "after": 1,
+      "change": 0,
+      "ok": true
+    },
+    {
+      "config": "option1",
+      "against": "rules",
+      "metric": "contradiction.recall",
+      "before": 0.95,
+      "after": 0.95,
+      "change": 0,
+      "ok": true
+    },
+    {
+      "config": "option1",
+      "against": "rules",
+      "metric": "specials.exact_share",
+      "before": 0.95,
+      "after": 0.95,
+      "change": 0,
+      "ok": true
+    },
+    {
+      "config": "option2",
+      "against": "rules+llm",
+      "metric": "encounter.recall",
+      "before": 0.9878048780487805,
+      "after": 0.9912891986062717,
+      "change": 0.0034843205574912606,
+      "ok": true
+    },
+    {
+      "config": "option2",
+      "against": "rules+llm",
+      "metric": "encounter.precision",
+      "before": 1,
+      "after": 1,
+      "change": 0,
+      "ok": true
+    },
+    {
+      "config": "option2",
+      "against": "rules+llm",
+      "metric": "provider.accuracy",
+      "before": 0.9911816578483245,
+      "after": 0.9912126537785588,
+      "change": 0.00003099593023436764,
+      "ok": true
+    },
+    {
+      "config": "option2",
+      "against": "rules+llm",
+      "metric": "diagnosis.recall",
+      "before": 0.9638888888888889,
+      "after": 0.9638888888888889,
+      "change": 0,
+      "ok": true
+    },
+    {
+      "config": "option2",
+      "against": "rules+llm",
+      "metric": "diagnosis.precision",
+      "before": 0.9971264367816092,
+      "after": 0.9971264367816092,
+      "change": 0,
+      "ok": true
+    },
+    {
+      "config": "option2",
+      "against": "rules+llm",
+      "metric": "procedure.recall",
+      "before": 0.9742410303587856,
+      "after": 0.9760809567617296,
+      "change": 0.0018399264029439477,
+      "ok": true
+    },
+    {
+      "config": "option2",
+      "against": "rules+llm",
+      "metric": "procedure.precision",
+      "before": 0.998114985862394,
+      "after": 0.9981185324553151,
+      "change": 0.000003546592921122027,
+      "ok": true
+    },
+    {
+      "config": "option2",
+      "against": "rules+llm",
+      "metric": "bill_line.recall",
+      "before": 0.9661876584953508,
+      "after": 0.9661876584953508,
+      "change": 0,
+      "ok": true
+    },
+    {
+      "config": "option2",
+      "against": "rules+llm",
+      "metric": "bill_line.precision",
+      "before": 0.9991258741258742,
+      "after": 0.9991258741258742,
+      "change": 0,
+      "ok": true
+    },
+    {
+      "config": "option2",
+      "against": "rules+llm",
+      "metric": "citation.validity",
+      "before": 0.9956803455723542,
+      "after": 0.9954731623194654,
+      "change": -0.00020718325288882067,
+      "ok": true
+    },
+    {
+      "config": "option2",
+      "against": "rules+llm",
+      "metric": "gap.recall",
+      "before": 1,
+      "after": 1,
+      "change": 0,
+      "ok": true
+    },
+    {
+      "config": "option2",
+      "against": "rules+llm",
+      "metric": "pre_existing.recall",
+      "before": 1,
+      "after": 1,
+      "change": 0,
+      "ok": true
+    },
+    {
+      "config": "option2",
+      "against": "rules+llm",
+      "metric": "contradiction.recall",
+      "before": 0.95,
+      "after": 0.95,
+      "change": 0,
+      "ok": true
+    },
+    {
+      "config": "option2",
+      "against": "rules+llm",
+      "metric": "specials.exact_share",
+      "before": 0.975,
+      "after": 0.975,
+      "change": 0,
+      "ok": true
+    },
+    {
+      "config": "combined",
+      "against": "rules+llm",
+      "metric": "encounter.recall",
+      "before": 0.9878048780487805,
+      "after": 0.9912891986062717,
+      "change": 0.0034843205574912606,
+      "ok": true
+    },
+    {
+      "config": "combined",
+      "against": "rules+llm",
+      "metric": "encounter.precision",
+      "before": 1,
+      "after": 1,
+      "change": 0,
+      "ok": true
+    },
+    {
+      "config": "combined",
+      "against": "rules+llm",
+      "metric": "provider.accuracy",
+      "before": 0.9911816578483245,
+      "after": 0.9912126537785588,
+      "change": 0.00003099593023436764,
+      "ok": true
+    },
+    {
+      "config": "combined",
+      "against": "rules+llm",
+      "metric": "diagnosis.recall",
+      "before": 0.9638888888888889,
+      "after": 0.9638888888888889,
+      "change": 0,
+      "ok": true
+    },
+    {
+      "config": "combined",
+      "against": "rules+llm",
+      "metric": "diagnosis.precision",
+      "before": 0.9971264367816092,
+      "after": 0.9971264367816092,
+      "change": 0,
+      "ok": true
+    },
+    {
+      "config": "combined",
+      "against": "rules+llm",
+      "metric": "procedure.recall",
+      "before": 0.9742410303587856,
+      "after": 0.9760809567617296,
+      "change": 0.0018399264029439477,
+      "ok": true
+    },
+    {
+      "config": "combined",
+      "against": "rules+llm",
+      "metric": "procedure.precision",
+      "before": 0.998114985862394,
+      "after": 0.9981185324553151,
+      "change": 0.000003546592921122027,
+      "ok": true
+    },
+    {
+      "config": "combined",
+      "against": "rules+llm",
+      "metric": "bill_line.recall",
+      "before": 0.9661876584953508,
+      "after": 0.9661876584953508,
+      "change": 0,
+      "ok": true
+    },
+    {
+      "config": "combined",
+      "against": "rules+llm",
+      "metric": "bill_line.precision",
+      "before": 0.9991258741258742,
+      "after": 0.9991258741258742,
+      "change": 0,
+      "ok": true
+    },
+    {
+      "config": "combined",
+      "against": "rules+llm",
+      "metric": "citation.validity",
+      "before": 0.9956803455723542,
+      "after": 0.9954731623194654,
+      "change": -0.00020718325288882067,
+      "ok": true
+    },
+    {
+      "config": "combined",
+      "against": "rules+llm",
+      "metric": "gap.recall",
+      "before": 1,
+      "after": 1,
+      "change": 0,
+      "ok": true
+    },
+    {
+      "config": "combined",
+      "against": "rules+llm",
+      "metric": "pre_existing.recall",
+      "before": 1,
+      "after": 1,
+      "change": 0,
+      "ok": true
+    },
+    {
+      "config": "combined",
+      "against": "rules+llm",
+      "metric": "contradiction.recall",
+      "before": 0.95,
+      "after": 0.95,
+      "change": 0,
+      "ok": true
+    },
+    {
+      "config": "combined",
+      "against": "rules+llm",
+      "metric": "specials.exact_share",
+      "before": 0.975,
+      "after": 0.975,
+      "change": 0,
+      "ok": true
+    }
+  ],
+  "readers": {
+    "option1": {
+      "rules": 451
+    },
+    "option2": {
+      "rules": 448,
+      "fallback": 3
+    },
+    "combined": {
+      "rules": 448,
+      "fallback": 3
+    }
+  }
+}
