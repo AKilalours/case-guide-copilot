@@ -135,6 +135,30 @@ target changed.
    90001), never the evaluation seed. Practice profiles are not committed under `profiles/`; one is a test
    fixture.
 
+## Run record: first scored run interrupted, then rerun
+
+1. **First run, interrupted.** Started 2026-12-30 01:29:11 EST at commit `58f448b`, killed at about 01:31:25
+   when the terminal was closed. `option1` had finished its 20 cases, `option2` had just started and
+   `combined` had not begun.
+2. **Partial output.** No result file was written: the tool writes `results/layouts.json`, `layouts.md` and
+   `layouts-runs.log` only after all three configurations finish. The `option1` scores existed only in memory
+   and were lost. The log held progress dots and one line of reader counts (`option1`: 20 cases, 0 model calls,
+   124 documents under `rules`, 100 under `profile`), no metric. No sign was found that anyone saw a score. Two caches were left on disk:
+   OCR text of the fax pages and one model answer.
+3. **Rerun.** Started 01:52:52 EST the same day at the same commit `58f448b`, with the same code (nothing under
+   `packages/` changed since `4e479f4`), seed 739204, onboarded profiles and model (`qwen2.5:7b`). Before it
+   started, the set was regenerated from the seed and matched the manifest hashes and the truth files on disk.
+   The rerun reused the two caches; both are keyed by input, so they hold what the same code had
+   already read. It finished at 11:28:41 EST with exit code 0. The Mac slept with its lid closed from 04:06 to
+   11:17, which paused the run, so the recorded 34,547 seconds is not compute time.
+4. The rerun is the only completed scoring of this set.
+
+## Results
+
+Full tables: [results/layouts.md](../results/layouts.md). On the text/PDF half, `option1` met all of its targets.
+`option2` **missed one: citation validity 0.950 (1169/1230) against 0.98**, and met the rest. `combined` met all
+of its targets (it has no recall target). The dev regression check passed before the seed and after onboarding.
+
 ## Changes after results
 
-None yet.
+None. No metric, rule, target, code or profile was changed after the results were seen.
