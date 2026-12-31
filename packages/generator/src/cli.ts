@@ -1,8 +1,8 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { DEFAULT_SEED, generateAll, generateStress } from "./generate.js";
-import { buildManifest, buildStressManifest, writeDataset, writeStress, type Manifest } from "./io.js";
+import { DEFAULT_SEED, generateAll, generateLayoutSet, generateStress } from "./generate.js";
+import { buildLayoutManifest, buildManifest, buildStressManifest, writeDataset, writeLayouts, writeStress, type Manifest } from "./io.js";
 import { summarize } from "./summary.js";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
@@ -13,6 +13,22 @@ const opt = (f: string) => {
   const i = args.indexOf(f);
   return i >= 0 ? args[i + 1] : undefined;
 };
+
+if (flag("--layouts")) {
+  // Unseen-layout evaluation set: the seed must be given explicitly (docs/eval-plan-layouts.md).
+  const raw = opt("--seed");
+  if (raw === undefined || !/^-?\d+$/.test(raw)) {
+    console.error("--layouts needs --seed <integer>. The evaluation seed is given by the project owner after the code freeze.");
+    process.exit(2);
+  }
+  const ld = generateLayoutSet(Number(raw));
+  const outL = resolve(opt("--out") ?? join(ROOT, "data", "generated-layouts"));
+  if (flag("--write-manifest")) await writeFile(join(ROOT, "data", "layouts-manifest.json"), JSON.stringify(buildLayoutManifest(ld), null, 2) + "\n");
+  await writeLayouts(outL, ld, !flag("--no-render"));
+  const docs = ld.cases.flatMap((c) => c.truth.documents);
+  console.log(`layouts: seed ${ld.seed}, ${ld.cases.length} cases in ${ld.specs.length} families, ${docs.length} documents, ${ld.fax.size} fax cases -> ${outL}`);
+  process.exit(0);
+}
 
 if (flag("--stress")) {
   const STRESS_MANIFEST = join(ROOT, "data", "stress-manifest.json");

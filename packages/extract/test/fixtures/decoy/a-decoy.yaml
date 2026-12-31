@@ -1,0 +1,9 @@
+# Shares family A's titles but reads almost nothing: the profile that reads more must win.
+source: Decoy with the same titles
+titles:
+  er_visit: [EMERGENCY CARE NOTE]
+  itemized_bill: [Charge Detail]
+date_format: DD.MM.YYYY
+labels:
+  visit_date: [Seen on]
+  provider: [Clinician]

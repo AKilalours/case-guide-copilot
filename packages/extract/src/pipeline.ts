@@ -2,12 +2,34 @@ import { CaseResult, GAP_DAYS, type ChronologyEntry, type EmittedCitation, type 
 import { ingest, loadCase } from "./ingest.js";
 import { isRelated, LocalModel, repairLine, DEFAULT_LLM, type LlmOptions } from "./llm.js";
 import { CPT_RE, extractFacts, fold, parseDate, parseMoney, validIcd, type DocFacts } from "./rules.js";
+import { claims, extractWithProfile, loadProfiles } from "./profiles.js";
+import { readWithModel } from "./fallback.js";
+import { amountsOn, datesOn } from "./values.js";
 
+/**
+ * rules, rules+llm: PR B, unchanged.
+ * option1: built-in rules plus source profiles. No model.
+ * option2: built-in rules, model line repair, model fallback for documents nothing else can read.
+ * combined: built-in rules, source profiles where they read more, model line repair and fallback.
+ */
+export type Config = "rules" | "rules+llm" | "option1" | "option2" | "combined";
 export interface RunOptions {
-  config: "rules" | "rules+llm";
+  config: Config;
   ocrCacheDir?: string;
   llm?: LlmOptions;
+  /** Folder of source profiles (YAML), used by option1 and combined. */
+  profilesDir?: string;
 }
+const USES_MODEL: Config[] = ["rules+llm", "option2", "combined"];
+const USES_PROFILES: Config[] = ["option1", "combined"];
+const USES_FALLBACK: Config[] = ["option2", "combined"];
+
+/** How much a reader got out of a document: visits, codes, bill lines, totals, history entries. */
+const factCount = (f: DocFacts) =>
+  f.visits.reduce((n, v) => n + 1 + v.diagnoses.length + v.procedures.length, 0) + (f.bill ? f.bill.lines.length + (f.bill.total ? 1 : 0) : 0) + f.history.length;
+
+/** The built-in rules read nothing useful from this document. */
+const readNothing = (f: DocFacts) => f.type === "unknown" || (f.bill ? f.bill.lines.length === 0 && !f.bill.total : f.visits.length === 0);
 
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const dateForms = (iso: string) => {
@@ -17,8 +39,27 @@ const dateForms = (iso: string) => {
 const money = (c: number) => `$${(c / 100).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ",")}`;
 const dayNo = (iso: string) => Math.round(Date.parse(`${iso}T00:00:00Z`) / 86_400_000);
 
-/** Does the cited line support the value? OCR-confusable characters are folded on both sides. */
-export function grounded(field: EmittedCitation["field"], value: string, quote: string): boolean {
+/**
+ * Does the cited line support the value? OCR-confusable characters are folded on both sides.
+ * `generic` (documents read by a profile or the model fallback) also accepts dates and amounts in
+ * other printed formats, compared by value: the date or amount must be on the line, not just similar.
+ */
+export function grounded(field: EmittedCitation["field"], value: string, quote: string, generic = false): boolean {
+  if (generic) {
+    const date = (iso: string) => datesOn(quote).has(iso) || dateForms(iso).some((f) => fold(quote).includes(fold(f)));
+    switch (field) {
+      case "date":
+        return date(value);
+      case "bill_line": {
+        const [d, , amount] = value.split("|");
+        return date(d!) && amountsOn(quote).has(Number(amount));
+      }
+      case "bill_total":
+        return amountsOn(quote).has(Number(value));
+      case "contradiction":
+        if (/^\d{4}-\d{2}-\d{2}$/.test(value)) return date(value);
+    }
+  }
   const q = fold(quote);
   const has = (s: string) => q.includes(fold(s));
   switch (field) {
@@ -85,23 +126,59 @@ const REGION_TERMS: Record<string, RegExp> = {
 
 export async function runCase(caseDir: string, opts: RunOptions): Promise<CaseResult> {
   const input = await loadCase(caseDir);
-  const model = opts.config === "rules+llm" ? new LocalModel({ ...DEFAULT_LLM, ...opts.llm }) : undefined;
+  const model = USES_MODEL.includes(opts.config) ? new LocalModel({ ...DEFAULT_LLM, ...opts.llm }) : undefined;
+  const profiles = USES_PROFILES.includes(opts.config) ? await loadProfiles(opts.profilesDir) : [];
   const docs: DocFacts[] = [];
-  for (const d of input.documents) docs.push(extractFacts(await ingest(caseDir, d, opts.ocrCacheDir)));
+  type Via = "rules" | "llm";
+  /** Items that came from the model: line repairs (PR B) and everything the fallback read. */
+  const viaLlm = new WeakSet<object>();
+  /** Documents read by a profile or by the model fallback; their citations use the generic value check. */
+  const generic = new Set<string>();
+  const readBy: Record<string, string> = {};
+  for (const d of input.documents) {
+    const doc = await ingest(caseDir, d, opts.ocrCacheDir);
+    // 1. Built-in rules. 2. A source profile whose titles match, if it reads strictly more facts than the
+    //    rules (titles are shared between sources, so the profile that reads the most wins; first file
+    //    on a tie). 3. The model fallback, only if neither read anything.
+    let facts = extractFacts(doc);
+    readBy[doc.docId] = "rules";
+    let best = factCount(facts);
+    for (const { file, profile } of profiles) {
+      const kind = claims(profile, doc);
+      if (!kind) continue;
+      const f = extractWithProfile(doc, profile, kind);
+      const n = factCount(f);
+      if (n > best) {
+        best = n;
+        facts = f;
+        readBy[doc.docId] = `profile:${file}`;
+      }
+    }
+    if (readBy[doc.docId] !== "rules") generic.add(doc.docId);
+    else if (model && USES_FALLBACK.includes(opts.config) && readNothing(facts)) {
+      const f = await readWithModel(model, doc);
+      if (f) {
+        for (const v of f.visits) for (const x of [...v.diagnoses, ...v.procedures]) viaLlm.add(x);
+        for (const x of f.bill?.lines ?? []) viaLlm.add(x);
+        facts = f;
+        generic.add(doc.docId);
+        readBy[doc.docId] = "fallback";
+      }
+    }
+    docs.push(facts);
+  }
 
   const emitted: EmittedCitation[] = [];
   const dropped: CaseResult["dropped"] = [];
   /** Record a claim and return whether its citation holds. */
   const check = (field: EmittedCitation["field"], value: string, cite: SourceCite) => {
-    const ok = grounded(field, value, cite.quote);
+    const ok = grounded(field, value, cite.quote, generic.has(cite.docId));
     emitted.push({ field, value, cite, grounded: ok });
     if (!ok) dropped.push({ field, value, reason: `cited line ${cite.docId} p${cite.page} l${cite.line} does not contain the value` });
     return ok;
   };
 
   // ---- hard fields: lines the rules could not parse -----------------------------------------
-  type Via = "rules" | "llm";
-  const viaLlm = new WeakSet<object>();
   if (model) {
     for (const f of docs)
       for (const u of f.unparsed) {
@@ -265,5 +342,6 @@ export async function runCase(caseDir: string, opts: RunOptions): Promise<CaseRe
     emitted,
     dropped,
     llmCalls: model?.calls ?? 0,
+    ...(opts.config === "rules" || opts.config === "rules+llm" ? {} : { readBy }),
   });
 }

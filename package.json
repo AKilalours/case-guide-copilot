@@ -20,7 +20,13 @@
     "eval:stress": "pnpm --filter @cgc/eval eval --split stress",
     "eval:ingest:stress": "pnpm --filter @cgc/eval exec tsx src/diag-ingest.ts --split stress",
     "codes:fetch": "pnpm --filter @cgc/eval exec tsx src/fetch-cli.ts",
-    "codes:audit": "pnpm --filter @cgc/eval exec tsx src/codes-audit.ts"
+    "codes:audit": "pnpm --filter @cgc/eval exec tsx src/codes-audit.ts",
+    "gen:layouts": "pnpm --filter @cgc/generator gen --layouts",
+    "eval:layouts": "pnpm --filter @cgc/eval exec tsx src/layouts-cli.ts",
+    "onboard:start": "pnpm --filter @cgc/eval exec tsx src/onboard-timer.ts start",
+    "onboard:stop": "pnpm --filter @cgc/eval exec tsx src/onboard-timer.ts stop",
+    "onboard:show": "pnpm --filter @cgc/eval exec tsx src/onboard-show.ts",
+    "eval:regression": "pnpm --filter @cgc/eval exec tsx src/regression.ts"
   },
   "devDependencies": {
     "@types/node": "^20.17.0",

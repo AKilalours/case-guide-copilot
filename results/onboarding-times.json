@@ -1,0 +1,26 @@
+{
+  "A": {
+    "start": "2026-12-30T06:26:58.397Z",
+    "assisted": "AI-assisted (AI coding tool)",
+    "stop": "2026-12-30T06:27:35.646Z",
+    "minutes": 0.6
+  },
+  "B": {
+    "start": "2026-12-30T06:27:36.672Z",
+    "assisted": "AI-assisted (AI coding tool)",
+    "stop": "2026-12-30T06:28:02.293Z",
+    "minutes": 0.4
+  },
+  "C": {
+    "start": "2026-12-30T06:28:03.321Z",
+    "assisted": "AI-assisted (AI coding tool)",
+    "stop": "2026-12-30T06:28:25.286Z",
+    "minutes": 0.4
+  },
+  "D": {
+    "start": "2026-12-30T06:28:26.312Z",
+    "assisted": "AI-assisted (AI coding tool)",
+    "stop": "2026-12-30T06:28:50.900Z",
+    "minutes": 0.4
+  }
+}

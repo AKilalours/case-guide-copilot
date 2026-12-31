@@ -71,7 +71,78 @@ match its rules, so it opens no visits and no bills; the local model is only con
 rules already recognise, so it never ran. Fax noise is a second, separate loss: OCR places only 21.6% of fax
 lines on the right line, against 98.8% on the dev scans (`pnpm eval:ingest:stress`, `pnpm eval:ingest`).
 
-What this means: the held-out numbers measure a pipeline tuned to known document sources. Each new source
+### Unseen layouts after the fix (B3): 20 new cases, scored once
+
+Four new document layouts, generated from a seed given only after the code was frozen (`6eed160`), with targets
+written down first ([plan](docs/eval-plan-layouts.md)). `option1` = built-in rules plus a source profile per
+layout, no model. `option2` = rules plus a local model, no profiles. `combined` = both.
+
+**Text and PDF half (10 cases)**
+
+| Metric | Target (option1 / option2 / combined) | option1 | option2 | combined |
+|---|---|---|---|---|
+| Visits found (recall) | ≥ 0.90 / ≥ 0.60 / - | 0.912 [0.870-0.949] ✓ | 0.980 [0.950-1.000] ✓ | 1.000 [1.000-1.000] |
+| Visits found (precision) | ≥ 0.95 / ≥ 0.95 / ≥ 0.95 | 1.000 [1.000-1.000] ✓ | 1.000 [1.000-1.000] ✓ | 1.000 [1.000-1.000] ✓ |
+| ICD-10 codes (recall) | ≥ 0.90 / ≥ 0.60 / - | 0.926 [0.865-0.966] ✓ | 0.848 [0.726-0.941] ✓ | 0.993 [0.976-1.000] |
+| ICD-10 codes (precision) | ≥ 0.95 / ≥ 0.95 / ≥ 0.95 | 0.996 [0.985-1.000] ✓ | 0.996 [0.985-1.000] ✓ | 0.996 [0.987-1.000] ✓ |
+| CPT codes (recall) | ≥ 0.90 / ≥ 0.60 / - | 0.951 [0.923-0.973] ✓ | 0.902 [0.824-0.957] ✓ | 1.000 [1.000-1.000] |
+| CPT codes (precision) | ≥ 0.95 / ≥ 0.95 / ≥ 0.95 | 1.000 [1.000-1.000] ✓ | 1.000 [1.000-1.000] ✓ | 1.000 [1.000-1.000] ✓ |
+| Bill lines (recall) | ≥ 0.90 / ≥ 0.60 / - | 1.000 [1.000-1.000] ✓ | 0.853 [0.637-0.989] ✓ | 1.000 [1.000-1.000] |
+| Bill lines (precision) | ≥ 0.95 / ≥ 0.95 / ≥ 0.95 | 1.000 [1.000-1.000] ✓ | 1.000 [1.000-1.000] ✓ | 1.000 [1.000-1.000] ✓ |
+| Citations valid | ≥ 0.98 / ≥ 0.98 / ≥ 0.98 | 1.000 [1.000-1.000] ✓ | 0.950 [0.912-0.978] ✗ | 0.998 [0.995-1.000] ✓ |
+| Code on the right visit | ≥ 0.95 / ≥ 0.95 / ≥ 0.95 | 1.000 [1.000-1.000] ✓ | 1.000 [1.000-1.000] ✓ | 1.000 [1.000-1.000] ✓ |
+| Provider correct | - / - / - | 1.000 [1.000-1.000] | 0.993 [0.979-1.000] | 0.993 [0.979-1.000] |
+| Treatment gaps found | - / - / - | 0.750 (3/4) [0.301-0.954] | 0.750 (3/4) [0.301-0.954] | 1.000 (4/4) [0.510-1.000] |
+| Pre-existing conditions found | - / - / - | 0.000 (0/6) [0.000-0.390] | 1.000 (6/6) [0.610-1.000] | 0.667 (4/6) [0.300-0.903] |
+| Contradictions found | - / - / - | 0.000 (0/1) [0.000-0.793] | 1.000 (1/1) [0.207-1.000] | 1.000 (1/1) [0.207-1.000] |
+| Specials exact to the cent | - | 10/10 | 6/10 | 10/10 |
+| Specials median abs error | - | $0.00 | $0.00 | $0.00 |
+
+**Fax half (10 cases): reported, no targets**
+
+| Metric | Target (option1 / option2 / combined) | option1 | option2 | combined |
+|---|---|---|---|---|
+| Visits found (recall) | - | 0.000 [0.000-0.000] | 0.104 [0.058-0.154] | 0.104 [0.058-0.154] |
+| Visits found (precision) | - | n/a (nothing to score) | 0.700 [0.500-1.000] | 0.700 [0.500-1.000] |
+| ICD-10 codes (recall) | - | 0.000 [0.000-0.000] | 0.026 [0.014-0.039] | 0.026 [0.014-0.039] |
+| ICD-10 codes (precision) | - | n/a (nothing to score) | 0.800 [0.556-1.000] | 0.800 [0.556-1.000] |
+| CPT codes (recall) | - | 0.000 [0.000-0.000] | 0.027 [0.007-0.049] | 0.027 [0.007-0.049] |
+| CPT codes (precision) | - | n/a (nothing to score) | 0.467 [0.286-1.000] | 0.467 [0.286-1.000] |
+| Bill lines (recall) | - | 0.000 [0.000-0.000] | 0.034 [0.015-0.054] | 0.034 [0.015-0.054] |
+| Bill lines (precision) | - | n/a (nothing to score) | 0.714 [0.500-0.889] | 0.714 [0.500-0.889] |
+| Citations valid | - | n/a (nothing to score) | 0.525 [0.461-0.580] | 0.525 [0.461-0.580] |
+| Code on the right visit | - | n/a (nothing to score) | 0.714 [0.526-1.000] | 0.714 [0.526-1.000] |
+| Provider correct | - | n/a (nothing to score) | 0.714 [0.583-0.900] | 0.714 [0.583-0.900] |
+| Treatment gaps found | - | 0.000 (0/6) [0.000-0.390] | 0.000 (0/6) [0.000-0.390] | 0.000 (0/6) [0.000-0.390] |
+| Pre-existing conditions found | - | 0.000 (0/2) [0.000-0.658] | 0.000 (0/2) [0.000-0.658] | 0.000 (0/2) [0.000-0.658] |
+| Contradictions found | - | 0.000 (0/7) [0.000-0.354] | 0.571 (4/7) [0.250-0.842] | 0.571 (4/7) [0.250-0.842] |
+| Specials exact to the cent | - | 0/10 | 0/10 | 0/10 |
+| Specials median abs error | - | $5897.25 | $3362.80 | $3362.80 |
+
+Brackets: 95% CI. ✓/✗: against the pre-registered target. Source: results/layouts.json (commit `a97f44d`, tag
+`layouts-scored`).
+
+- **One target was missed:** `option2` citation validity, 0.950 against 0.98. All other targets were met.
+- **Fax is not solved.** `option1` extracts nothing from fax, and the model finds about 10% of visits, with
+  only about half of its citations valid. On fax, `combined` scores the same as `option2`.
+- **Weak spots without a target here:** `option1` found none of the 6 pre-existing conditions. The model
+  configurations raise false flags: 21 false contradictions for `option2` and 4 for `combined` (1 real one),
+  and 10 and 1 false pre-existing conditions.
+- **Onboarding was AI-assisted, and its time is AI working time, not human time:** 0.4 to 0.6 minutes per layout
+  (target ≤ 2 h). The timer covered an AI coding tool reading one clean sample case, writing the profile and
+  checking it against that sample's ground truth. It did not cover building the profile engine and format,
+  practising on layouts from test seeds before the freeze, about half a minute of tool setup before the first
+  timer (including a no-profile score check on family A's sample), or any human review; no person worked on
+  the profiles during the timed windows. It is not an estimate for onboarding a real source.
+- **The first scored run was interrupted.** Closing the terminal killed it after about two minutes, with only
+  `option1` finished. No result file was written and its log shows no scores, only progress and
+  document counts; cached OCR text and one cached model answer remained. The rerun used identical code, seed,
+  profiles and model, reused those caches, and is the only completed scoring
+  ([run record](docs/eval-plan-layouts.md#run-record-first-scored-run-interrupted-then-rerun)).
+
+### What the held-out and stress results mean
+
+The held-out numbers measure a pipeline tuned to known document sources. Each new source
 (a hospital system, a billing vendor) needs its own layout rules before the numbers above apply, and
 heavily degraded faxes need better imaging or a different OCR approach. Per-source configuration is what
 PR C's Case Guides are for; this result is the baseline they have to move.
@@ -81,6 +152,7 @@ PR C's Case Guides are for; this result is the baseline they have to move.
 |---|---|---|
 | A | Sample case generator and ground truth | done |
 | B | Extraction agent and cited chronology | done (B1: headline, B2: stress set and ICD-10-CM check) |
+| B3 | Unseen layouts: source profiles, model fallback, new evaluation set | scored: one target missed, fax half still poor ([plan and run record](docs/eval-plan-layouts.md)) |
 | C | Case Guides (per-firm config) and onboarding CLI | planned |
 | D | Case-management connector (mock) | planned |
 | E | Voice intake agent | planned |
@@ -265,6 +337,10 @@ with `qwen2.5:7b` pulled (`ollama pull qwen2.5:7b`).
 
 ## Limits
 
+- **Faxes are the main unsolved limit.** On the 10 fax cases of the unseen-layout set, source profiles alone
+  (`option1`) extracted nothing. With the model fallback (`option2` and `combined`, same scores) recall was 0.104
+  for visits, 0.026 for ICD-10 codes, 0.027 for CPT codes and 0.034 for bill lines, and only 0.525 of citations
+  were valid. Do not rely on this pipeline for faxed records from new sources.
 - Sample data only. All cases come from one generator's templates, so held-out cases are new content,
   not new document layouts.
 - Scanned pages are simulated (skew, specks, uneven ink), milder than many real faxes.
@@ -272,8 +348,21 @@ with `qwen2.5:7b` pulled (`ollama pull qwen2.5:7b`).
   would need new rules or more model work, and scores would be lower.
 - The scored pipeline checks code shape (including the ICD-10-CM 7th character), not the official list.
   The separate audit against the CMS list found 2 extracted codes that are not real codes.
-- On unseen document layouts the pipeline extracts nothing (stress set above). It only works on sources
-  it has layout rules for.
+- On unseen document layouts the built-in rules alone extracted nothing (stress set above). New sources need a
+  source profile or the model fallback (B3 above), and fax scans of new layouts are still mostly unread.
+
+## Still open
+
+- **Fax image cleanup (the main open problem).** Fax-quality OCR places only 21.6% of lines correctly. Image cleanup before OCR
+  (upscaling, denoising, thresholding) is a separate piece of work and is not planned yet. The unseen-layout
+  evaluation reports its fax half without targets for this reason.
+- **Pre-existing conditions in `combined` (B3).** On the text/PDF half, `combined` found 4 of 6 and `option2` 6 of 6.
+  The fallback runs only on documents that neither the rules nor a profile could read. In both missed cases
+  (NL-D2, NL-D6) the family D profile read the specialist note but not its history line, which ends with a date
+  (`, since 2021`) that the profile's pattern does not allow, so the model never saw that document. The onboarding
+  sample had no such line. This is a design fix for later, such as letting the model check sections a profile left
+  unread. It was not tuned here, because these cases have already been scored.
+- **Model fallback citations (B3).** `option2` missed its citation target (0.950 against 0.98); not fixed yet.
 
 ---
 

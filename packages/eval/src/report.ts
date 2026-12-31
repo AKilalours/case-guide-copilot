@@ -37,6 +37,8 @@ export function aggregate(scores: CaseScore[]): Report {
   metrics["provider.accuracy"] = { value: prov(scores), ci: bootstrap(scores, prov), n: scores.reduce((a, s) => a + s.provider.total, 0), method: "bootstrap-cases" };
   const cit = (xs: CaseScore[]) => xs.reduce((a, s) => a + s.citations.valid, 0) / xs.reduce((a, s) => a + s.citations.total, 0);
   metrics["citation.validity"] = { value: cit(scores), ci: bootstrap(scores, cit), n: scores.reduce((a, s) => a + s.citations.total, 0), method: "bootstrap-cases" };
+  const asg = (xs: CaseScore[]) => xs.reduce((a, s) => a + s.assignment.correct, 0) / xs.reduce((a, s) => a + s.assignment.total, 0);
+  metrics["assignment.accuracy"] = { value: asg(scores), ci: bootstrap(scores, asg), n: scores.reduce((a, s) => a + s.assignment.total, 0), method: "bootstrap-cases" };
   const drop = (xs: CaseScore[]) => xs.reduce((a, s) => a + s.entries.dropped, 0) / xs.reduce((a, s) => a + s.entries.dropped + s.entries.kept, 0);
   metrics["entries.dropped_share"] = { value: drop(scores), ci: bootstrap(scores, drop), n: scores.reduce((a, s) => a + s.entries.dropped + s.entries.kept, 0), method: "bootstrap-cases" };
 
