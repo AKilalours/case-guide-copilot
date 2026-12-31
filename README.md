@@ -330,6 +330,8 @@ pnpm codes:fetch              # official CMS ICD-10-CM list into data/reference/
 pnpm codes:audit              # extracted codes vs the official list
 ```
 
+`pnpm install` also turns on a commit-msg hook that refuses co-author lines and AI vendor names. CI checks the same.
+
 Requires Node 20+ and the Tesseract CLI. The rules + model configuration needs Ollama running locally
 with `qwen2.5:7b` pulled (`ollama pull qwen2.5:7b`).
 

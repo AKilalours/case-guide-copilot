@@ -6,6 +6,7 @@
     "node": ">=20"
   },
   "scripts": {
+    "prepare": "git config core.hooksPath .githooks || true",
     "gen": "pnpm --filter @cgc/generator gen",
     "render": "pnpm --filter @cgc/generator render",
     "test": "vitest run",
