@@ -1,0 +1,27 @@
+name: commit-messages
+on:
+  push:
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # The branch itself, not GitHub's temporary merge commit, with its whole history.
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - run: sh scripts/check-commit-messages.sh --history HEAD
+      # A squash merge can copy the pull request's title and description into the commit message.
+      - if: github.event_name == 'pull_request'
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+          BODY: ${{ github.event.pull_request.body }}
+        run: |
+          printf '%s\n%s\n' "$TITLE" "$BODY" | sed 's/^#/ #/' > "$RUNNER_TEMP/pr.txt"
+          sh scripts/check-commit-messages.sh --file "$RUNNER_TEMP/pr.txt"
