@@ -10,7 +10,7 @@
     "gen": "pnpm --filter @cgc/generator gen",
     "render": "pnpm --filter @cgc/generator render",
     "test": "vitest run",
-    "typecheck": "tsc -b packages/schema packages/generator packages/extract packages/eval",
+    "typecheck": "tsc -b packages/schema packages/generator packages/extract packages/eval packages/connectors",
     "extract": "pnpm --filter @cgc/extract extract",
     "eval": "pnpm --filter @cgc/eval eval",
     "eval:holdout": "pnpm --filter @cgc/eval eval --split holdout",
@@ -19,6 +19,7 @@
     "gen:stress": "pnpm --filter @cgc/generator gen --stress",
     "eval:stress": "pnpm --filter @cgc/eval eval --split stress",
     "eval:ingest:stress": "pnpm --filter @cgc/eval exec tsx src/diag-ingest.ts --split stress",
+    "connect": "pnpm --filter @cgc/connectors --silent connect",
     "codes:fetch": "pnpm --filter @cgc/eval exec tsx src/fetch-cli.ts",
     "codes:audit": "pnpm --filter @cgc/eval exec tsx src/codes-audit.ts"
   },

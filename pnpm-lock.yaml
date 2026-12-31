@@ -21,6 +21,15 @@ importers:
         specifier: ^2.1.8
         version: 2.1.9(@types/node@20.19.43)
 
+  packages/connectors:
+    dependencies:
+      '@cgc/extract':
+        specifier: workspace:*
+        version: link:../extract
+      zod:
+        specifier: ^3.24.1
+        version: 3.25.76
+
   packages/eval:
     dependencies:
       '@cgc/extract':
